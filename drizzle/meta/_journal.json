@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797852065380,
+      "tag": "0000_peaceful_scourge",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797853248051,
+      "tag": "0001_sleepy_glorian",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797853331030,
+      "tag": "0002_loving_blade",
+      "breakpoints": true
+    }
+  ]
+}

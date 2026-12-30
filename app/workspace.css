@@ -1,0 +1,227 @@
+.workspace .bar {
+  justify-content: space-between;
+  height: 68px;
+}
+.workspace nav {
+  height: 52px;
+  overflow: auto;
+  white-space: nowrap;
+}
+.workspace nav button {
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+.workspace .hero {
+  background-size: min(52%, 700px) auto;
+}
+.workspace .hero p,
+.workspace .hero .eyebrow {
+  max-width: 53%;
+}
+.workspace .tools,
+.workspace .inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.workspace a {
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+.workspace a:hover {
+  text-decoration: underline;
+}
+.workspace .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.workspace .box {
+  margin-top: 20px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.workspace .box h2 {
+  margin-bottom: 18px;
+}
+.workspace .box p {
+  margin: 14px 0;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+.workspace .box form {
+  margin: 16px 0;
+}
+.workspace .box .muted {
+  margin: 10px 0;
+}
+.workspace .box .task button {
+  width: auto;
+}
+.workspace .item,
+.workspace .entry,
+.workspace details {
+  border-top: 1px solid #e2ebe7;
+  padding: 17px 0;
+}
+.workspace .item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+.workspace .item > :nth-child(2) {
+  margin-right: auto;
+}
+.workspace .item > small:last-child {
+  margin-left: auto;
+}
+.workspace .item em {
+  flex-shrink: 0;
+}
+.workspace summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+.workspace .entry details {
+  margin-top: 12px;
+  padding: 10px 0;
+  border: none;
+}
+.workspace .dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.workspace label {
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 0;
+  display: block;
+}
+.workspace input,
+.workspace select,
+.workspace textarea {
+  background: white;
+  border: 1px solid #d5e1dd;
+  border-radius: 9px;
+  padding: 11px;
+  max-width: 100%;
+  width: 100%;
+  font-size: 15px;
+  display: block;
+  margin-top: 5px;
+  min-width: 0;
+}
+.workspace input[type="checkbox"] {
+  width: 17px;
+  accent-color: #087458;
+}
+.workspace .filters {
+  margin-top: 22px;
+}
+.workspace .filters label {
+  flex: 1;
+  max-width: 470px;
+}
+.workspace .tools input[type="search"] {
+  max-width: 230px;
+}
+.workspace .notice {
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 10px;
+  z-index: 4;
+  border-radius: 10px;
+  font-size: 15px;
+  padding: 14px;
+  box-shadow: 0 6px 20px #1232;
+}
+.workspace .card .table {
+  margin: 0 -24px;
+}
+.workspace tr:has(td) {
+  cursor: default;
+}
+.workspace h3 {
+  font-size: 18px;
+  margin: 8px 0;
+}
+.workspace .print article + article {
+  break-before: page;
+}
+@media (max-width: 930px) {
+  .workspace .split {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .workspace .bar {
+    padding: 0;
+  }
+  .workspace .account div {
+    display: none;
+  }
+  .workspace nav {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .workspace .hero p {
+    max-width: 58%;
+  }
+}
+@media (max-width: 720px) {
+  .workspace .hero {
+    background-size: auto 120px;
+  }
+  .workspace .hero p,
+  .workspace .hero .eyebrow {
+    max-width: none;
+  }
+  .workspace .hero h1 {
+    font-size: 29px;
+  }
+  .workspace .filters {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  .workspace .box {
+    padding: 17px;
+  }
+  .workspace .card .table {
+    margin: 0 -17px;
+  }
+  .workspace strong {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .workspace .bar .tools {
+    gap: 8px;
+  }
+  .workspace .account {
+    display: none;
+  }
+  .workspace .metric {
+    align-items: center;
+  }
+  .workspace .value {
+    font-size: 16px;
+  }
+  .workspace .table :is(td, th):last-child {
+    display: table-cell;
+  }
+  .workspace .dual {
+    grid-template-columns: 1fr;
+  }
+  .workspace .item {
+    flex-wrap: wrap;
+  }
+  .workspace .bar {
+    height: auto;
+    padding: 12px 0;
+  }
+}
