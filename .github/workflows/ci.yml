@@ -70,4 +70,15 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm exec -- playwright install --with-deps chromium
       - run: npm run test:e2e
-      - run: POSTGRES_PASSWORD=ci-ephemeral-only docker compose config --quiet
+      - name: Validate and run disposable development Compose database
+        env:
+          POSTGRES_PASSWORD: ci-ephemeral-only
+          POSTGRES_DB: clearcampus_dev
+          POSTGRES_USER: clearcampus_dev
+          POSTGRES_PORT: '5433'
+          DATABASE_URL: postgresql://clearcampus_dev:ci-ephemeral-only@127.0.0.1:5433/clearcampus_dev?connect_timeout=3
+        run: |
+          trap 'docker compose down -v' EXIT
+          docker compose config --quiet
+          docker compose up -d --wait --wait-timeout 60 db
+          npm run test:db

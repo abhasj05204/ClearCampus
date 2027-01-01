@@ -16,8 +16,8 @@ Verified code commit: 94f503ae8293a761113ff04ea6821e51a7021ca6571b6b0de92a5053ae
 | Local PostgreSQL connectivity | PASS — real PostgreSQL 17.12 via TCP loopback and Prisma 7.10.1 SELECT 1 |
 | Live frontend↔backend | PASS — built web same-origin status route calls actual Express API and readiness; HTTP smoke |
 | Browser tests | PASS — 2/2 via Chromium 158.0.1 with local executable; official browser CDN blocked in local executor, tests use normal Playwright in CI |
-| Docker Compose | local YAML/structure verified; Docker engine unavailable locally; CI started PostgreSQL service successfully, Compose check pending final run |
-| CI configured | PASS — workflow, push run and PR open; initial CI checkout failed (SHA-1/SHA-256 mismatch, before tests); standard checkout recreated the empty repository as SHA-1 (and PR merge ref was unavailable); native Git verifies the exact push/PR-head SHA; final CI rerun pending |
+| Docker Compose | local YAML/structure verified; Docker engine unavailable locally; GitHub service started and native PostgreSQL checks passed; final CI includes a disposable Compose startup/Prisma probe and cleanup |
+| CI configured | PASS — workflow, push run and PR open; initial CI checkout failed (SHA-1/SHA-256 mismatch, before tests); standard checkout recreated the empty repository as SHA-1 (and PR merge ref was unavailable); native Git checkout verified both push and PR-head SHAs; final CI includes Compose runtime test |
 | Security dependency audit | PASS — 0 known vulnerabilities both full and prod; exact lock; no unresolved critical/high finding in new dependency snapshot |
 | Preservation | PASS — original 133 tracked source files byte-identical; 2 original tests passed; strict 506 seed rows, 31 seed/quarantine file hash assertions; 949 open review entries, quarantine on disk only |
 | Secret hygiene | environment placeholders and ignore rules; no live credentials/private student data in new runtime; no secrets deliberately committed |

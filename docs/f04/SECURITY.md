@@ -25,4 +25,4 @@ API uses Helmet, strict CORS origin allowlist, no trusted arbitrary proxy, 32 Ki
 
 No production deployment or actual IdP/tenant isolation claim. Browser E2E and real local DB tests are foundation checks only. Docker local engine absent; CI run required. No user secrets or paid provider changes. Do not merge unreviewed code.
 
-Hosted CI checkout failure was a Git hash-format mismatch, not a project test failure. Fix initializes SHA-256 only for 64-character event SHA, uses normal checkout with persist-credentials false. Verify final run.
+Hosted CI checkout failure was a Git hash-format mismatch, not a project test failure. Native Git checkout initializes the correct object format and verifies the exact push or PR-head SHA; checkout token used only in transient fetch header and never persisted. Both checkout paths passed before the final Compose runtime check was added.
