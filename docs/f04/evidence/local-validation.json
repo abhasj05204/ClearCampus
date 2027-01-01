@@ -1,0 +1,99 @@
+{
+  "phase": "F04",
+  "date": "2027-01-01",
+  "local_results": {
+    "npm_ci": {
+      "status": "PASS",
+      "packages_added": 614
+    },
+    "build": {
+      "status": "PASS",
+      "tasks": 6
+    },
+    "typecheck": {
+      "status": "PASS",
+      "tasks": 10
+    },
+    "lint": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "format": {
+      "status": "PASS"
+    },
+    "vitest": {
+      "status": "PASS",
+      "total": 31,
+      "unit": 19,
+      "http_integration": 12
+    },
+    "postgres": {
+      "status": "PASS",
+      "server": "PostgreSQL 17.12 native TCP loopback",
+      "prisma": "7.10.1",
+      "query": "SELECT 1",
+      "user_tables_before": 0,
+      "user_tables_after": 0
+    },
+    "http_e2e": {
+      "status": "PASS",
+      "path": "built Next.js \u2192 same-origin status proxy \u2192 Express \u2192 Prisma \u2192 PostgreSQL"
+    },
+    "playwright": {
+      "status": "PASS",
+      "passed": 2,
+      "browser": "Chromium 158.0.1 local npm packaged binary; official Playwright CDN download unavailable locally"
+    },
+    "legacy": {
+      "status": "PASS",
+      "tracked_files_byte_identical": 133,
+      "original_test_commands": 2
+    },
+    "baseline": {
+      "status": "PASS",
+      "strict_seed_rows": 506,
+      "strict_tables": 12,
+      "review_rows": 949,
+      "archive_hashes": 3,
+      "dataset_file_hashes": 31
+    },
+    "audit_full": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "audit_production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "compose": {
+      "status": "PARTIAL_LOCAL",
+      "description": "PyYAML structure parse and image/required password/loopback/healthcheck assertions passed. No Docker engine locally; CI Compose config required."
+    }
+  },
+  "remote_source_parity": {
+    "source_commit": "94f503ae8293a761113ff04ea6821e51a7021ca6571b6b0de92a5053ae3d4a83",
+    "files": 272,
+    "mismatch": 0,
+    "extra": 0,
+    "branch": "phase/f04-foundation",
+    "pull_request": "https://github.com/abhasj05204/ClearCampus/pull/1"
+  },
+  "remote_ci": {
+    "push_source_run": 53162256772,
+    "status_at_report": "initial source push run failure at checkout; no project steps run",
+    "complete_gate": "Verify final PR head before merge; live PR checks authoritative.",
+    "checkout_error": "fatal: mismatched algorithms: client sha1; server sha256",
+    "fix": "initialize SHA-256 repository based on event SHA length before checkout; persist-credentials false",
+    "new_run": "pending final evidence commit"
+  },
+  "scope": "No production schema, seed, auth implementation, data migration, deployment or F05."
+}

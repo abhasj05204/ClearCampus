@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 format:check
+> prettier --check apps packages scripts tests .github/workflows package.json turbo.json compose.yaml eslint.config.mjs vitest.config.ts playwright.config.ts
+
+Checking formatting...
+All matched files use Prettier code style!

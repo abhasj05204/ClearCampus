@@ -8,3 +8,5 @@
 - V2 relocated byte-for-byte to legacy/v2, original history available. Exclude legacy deps/build from new workspace and never silently ship unsafe auth. Existing deployment untouched. No data migrated.
 - Tests use disposable native PostgreSQL or Compose/CI service; schema not applied. Docker absent in local validation executor; TCP connectivity separate. No real students/data.
 - Foundation only, not production-ready. ESLint 9 compatibility retained because attempting ESLint 10 with current dependency tree yielded peer-resolution failure; review supported lint toolchain in F05. No forced peer install.
+
+- CI repository uses SHA-256 Git object format; first hosted checkout failed on default SHA-1. Initialize SHA-256 Git before standard checkout when event SHA has 64 characters; standard SHA-1 repos keep normal checkout. Checkout persists no token.
