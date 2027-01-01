@@ -1,0 +1,49 @@
+name: ClearCampus F04 CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'phase/f04-foundation']
+permissions:
+  contents: read
+concurrency:
+  group: f04-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_DB: clearcampus_ci
+          POSTGRES_USER: clearcampus_ci
+          POSTGRES_PASSWORD: ci-ephemeral-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clearcampus_ci -d clearcampus_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://clearcampus_ci:ci-ephemeral-only@127.0.0.1:5432/clearcampus_ci?connect_timeout=3
+      NEXT_TELEMETRY_DISABLED: '1'
+      TURBO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@11.21.3
+      - run: npm ci --no-fund
+      - run: npm run ci
+      - run: npm run test:db
+      - run: npm run test:http
+      - run: npm run test:legacy
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=high
+      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: POSTGRES_PASSWORD=ci-ephemeral-only docker compose config --quiet

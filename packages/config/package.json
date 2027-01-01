@@ -1,0 +1,9 @@
+{
+  "name": "@clearcampus/config",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json"
+  }
+}

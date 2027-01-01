@@ -1,0 +1,54 @@
+{
+  "name": "clearcampus",
+  "private": true,
+  "version": "0.4.0",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "npm": ">=11 <12"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:packages && node scripts/run-tool.mjs turbo run dev --filter=@clearcampus/web --filter=@clearcampus/api",
+    "build:packages": "node scripts/run-tool.mjs turbo run build --filter=./packages/*",
+    "build": "node scripts/run-tool.mjs turbo run build",
+    "typecheck": "node scripts/run-tool.mjs turbo run typecheck",
+    "lint": "eslint apps packages scripts tests --max-warnings 0",
+    "format:check": "prettier --check apps packages scripts tests .github/workflows package.json turbo.json compose.yaml eslint.config.mjs vitest.config.ts playwright.config.ts",
+    "format": "prettier --write apps packages scripts tests .github/workflows package.json turbo.json compose.yaml eslint.config.mjs vitest.config.ts playwright.config.ts",
+    "test": "npm run build:packages && vitest run",
+    "test:e2e": "playwright test",
+    "test:db": "npm run build:packages && node scripts/db-smoke.mjs",
+    "test:baseline": "node scripts/verify-baseline.mjs",
+    "test:integration": "npm run build:packages && vitest run tests/integration",
+    "test:legacy": "cd legacy/v2 && node --import tsx tests/clearance.mjs && node --import tsx tests/workflow.mjs",
+    "ci": "npm run test:baseline && npm run build && npm run typecheck && npm run lint && npm run format:check && npm run test",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "test:http": "node scripts/http-smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.56.0",
+    "typescript": "5.9.3",
+    "turbo": "2.11.19",
+    "prettier": "^3.8.0",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.0.0",
+    "globals": "^16.0.0",
+    "eslint-config-next": "16.5.3"
+  },
+  "type": "module",
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "prisma": {
+      "mysql2": "3.27.0"
+    }
+  }
+}

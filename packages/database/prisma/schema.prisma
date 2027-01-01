@@ -1,0 +1,12 @@
+// F04 connectivity only. F03 schema remains intact in docs/architecture/schema.
+// No application tables, migrations, seed or production records.
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension = "js"
+}
+datasource db {
+  provider = "postgresql"
+}
