@@ -1,0 +1,26 @@
+erDiagram
+  CATALOG_RELEASES {
+    uuid id PK
+    uuid approved_by FK
+  }
+  CATALOG_RELEASE_RECORDS {
+    uuid id PK
+    uuid release_id FK
+  }
+  CATALOG_REVIEW_ITEMS {
+    uuid id PK
+    uuid release_id FK
+  }
+  CATALOG_REVIEW_EVENTS {
+    uuid id PK
+    uuid item_id FK
+    uuid actor_id FK
+  }
+  USERS {
+    uuid id PK
+  }
+  USERS o|--o{ CATALOG_RELEASES : "approved_by"
+  CATALOG_RELEASES ||--o{ CATALOG_RELEASE_RECORDS : "release_id"
+  CATALOG_RELEASES ||--o{ CATALOG_REVIEW_ITEMS : "release_id"
+  CATALOG_REVIEW_ITEMS ||--o{ CATALOG_REVIEW_EVENTS : "item_id"
+  USERS ||--o{ CATALOG_REVIEW_EVENTS : "actor_id"

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "dd6c77f4-8bc6-565b-90a7-a04553b2b229",
+    "college_id": "31713f91-b558-54b8-89e6-10d6f8935754",
+    "field": "integrated_mba_authority",
+    "description": "AICTE EOA p3 lists integrated MBA 60 under DAVV despite AKU constituent identity.",
+    "resolution": "Keep the regulator claim in evidence log; obtain actual university affiliation/award confirmation before onboarding. v1.5: 2026 EOA source located; no correction of integrated MBA award authority.",
+    "source_id": "cc6b7ab9-a394-5b37-a185-d2b91ad21a23",
+    "status": "OPEN"
+  },
+  {
+    "id": "3b749cfe-c565-5305-93de-3745f9bdd587",
+    "college_id": "24fdb012-c6b2-505d-a614-ce81ddf5679a",
+    "field": "integrated_mba_authority",
+    "description": "AICTE EOA p3 lists integrated MBA 60 under DAVV despite AKU constituent identity.",
+    "resolution": "Keep the regulator claim in evidence log; obtain actual university affiliation/award confirmation before onboarding. v1.5: Constituent identity does not settle DAVV versus AKU integrated MBA claim.",
+    "source_id": "98bf266b-5f59-5724-8aa3-254aeccf31dc",
+    "status": "OPEN"
+  },
+  {
+    "id": "4a2e2c7b-d637-5445-ab72-9d56cf3c3dd6",
+    "college_id": "bf5455bf-0ced-50eb-9e47-fce86486da36",
+    "field": "identity",
+    "description": "Historical RIT vs 2026 official DTE name LNCTS (RIT); legal continuity unconfirmed",
+    "resolution": "Quarantine RIT, obtain merger/rename order; no double count of active colleges. v1.5: No legal merger/name-change order found.",
+    "source_id": "7e9859b0-dca6-5c37-92f4-c8173155d4c0",
+    "status": "OPEN"
+  },
+  {
+    "id": "96ef49d4-6d0e-5dc2-9b21-8acd7bbe7fdf",
+    "college_id": "a8cb69e7-4ad8-522d-b8e4-54a23756a6a8",
+    "field": "ownership",
+    "description": "Official group overview describes government college; DTE mirror categorizes private.",
+    "resolution": "Keep ownership Unknown until AICTE legal type verified.",
+    "source_id": "4db0030c-2154-5a47-84b3-277324d5a175",
+    "status": "RESOLVED_FOR_SESSION"
+  },
+  {
+    "id": "26bf95c1-cd10-5729-b10f-d64290266476",
+    "college_id": "08627ce9-2e9e-5ab7-be34-60027fb7cfa0",
+    "field": "program_count",
+    "description": "University overview enumerates seven BTech branches; 2026 brochure/DTE mirror nine.",
+    "resolution": "IET official academics page and DAVV prospectus both list nine branches; intake still source-scoped.",
+    "source_id": "09701285-49bd-59a4-80f0-af269eed5c19",
+    "status": "RESOLVED_FOR_CATALOG"
+  },
+  {
+    "id": "eff048c7-28c0-54d2-b0f1-9726cec544e5",
+    "college_id": "79feedcd-48b5-5ae7-88e6-47d7b8965b75",
+    "field": "cyber_security",
+    "description": "Programs page lists Cyber Security, homepage current BTech list omits it.",
+    "resolution": "Official school catalog includes Cyber Security; current dated admission/intake confirmation still required. v1.5: Official marketing discussion found; no session-specific approval or intake.",
+    "source_id": "49bce04c-2d8c-515b-8877-2bec7b319917",
+    "status": "OPEN"
+  },
+  {
+    "id": "19ed653f-ede6-596f-8445-66bb9d59adbd",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "field": "pg_titles",
+    "description": "Group admissions MTech AIDS/IoT vs older individual PG page AIML/IT; titles differ.",
+    "resolution": "Use group catalog and request current EOA. v1.5: Catalog found; no award-title corrigendum.",
+    "source_id": "95b14566-40dd-52d5-8b26-0d01d112b7ed",
+    "status": "OPEN"
+  },
+  {
+    "id": "710012bb-5b33-5cf8-8c94-717843a0c17d",
+    "college_id": "71c82488-dd72-5f51-9e8b-0778e6991238",
+    "field": "current_programs",
+    "description": "Group catalog lists six UG branches; DTE mirror 2026 lists two courses.",
+    "resolution": "Catalog is not current seat matrix; direct DTE/EOA reconciliation.",
+    "source_id": "ff12fada-7f84-507a-8961-be0c43946c75",
+    "status": "RESOLVED_FOR_SESSION"
+  },
+  {
+    "id": "8b386679-2200-597e-bbc9-147fcb9e5e57",
+    "college_id": "24e3473e-0d6e-5312-8345-c02d78c0e4ca",
+    "field": "current_programs",
+    "description": "Group catalog five branches; official DTE first round 2026 lists CE, CSE, EC.",
+    "resolution": "Confirm all approved branches, including any with no allotments. No absence-as-closure inference.",
+    "source_id": "7e9859b0-dca6-5c37-92f4-c8173155d4c0",
+    "status": "RESOLVED_FOR_SESSION"
+  },
+  {
+    "id": "37ff4400-78b0-5e28-83da-67ff45e216cc",
+    "college_id": "29496872-e77f-5b36-b5f8-a33e7ee94df6",
+    "field": "intake_2026",
+    "description": "Undated catalog differed from 2026 AICTE corrigendum on CSE-IoT, EEE and working-professional branches.",
+    "resolution": "Resolved for 2026 EOA scope: supersede undated catalog, closure zero new intake. Previous cohort status unaffected.",
+    "source_id": "854bd2c2-6dea-5f33-b3b5-a1aea1ef5dff",
+    "status": "RESOLVED_FOR_SESSION"
+  },
+  {
+    "id": "cd4117df-e9e9-5016-9285-2ef48aceb426",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "field": "curriculum_code",
+    "description": "RGPV semester VIII scheme lists Human Computer Interaction as AL804(D) under open electives, inconsistent with AL803 slot.",
+    "resolution": "Keep literal code and CONFLICTING; coordinator/registrar must resolve. v1.5: Academic page found; precise code discrepancy remains.",
+    "source_id": "e263d4d2-5e9b-57ac-870f-f7be993e26eb",
+    "status": "OPEN"
+  },
+  {
+    "id": "3b65d8e7-b623-5e8a-9b2a-20dc202726b4",
+    "college_id": "28132779-a104-5315-be37-46e7e30df517",
+    "field": "dashboard_site",
+    "description": "Second IPS dashboard application uses main Rajendra Nagar address; off-campus scope uncertain.",
+    "resolution": "Do not treat as verified Vijay Nagar approved intake until institute confirms. v1.5: Site-specific admissions page; no site-specific EOA reconciliation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a",
+    "status": "OPEN"
+  },
+  {
+    "id": "6e72ee77-b3f6-5873-80ed-25f64715341b",
+    "college_id": "2dadce42-c37c-5146-b4fa-bcd985d59e2b",
+    "field": "dashboard_scope",
+    "description": "Dashboard School of Business Management record includes engineering, pharmacy and management; award authority/type not explicit.",
+    "resolution": "Official campus page identifies five distinct schools; mixed dashboard remains quarantined until application/course mapping confirmed. v1.5: SBM identity clearer; engineering dashboard rows cannot be assigned to teaching school.",
+    "source_id": "fb4cc829-e51f-571c-888a-f5ceb4990c4d",
+    "status": "OPEN"
+  },
+  {
+    "id": "f01bbc2f-60fd-5a1e-9b6a-56a0c42770e9",
+    "college_id": "6a627222-6610-5286-99c3-b8ae9054bc82",
+    "field": "dashboard_eoa",
+    "description": "Dated approval letter contains two branches missing from dashboard.",
+    "resolution": "Retain letter evidence; check current corrigendum and dashboard refresh. v1.5: EOA source rechecked; discrepancy not corrected by regulator.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a",
+    "status": "OPEN"
+  },
+  {
+    "id": "a7c36b2b-2ffb-58ec-9b05-849a2ba71995",
+    "college_id": "71c82488-dd72-5f51-9e8b-0778e6991238",
+    "field": "electrical_branch",
+    "description": "Group catalog EE differs from dashboard EEE.",
+    "resolution": "Keep source-scoped rows; confirm award and branch name before enrollment. v1.5: Electrical label confirmed in catalog; regulator EEE mismatch persists.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a",
+    "status": "OPEN"
+  },
+  {
+    "id": "1943779e-a96a-525f-badb-a9f1c4b294e8",
+    "college_id": "57df99f0-ec11-550f-ae5d-d4b83e977a53",
+    "field": "degree_authority_transition",
+    "description": "22 Jan 2026 deemed university declaration vs 30 Apr 2026 EOA naming DAVV.",
+    "resolution": "Do not onboard until actual cohort award transition confirmed. v1.5: Deemed status is not a program-level transition order.",
+    "source_id": "494f8246-ed5e-51b5-9648-d7dced4f834c",
+    "status": "OPEN"
+  },
+  {
+    "id": "319c9a9b-266e-5a7d-a4c1-ab131c85655f",
+    "college_id": "08627ce9-2e9e-5ab7-be34-60027fb7cfa0",
+    "field": "design_teaching_unit",
+    "description": "AICTE IET application has Product Design; DAVID is named design school.",
+    "resolution": "Separate DAVID catalog; preserve dashboard observation, do not count as independent verified IET offering. v1.5: Teaching unit identified with 30 seats; dashboard 60 discrepancy remains open.",
+    "source_id": "ba851254-d2f8-5b6a-81a4-f9bd8a0c9b4b",
+    "status": "OPEN"
+  },
+  {
+    "id": "9eaf0216-05e6-568f-82df-f72d8cdc41a0",
+    "college_id": "b82d8b34-7cef-5821-a951-377b364d7f6f",
+    "field": "proposed_curriculum",
+    "description": "Proposed CE 2026-30 scheme semester III printed AY and semester VII elective category inconsistent.",
+    "resolution": "Retain source labels; registrar confirm before assigning cohort. v1.5: No adopted 2026-30 scheme replacing proposed curriculum found.",
+    "source_id": "5950519a-de88-5b1e-a2d7-06cd3c06513f",
+    "status": "OPEN"
+  }
+]

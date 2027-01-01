@@ -1,0 +1,1177 @@
+erDiagram
+  COURSES {
+    uuid id PK
+    text code
+    text name
+    text degree_level
+    integer typical_years
+    text typical_term_system
+    text remarks
+  }
+  DATA_SOURCES {
+    uuid id PK
+    text url
+    text title
+    text source_type
+    date publication_date
+    text document_session
+    date retrieved_on
+    boolean official
+  }
+  SPECIALIZATIONS {
+    uuid id PK
+    text name
+    text normalized_name
+    text scope
+  }
+  STATES {
+    uuid id PK
+    text name
+    text country
+    text state_code
+  }
+  COLLEGE_GROUPS {
+    uuid id PK
+    text name
+    uuid source_id FK
+    text verification_status
+  }
+  DISTRICTS {
+    uuid id PK
+    text name
+    uuid state_id FK
+  }
+  COLLEGES {
+    uuid id PK
+    text key
+    text official_name
+    text short_name
+    uuid group_id FK
+    text category
+    text ownership
+    text autonomous_status
+    uuid district_id FK
+    text locality
+    text address
+    integer established_year
+    text official_identifier
+    text website_or_source
+    text status
+    text verification_status
+    uuid source_id FK
+    date verification_date
+    text remarks
+    uuid establishment_address_source_id FK
+    uuid dte_identity_source_id FK
+    integer dte_reported_established_year
+    text dte_reported_institution_type
+  }
+  UNIVERSITIES {
+    uuid id PK
+    text key
+    text official_name
+    text abbreviation
+    text authority_type
+    boolean degree_awarding_authority
+    uuid district_id FK
+    text city
+    integer established_year
+    text official_website
+    text official_address
+    text ugc_recognition
+    text official_code
+    text status
+    text verification_status
+    uuid source_id FK
+    date verification_date
+    text remarks
+    uuid recognition_source_id FK
+    text recognition_notes
+  }
+  COLLEGE_AFFILIATIONS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    text relationship_type
+    text scope
+    date valid_from
+    date valid_to
+    text document_session
+    text verification_status
+    uuid source_id FK
+    text remarks
+  }
+  DEPARTMENTS {
+    uuid id PK
+    uuid college_id FK
+    text name
+    text department_code
+    text mapping_type
+    text verification_status
+    uuid source_id FK
+    text remarks
+  }
+  INSTITUTION_RELATIONSHIPS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    text relationship_type
+    uuid parent_college_id FK
+    uuid source_id FK
+    text verification_status
+  }
+  COLLEGE_PROGRAMS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    uuid affiliation_id FK
+    uuid course_id FK
+    uuid department_id FK
+    uuid specialization_id FK
+    text source_program_name
+    text academic_session
+    integer duration_years
+    text term_system
+    integer published_intake
+    text intake_basis
+    text program_status
+    text verification_status
+    uuid source_id FK
+    date verification_date
+    text remarks
+  }
+  CATALOG_RELEASES {
+    uuid id PK
+    text version
+    text archive_sha256
+    text seed_sha256
+    jsonb manifest
+    timestamptz approved_at
+    uuid approved_by FK
+    text state
+  }
+  CATALOG_RELEASE_RECORDS {
+    uuid id PK
+    uuid release_id FK
+    text source_table
+    text source_key
+    jsonb payload
+    text row_sha256
+    text disposition
+  }
+  CATALOG_REVIEW_ITEMS {
+    uuid id PK
+    uuid release_id FK
+    text category
+    text source_key
+    text reason
+    jsonb payload
+    text state
+    integer version
+  }
+  CATALOG_REVIEW_EVENTS {
+    uuid id PK
+    uuid item_id FK
+    uuid actor_id FK
+    text decision
+    text evidence_uri
+    text reason
+    timestamptz created_at
+  }
+  USERS {
+    uuid id PK
+    text display_name
+    text email
+    timestamptz disabled_at
+    integer auth_epoch
+    timestamptz created_at
+  }
+  IDENTITIES {
+    uuid id PK
+    uuid user_id FK
+    text issuer
+    text subject
+    timestamptz email_verified_at
+    timestamptz linked_at
+  }
+  SESSIONS {
+    uuid id PK
+    uuid user_id FK
+    text token_hash
+    integer auth_epoch
+    timestamptz expires_at
+    timestamptz revoked_at
+    timestamptz mfa_at
+    timestamptz created_at
+  }
+  TENANTS {
+    uuid id PK
+    text state
+    uuid activated_by FK
+    timestamptz activated_at
+    text timezone
+    integer version
+  }
+  MEMBERS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid user_id FK
+    text institution_code
+    text status
+    date joined_on
+    date left_on
+    integer version
+  }
+  ROLES {
+    text code PK
+    text label
+  }
+  PERMISSIONS {
+    text code PK
+    text description
+  }
+  ROLE_PERMISSIONS {
+    text role_code PK
+    text permission_code PK
+  }
+  ROLE_GRANTS {
+    uuid id PK
+    uuid user_id FK
+    text role_code FK
+    uuid tenant_id FK
+    uuid university_id FK
+    uuid department_id FK
+    uuid section_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+    timestamptz revoked_at
+    uuid granted_by FK
+    uuid approved_by FK
+    integer version
+  }
+  GRANT_PERMISSIONS {
+    uuid grant_id PK
+    text role_code FK
+    text permission_code PK
+  }
+  INVITATIONS {
+    uuid id PK
+    uuid tenant_id FK
+    text email
+    text token_hash
+    text requested_role FK
+    uuid issued_by FK
+    timestamptz expires_at
+    uuid claimed_by FK
+    timestamptz claimed_at
+    timestamptz revoked_at
+  }
+  BREAK_GLASS_REQUESTS {
+    uuid id PK
+    uuid requester_id FK
+    uuid reviewer_id FK
+    uuid tenant_id FK
+    text reason
+    text resource_ref
+    timestamptz expires_at
+    text state
+    timestamptz created_at
+  }
+  ACADEMIC_DEPARTMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid catalog_department_id FK
+    text code
+    text name
+    text state
+    integer version
+  }
+  FACULTY_PROFILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid member_id FK
+    uuid department_id FK
+    text designation
+    text state
+  }
+  STUDENT_PROFILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid member_id FK
+    text registration_code
+    text state
+  }
+  PROGRAM_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid catalog_program_id FK
+    uuid department_id FK
+    text program_code
+    text term_system
+    integer duration_years
+    integer term_count
+    date effective_from
+    date effective_to
+    text evidence_uri
+    uuid confirmed_by FK
+    text state
+    integer version
+  }
+  ACADEMIC_SESSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    text label
+    date starts_on
+    date ends_on
+    text state
+    integer version
+  }
+  COHORTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    uuid admission_session_id FK
+    text code
+    text state
+    integer version
+  }
+  CURRICULUM_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    text version_label
+    date effective_from
+    text state
+    uuid created_by FK
+    uuid approved_by FK
+    timestamptz approved_at
+  }
+  SUBJECTS {
+    uuid id PK
+    uuid tenant_id FK
+    text code
+    text title
+    uuid department_id FK
+    text state
+  }
+  CURRICULUM_SUBJECTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid curriculum_id FK
+    uuid subject_id FK
+    integer term_no
+    numeric62 credits
+    text kind
+    text requirement
+  }
+  COHORT_TERMS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid cohort_id FK
+    uuid program_id FK
+    uuid session_id FK
+    uuid curriculum_id FK
+    integer year_no
+    integer term_no
+    date starts_on
+    date ends_on
+    text state
+    integer version
+  }
+  SECTIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid cohort_term_id FK
+    uuid cohort_id FK
+    text code
+    text state
+    integer version
+  }
+  ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid student_id FK
+    uuid cohort_id FK
+    date admitted_on
+    date ended_on
+    text state
+    uuid previous_enrollment_id FK
+    integer version
+  }
+  SECTION_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid enrollment_id FK
+    uuid section_id FK
+    uuid cohort_id FK
+    uuid cohort_term_id FK
+    date starts_on
+    date ends_on
+    text state
+    integer version
+  }
+  MAPPING_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    integer revision
+    text state
+    uuid created_by FK
+    timestamptz submitted_at
+    uuid reviewed_by FK
+    timestamptz reviewed_at
+    text review_reason
+    timestamptz published_at
+    integer version
+  }
+  SUBJECT_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    uuid mapping_id FK
+    uuid curriculum_subject_id FK
+    text state
+  }
+  TEACHING_ASSIGNMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid faculty_id FK
+    text assignment_kind
+    date starts_on
+    date ends_on
+    text state
+  }
+  SUBJECT_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid section_enrollment_id FK
+    uuid section_id FK
+    date starts_on
+    date ends_on
+    text state
+  }
+  ATTENDANCE_POLICIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    integer revision
+    numeric52 threshold_pct
+    text zero_held_rule
+    text state
+    uuid created_by FK
+    uuid approved_by FK
+    date effective_from
+  }
+  ATTENDANCE_REGISTERS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid policy_id FK
+    text mode
+    text state
+    uuid closed_by FK
+    timestamptz closed_at
+    integer version
+  }
+  ATTENDANCE_PERIODS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid register_id FK
+    uuid subject_offering_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+    integer planned_held
+    text state
+  }
+  ATTENDANCE_ENTRIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid period_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    integer revision
+    integer attended
+    integer held
+    text record_state
+    text decision
+    uuid recorded_by FK
+    text reason
+    timestamptz created_at
+    uuid correction_id FK
+  }
+  ASSESSMENT_SCHEMES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    integer revision
+    text state
+    uuid created_by FK
+    uuid approved_by FK
+    timestamptz published_at
+  }
+  ASSESSMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid scheme_id FK
+    uuid subject_offering_id FK
+    text code
+    text title
+    numeric82 max_score
+    numeric52 weight_pct
+    boolean required
+    date assessment_on
+  }
+  MARK_ENTRIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid assessment_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    integer revision
+    numeric82 score
+    text mark_state
+    text publication_state
+    uuid recorded_by FK
+    uuid published_by FK
+    timestamptz published_at
+    text reason
+    timestamptz created_at
+    uuid correction_id FK
+  }
+  FILE_ASSETS {
+    uuid id PK
+    uuid tenant_id FK
+    text object_key
+    text sha256
+    text original_name
+    text media_type
+    bigint size_bytes
+    text state
+    uuid created_by FK
+    timestamptz created_at
+    timestamptz expires_at
+    timestamptz scanned_at
+    text intent_type
+    uuid intent_resource_id
+    integer version
+  }
+  TASKS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    text state
+    uuid created_by FK
+    integer version
+  }
+  TASK_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_id FK
+    integer revision
+    text title
+    text instructions
+    boolean required
+    text kind
+    timestamptz opens_at
+    timestamptz due_at
+    boolean allow_resubmission
+    timestamptz published_at
+    uuid created_by FK
+    timestamptz created_at
+  }
+  TASK_FILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_version_id FK
+    uuid file_id FK
+  }
+  TASK_EXTENSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    timestamptz extended_due_at
+    text reason
+    uuid approved_by FK
+    timestamptz created_at
+  }
+  SUBMISSION_ATTEMPTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_id FK
+    uuid task_version_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    integer attempt_no
+    uuid submitted_by FK
+    timestamptz submitted_at
+    text kind
+    text physical_receipt
+  }
+  SUBMISSION_FILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attempt_id FK
+    uuid file_id FK
+  }
+  SUBMISSION_REVIEWS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attempt_id FK
+    integer revision
+    uuid reviewed_by FK
+    text decision
+    text feedback
+    timestamptz reviewed_at
+  }
+  CLEARANCE_POLICIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    uuid attendance_policy_id FK
+    integer revision
+    boolean requires_marks
+    numeric52 min_marks_pct
+    boolean allow_exceptions
+    text state
+    uuid created_by FK
+    uuid approved_by FK
+    timestamptz created_at
+  }
+  EXAM_CYCLES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid cohort_term_id FK
+    uuid program_id FK
+    uuid policy_id FK
+    text label
+    timestamptz opens_at
+    timestamptz closes_at
+    text state
+    integer version
+  }
+  EXAM_CASES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid exam_cycle_id FK
+    uuid cohort_term_id FK
+    uuid section_enrollment_id FK
+    text state
+    integer version
+    timestamptz created_at
+  }
+  CASE_REQUIREMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid case_id FK
+    uuid section_enrollment_id FK
+    uuid subject_enrollment_id FK
+    boolean required
+    timestamptz created_at
+  }
+  SUBJECT_SIGNOFFS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid requirement_id FK
+    integer revision
+    uuid actor_id FK
+    text decision
+    text reason
+    timestamptz created_at
+  }
+  CASE_EXCEPTIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid case_id FK
+    uuid requirement_id FK
+    uuid requested_by FK
+    uuid reviewed_by FK
+    text state
+    text gate
+    text reason
+    uuid evidence_file_id FK
+    timestamptz created_at
+    timestamptz reviewed_at
+    integer version
+  }
+  CLEARANCE_DECISIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid case_id FK
+    integer revision
+    text decision
+    uuid actor_id FK
+    uuid policy_id FK
+    jsonb snapshot
+    text snapshot_hash
+    text reason
+    text document_ref
+    timestamptz created_at
+  }
+  FORWARDING_EVENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid case_id FK
+    uuid decision_id FK
+    uuid actor_id FK
+    text reference
+    uuid receipt_file_id FK
+    timestamptz forwarded_at
+    timestamptz created_at
+  }
+  CORRECTION_REQUESTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attendance_entry_id FK
+    uuid mark_entry_id FK
+    uuid case_id FK
+    uuid member_id FK
+    uuid requested_by FK
+    uuid reviewed_by FK
+    text reason
+    text state
+    timestamptz reviewed_at
+    timestamptz created_at
+    integer version
+  }
+  TENANT_CONFIG_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    integer revision
+    text state
+    jsonb config
+    uuid created_by FK
+    uuid approved_by FK
+    timestamptz created_at
+  }
+  IMPORT_JOBS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid requested_by FK
+    text state
+    uuid source_file_id FK
+    uuid approved_by FK
+    timestamptz created_at
+    integer version
+  }
+  IMPORT_ROWS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid job_id FK
+    integer row_number
+    jsonb payload
+    jsonb validation_errors
+    text state
+    uuid result_member_id FK
+  }
+  AUDIT_EVENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid actor_id FK
+    uuid grant_id FK
+    text action
+    text resource_type
+    uuid resource_id
+    text request_id
+    jsonb before_patch
+    jsonb after_patch
+    text reason
+    text result
+    timestamptz created_at
+  }
+  PLATFORM_AUDIT_EVENTS {
+    uuid id PK
+    uuid actor_id FK
+    text action
+    text resource_ref
+    text request_id
+    jsonb details
+    timestamptz created_at
+  }
+  IDEMPOTENCY_KEYS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid actor_id FK
+    uuid grant_id FK
+    text route
+    text key
+    text request_hash
+    integer response_status
+    text result_ref
+    timestamptz expires_at
+    timestamptz created_at
+  }
+  OUTBOX_EVENTS {
+    uuid id PK
+    uuid tenant_id FK
+    text event_type
+    uuid aggregate_id
+    integer aggregate_version
+    jsonb payload
+    text state
+    integer attempt_count
+    timestamptz available_at
+    timestamptz lease_until
+    timestamptz created_at
+  }
+  NOTIFICATIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid recipient_member_id FK
+    uuid event_id FK
+    text template_key
+    text resource_ref
+    timestamptz read_at
+    timestamptz created_at
+  }
+  NOTIFICATION_PREFERENCES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid recipient_member_id FK
+    text channel
+    text event_type
+    boolean enabled
+  }
+  NOTIFICATION_DELIVERIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid notification_id FK
+    text channel
+    integer attempt_no
+    text state
+    text provider_ref
+    text error_code
+    timestamptz created_at
+  }
+  EXPORT_JOBS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid actor_id FK
+    uuid grant_id FK
+    text report_kind
+    jsonb scope_filter
+    text state
+    uuid file_id FK
+    timestamptz expires_at
+    timestamptz created_at
+  }
+  MIGRATION_RUNS {
+    uuid id PK
+    text source_hash
+    text state
+    jsonb counts
+    timestamptz started_at
+    timestamptz completed_at
+  }
+  MIGRATION_CROSSWALK {
+    uuid id PK
+    uuid run_id FK
+    text legacy_table
+    text legacy_key
+    text target_table
+    uuid target_id
+    text state
+    text row_hash
+    text reason
+  }
+  GOVERNANCE_REQUESTS {
+    uuid id PK
+    text kind
+    uuid requested_by FK
+    uuid reviewed_by FK
+    uuid target_tenant_id FK
+    uuid target_university_id FK
+    jsonb proposal
+    text state
+    text reason
+    timestamptz created_at
+    timestamptz reviewed_at
+    integer version
+  }
+  MAPPING_SUBJECT_PROPOSALS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid mapping_id FK
+    text code
+    text title
+    text kind
+    text requirement
+    numeric62 credits
+    uuid confirmed_curriculum_subject_id FK
+    text state
+    text review_reason
+  }
+  MAPPING_TEACHER_PROPOSALS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_proposal_id FK
+    uuid faculty_id FK
+    text assignment_kind
+    date starts_on
+    date ends_on
+  }
+  TEACHER_CHANGE_REQUESTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid faculty_id FK
+    uuid replaces_assignment_id FK
+    text assignment_kind
+    date starts_on
+    date ends_on
+    uuid requested_by FK
+    uuid reviewed_by FK
+    text reason
+    text state
+    timestamptz created_at
+    integer version
+  }
+  DATA_SOURCES ||--o{ COLLEGE_GROUPS : "source_id"
+  STATES ||--o{ DISTRICTS : "state_id"
+  COLLEGE_GROUPS o|--o{ COLLEGES : "group_id"
+  DISTRICTS ||--o{ COLLEGES : "district_id"
+  DATA_SOURCES ||--o{ COLLEGES : "source_id"
+  DATA_SOURCES o|--o{ COLLEGES : "establishment_address_source_id"
+  DATA_SOURCES o|--o{ COLLEGES : "dte_identity_source_id"
+  DISTRICTS ||--o{ UNIVERSITIES : "district_id"
+  DATA_SOURCES ||--o{ UNIVERSITIES : "source_id"
+  DATA_SOURCES ||--o{ UNIVERSITIES : "recognition_source_id"
+  COLLEGES ||--o{ COLLEGE_AFFILIATIONS : "college_id"
+  UNIVERSITIES ||--o{ COLLEGE_AFFILIATIONS : "university_id"
+  DATA_SOURCES ||--o{ COLLEGE_AFFILIATIONS : "source_id"
+  COLLEGES ||--o{ DEPARTMENTS : "college_id"
+  DATA_SOURCES ||--o{ DEPARTMENTS : "source_id"
+  COLLEGES ||--o{ INSTITUTION_RELATIONSHIPS : "college_id"
+  UNIVERSITIES ||--o{ INSTITUTION_RELATIONSHIPS : "university_id"
+  COLLEGES o|--o{ INSTITUTION_RELATIONSHIPS : "parent_college_id"
+  DATA_SOURCES ||--o{ INSTITUTION_RELATIONSHIPS : "source_id"
+  COLLEGES ||--o{ COLLEGE_PROGRAMS : "college_id"
+  UNIVERSITIES o|--o{ COLLEGE_PROGRAMS : "university_id"
+  COLLEGE_AFFILIATIONS o|--o{ COLLEGE_PROGRAMS : "affiliation_id"
+  COURSES ||--o{ COLLEGE_PROGRAMS : "course_id"
+  DEPARTMENTS o|--o{ COLLEGE_PROGRAMS : "department_id"
+  SPECIALIZATIONS o|--o{ COLLEGE_PROGRAMS : "specialization_id"
+  DATA_SOURCES ||--o{ COLLEGE_PROGRAMS : "source_id"
+  COLLEGE_AFFILIATIONS o|--o{ COLLEGE_PROGRAMS : "affiliation_id/college_id/university_id"
+  DEPARTMENTS o|--o{ COLLEGE_PROGRAMS : "department_id/college_id"
+  USERS o|--o{ CATALOG_RELEASES : "approved_by"
+  CATALOG_RELEASES ||--o{ CATALOG_RELEASE_RECORDS : "release_id"
+  CATALOG_RELEASES ||--o{ CATALOG_REVIEW_ITEMS : "release_id"
+  CATALOG_REVIEW_ITEMS ||--o{ CATALOG_REVIEW_EVENTS : "item_id"
+  USERS ||--o{ CATALOG_REVIEW_EVENTS : "actor_id"
+  USERS ||--o{ IDENTITIES : "user_id"
+  USERS ||--o{ SESSIONS : "user_id"
+  COLLEGES ||--o| TENANTS : "id"
+  USERS o|--o{ TENANTS : "activated_by"
+  TENANTS ||--o{ MEMBERS : "tenant_id"
+  USERS ||--o{ MEMBERS : "user_id"
+  ROLES ||--o{ ROLE_PERMISSIONS : "role_code"
+  PERMISSIONS ||--o{ ROLE_PERMISSIONS : "permission_code"
+  USERS ||--o{ ROLE_GRANTS : "user_id"
+  USERS ||--o{ ROLE_GRANTS : "granted_by"
+  USERS ||--o{ ROLE_GRANTS : "approved_by"
+  ROLES ||--o{ ROLE_GRANTS : "role_code"
+  TENANTS o|--o{ ROLE_GRANTS : "tenant_id"
+  UNIVERSITIES o|--o{ ROLE_GRANTS : "university_id"
+  MEMBERS o|--o{ ROLE_GRANTS : "tenant_id/user_id"
+  ACADEMIC_DEPARTMENTS o|--o{ ROLE_GRANTS : "tenant_id/department_id"
+  SECTIONS o|--o{ ROLE_GRANTS : "tenant_id/section_id"
+  ROLE_GRANTS ||--o{ GRANT_PERMISSIONS : "grant_id/role_code"
+  ROLE_PERMISSIONS ||--o{ GRANT_PERMISSIONS : "role_code/permission_code"
+  TENANTS ||--o{ INVITATIONS : "tenant_id"
+  ROLES ||--o{ INVITATIONS : "requested_role"
+  USERS ||--o{ INVITATIONS : "issued_by"
+  USERS o|--o{ INVITATIONS : "claimed_by"
+  USERS ||--o{ BREAK_GLASS_REQUESTS : "requester_id"
+  USERS o|--o{ BREAK_GLASS_REQUESTS : "reviewer_id"
+  TENANTS ||--o{ BREAK_GLASS_REQUESTS : "tenant_id"
+  TENANTS ||--o{ ACADEMIC_DEPARTMENTS : "tenant_id"
+  DEPARTMENTS o|--o{ ACADEMIC_DEPARTMENTS : "catalog_department_id/tenant_id"
+  TENANTS ||--o{ FACULTY_PROFILES : "tenant_id"
+  MEMBERS ||--o| FACULTY_PROFILES : "tenant_id/member_id"
+  ACADEMIC_DEPARTMENTS ||--o{ FACULTY_PROFILES : "tenant_id/department_id"
+  TENANTS ||--o{ STUDENT_PROFILES : "tenant_id"
+  MEMBERS ||--o| STUDENT_PROFILES : "tenant_id/member_id"
+  TENANTS ||--o{ PROGRAM_OFFERINGS : "tenant_id"
+  COLLEGE_PROGRAMS ||--o{ PROGRAM_OFFERINGS : "catalog_program_id/tenant_id"
+  ACADEMIC_DEPARTMENTS ||--o{ PROGRAM_OFFERINGS : "tenant_id/department_id"
+  USERS ||--o{ PROGRAM_OFFERINGS : "confirmed_by"
+  TENANTS ||--o{ ACADEMIC_SESSIONS : "tenant_id"
+  TENANTS ||--o{ COHORTS : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ COHORTS : "tenant_id/program_id"
+  ACADEMIC_SESSIONS ||--o{ COHORTS : "tenant_id/admission_session_id"
+  TENANTS ||--o{ CURRICULUM_VERSIONS : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ CURRICULUM_VERSIONS : "tenant_id/program_id"
+  USERS ||--o{ CURRICULUM_VERSIONS : "created_by"
+  USERS o|--o{ CURRICULUM_VERSIONS : "approved_by"
+  TENANTS ||--o{ SUBJECTS : "tenant_id"
+  ACADEMIC_DEPARTMENTS o|--o{ SUBJECTS : "tenant_id/department_id"
+  TENANTS ||--o{ CURRICULUM_SUBJECTS : "tenant_id"
+  CURRICULUM_VERSIONS ||--o{ CURRICULUM_SUBJECTS : "tenant_id/curriculum_id"
+  SUBJECTS ||--o{ CURRICULUM_SUBJECTS : "tenant_id/subject_id"
+  TENANTS ||--o{ COHORT_TERMS : "tenant_id"
+  COHORTS ||--o{ COHORT_TERMS : "tenant_id/cohort_id/program_id"
+  CURRICULUM_VERSIONS ||--o{ COHORT_TERMS : "tenant_id/curriculum_id/program_id"
+  ACADEMIC_SESSIONS ||--o{ COHORT_TERMS : "tenant_id/session_id"
+  TENANTS ||--o{ SECTIONS : "tenant_id"
+  COHORT_TERMS ||--o{ SECTIONS : "tenant_id/cohort_term_id/cohort_id"
+  TENANTS ||--o{ ENROLLMENTS : "tenant_id"
+  STUDENT_PROFILES ||--o{ ENROLLMENTS : "tenant_id/student_id"
+  COHORTS ||--o{ ENROLLMENTS : "tenant_id/cohort_id"
+  ENROLLMENTS o|--o{ ENROLLMENTS : "tenant_id/previous_enrollment_id"
+  TENANTS ||--o{ SECTION_ENROLLMENTS : "tenant_id"
+  ENROLLMENTS ||--o{ SECTION_ENROLLMENTS : "tenant_id/enrollment_id/cohort_id"
+  SECTIONS ||--o{ SECTION_ENROLLMENTS : "tenant_id/section_id/cohort_id/cohort_term_id"
+  TENANTS ||--o{ MAPPING_VERSIONS : "tenant_id"
+  SECTIONS ||--o{ MAPPING_VERSIONS : "tenant_id/section_id"
+  USERS ||--o{ MAPPING_VERSIONS : "created_by"
+  USERS o|--o{ MAPPING_VERSIONS : "reviewed_by"
+  TENANTS ||--o{ SUBJECT_OFFERINGS : "tenant_id"
+  MAPPING_VERSIONS ||--o{ SUBJECT_OFFERINGS : "tenant_id/mapping_id/section_id"
+  CURRICULUM_SUBJECTS ||--o{ SUBJECT_OFFERINGS : "tenant_id/curriculum_subject_id"
+  TENANTS ||--o{ TEACHING_ASSIGNMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ TEACHING_ASSIGNMENTS : "tenant_id/subject_offering_id"
+  FACULTY_PROFILES ||--o{ TEACHING_ASSIGNMENTS : "tenant_id/faculty_id"
+  TENANTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/subject_offering_id/section_id"
+  SECTION_ENROLLMENTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/section_enrollment_id/section_id"
+  TENANTS ||--o{ ATTENDANCE_POLICIES : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ ATTENDANCE_POLICIES : "tenant_id/program_id"
+  USERS ||--o{ ATTENDANCE_POLICIES : "created_by"
+  USERS o|--o{ ATTENDANCE_POLICIES : "approved_by"
+  TENANTS ||--o{ ATTENDANCE_REGISTERS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o| ATTENDANCE_REGISTERS : "tenant_id/subject_offering_id"
+  ATTENDANCE_POLICIES ||--o{ ATTENDANCE_REGISTERS : "tenant_id/policy_id"
+  USERS o|--o{ ATTENDANCE_REGISTERS : "closed_by"
+  TENANTS ||--o{ ATTENDANCE_PERIODS : "tenant_id"
+  ATTENDANCE_REGISTERS ||--o{ ATTENDANCE_PERIODS : "tenant_id/register_id/subject_offering_id"
+  TENANTS ||--o{ ATTENDANCE_ENTRIES : "tenant_id"
+  ATTENDANCE_PERIODS ||--o{ ATTENDANCE_ENTRIES : "tenant_id/period_id/subject_offering_id"
+  SUBJECT_ENROLLMENTS ||--o{ ATTENDANCE_ENTRIES : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ ATTENDANCE_ENTRIES : "recorded_by"
+  CORRECTION_REQUESTS o|--o{ ATTENDANCE_ENTRIES : "tenant_id/correction_id"
+  TENANTS ||--o{ ASSESSMENT_SCHEMES : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ ASSESSMENT_SCHEMES : "tenant_id/subject_offering_id"
+  USERS ||--o{ ASSESSMENT_SCHEMES : "created_by"
+  USERS o|--o{ ASSESSMENT_SCHEMES : "approved_by"
+  TENANTS ||--o{ ASSESSMENTS : "tenant_id"
+  ASSESSMENT_SCHEMES ||--o{ ASSESSMENTS : "tenant_id/scheme_id/subject_offering_id"
+  TENANTS ||--o{ MARK_ENTRIES : "tenant_id"
+  ASSESSMENTS ||--o{ MARK_ENTRIES : "tenant_id/assessment_id/subject_offering_id"
+  SUBJECT_ENROLLMENTS ||--o{ MARK_ENTRIES : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ MARK_ENTRIES : "recorded_by"
+  USERS o|--o{ MARK_ENTRIES : "published_by"
+  CORRECTION_REQUESTS o|--o{ MARK_ENTRIES : "tenant_id/correction_id"
+  TENANTS ||--o{ FILE_ASSETS : "tenant_id"
+  USERS ||--o{ FILE_ASSETS : "created_by"
+  TENANTS ||--o{ TASKS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ TASKS : "tenant_id/subject_offering_id"
+  USERS ||--o{ TASKS : "created_by"
+  TENANTS ||--o{ TASK_VERSIONS : "tenant_id"
+  TASKS ||--o{ TASK_VERSIONS : "tenant_id/task_id"
+  USERS ||--o{ TASK_VERSIONS : "created_by"
+  TENANTS ||--o{ TASK_FILES : "tenant_id"
+  TASK_VERSIONS ||--o{ TASK_FILES : "tenant_id/task_version_id"
+  FILE_ASSETS ||--o{ TASK_FILES : "tenant_id/file_id"
+  TENANTS ||--o{ TASK_EXTENSIONS : "tenant_id"
+  TASKS ||--o{ TASK_EXTENSIONS : "tenant_id/task_id/subject_offering_id"
+  SUBJECT_ENROLLMENTS ||--o{ TASK_EXTENSIONS : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ TASK_EXTENSIONS : "approved_by"
+  TENANTS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id"
+  TASKS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id/task_id/subject_offering_id"
+  TASK_VERSIONS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id/task_version_id/task_id"
+  SUBJECT_ENROLLMENTS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ SUBMISSION_ATTEMPTS : "submitted_by"
+  TENANTS ||--o{ SUBMISSION_FILES : "tenant_id"
+  SUBMISSION_ATTEMPTS ||--o{ SUBMISSION_FILES : "tenant_id/attempt_id"
+  FILE_ASSETS ||--o{ SUBMISSION_FILES : "tenant_id/file_id"
+  TENANTS ||--o{ SUBMISSION_REVIEWS : "tenant_id"
+  SUBMISSION_ATTEMPTS ||--o{ SUBMISSION_REVIEWS : "tenant_id/attempt_id"
+  USERS ||--o{ SUBMISSION_REVIEWS : "reviewed_by"
+  TENANTS ||--o{ CLEARANCE_POLICIES : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ CLEARANCE_POLICIES : "tenant_id/program_id"
+  ATTENDANCE_POLICIES ||--o{ CLEARANCE_POLICIES : "tenant_id/attendance_policy_id/program_id"
+  USERS ||--o{ CLEARANCE_POLICIES : "created_by"
+  USERS o|--o{ CLEARANCE_POLICIES : "approved_by"
+  TENANTS ||--o{ EXAM_CYCLES : "tenant_id"
+  COHORT_TERMS ||--o{ EXAM_CYCLES : "tenant_id/cohort_term_id/program_id"
+  CLEARANCE_POLICIES ||--o{ EXAM_CYCLES : "tenant_id/policy_id/program_id"
+  TENANTS ||--o{ EXAM_CASES : "tenant_id"
+  EXAM_CYCLES ||--o{ EXAM_CASES : "tenant_id/exam_cycle_id/cohort_term_id"
+  SECTION_ENROLLMENTS ||--o{ EXAM_CASES : "tenant_id/section_enrollment_id/cohort_term_id"
+  TENANTS ||--o{ CASE_REQUIREMENTS : "tenant_id"
+  EXAM_CASES ||--o{ CASE_REQUIREMENTS : "tenant_id/case_id/section_enrollment_id"
+  SUBJECT_ENROLLMENTS ||--o{ CASE_REQUIREMENTS : "tenant_id/subject_enrollment_id/section_enrollment_id"
+  TENANTS ||--o{ SUBJECT_SIGNOFFS : "tenant_id"
+  CASE_REQUIREMENTS ||--o{ SUBJECT_SIGNOFFS : "tenant_id/requirement_id"
+  USERS ||--o{ SUBJECT_SIGNOFFS : "actor_id"
+  TENANTS ||--o{ CASE_EXCEPTIONS : "tenant_id"
+  EXAM_CASES ||--o{ CASE_EXCEPTIONS : "tenant_id/case_id"
+  CASE_REQUIREMENTS o|--o{ CASE_EXCEPTIONS : "tenant_id/requirement_id/case_id"
+  FILE_ASSETS o|--o{ CASE_EXCEPTIONS : "tenant_id/evidence_file_id"
+  USERS ||--o{ CASE_EXCEPTIONS : "requested_by"
+  USERS o|--o{ CASE_EXCEPTIONS : "reviewed_by"
+  TENANTS ||--o{ CLEARANCE_DECISIONS : "tenant_id"
+  EXAM_CASES ||--o{ CLEARANCE_DECISIONS : "tenant_id/case_id"
+  CLEARANCE_POLICIES ||--o{ CLEARANCE_DECISIONS : "tenant_id/policy_id"
+  USERS ||--o{ CLEARANCE_DECISIONS : "actor_id"
+  TENANTS ||--o{ FORWARDING_EVENTS : "tenant_id"
+  CLEARANCE_DECISIONS ||--o{ FORWARDING_EVENTS : "tenant_id/decision_id/case_id"
+  FILE_ASSETS o|--o{ FORWARDING_EVENTS : "tenant_id/receipt_file_id"
+  USERS ||--o{ FORWARDING_EVENTS : "actor_id"
+  TENANTS ||--o{ CORRECTION_REQUESTS : "tenant_id"
+  ATTENDANCE_ENTRIES o|--o{ CORRECTION_REQUESTS : "tenant_id/attendance_entry_id"
+  MARK_ENTRIES o|--o{ CORRECTION_REQUESTS : "tenant_id/mark_entry_id"
+  EXAM_CASES o|--o{ CORRECTION_REQUESTS : "tenant_id/case_id"
+  MEMBERS o|--o{ CORRECTION_REQUESTS : "tenant_id/member_id"
+  USERS ||--o{ CORRECTION_REQUESTS : "requested_by"
+  USERS o|--o{ CORRECTION_REQUESTS : "reviewed_by"
+  TENANTS ||--o{ TENANT_CONFIG_VERSIONS : "tenant_id"
+  USERS ||--o{ TENANT_CONFIG_VERSIONS : "created_by"
+  USERS o|--o{ TENANT_CONFIG_VERSIONS : "approved_by"
+  TENANTS ||--o{ IMPORT_JOBS : "tenant_id"
+  USERS ||--o{ IMPORT_JOBS : "requested_by"
+  USERS o|--o{ IMPORT_JOBS : "approved_by"
+  FILE_ASSETS ||--o{ IMPORT_JOBS : "tenant_id/source_file_id"
+  TENANTS ||--o{ IMPORT_ROWS : "tenant_id"
+  IMPORT_JOBS ||--o{ IMPORT_ROWS : "tenant_id/job_id"
+  MEMBERS o|--o{ IMPORT_ROWS : "tenant_id/result_member_id"
+  TENANTS ||--o{ AUDIT_EVENTS : "tenant_id"
+  USERS ||--o{ AUDIT_EVENTS : "actor_id"
+  ROLE_GRANTS ||--o{ AUDIT_EVENTS : "grant_id"
+  USERS ||--o{ PLATFORM_AUDIT_EVENTS : "actor_id"
+  TENANTS ||--o{ IDEMPOTENCY_KEYS : "tenant_id"
+  USERS ||--o{ IDEMPOTENCY_KEYS : "actor_id"
+  ROLE_GRANTS ||--o{ IDEMPOTENCY_KEYS : "grant_id"
+  TENANTS ||--o{ OUTBOX_EVENTS : "tenant_id"
+  TENANTS ||--o{ NOTIFICATIONS : "tenant_id"
+  MEMBERS ||--o{ NOTIFICATIONS : "tenant_id/recipient_member_id"
+  OUTBOX_EVENTS ||--o{ NOTIFICATIONS : "tenant_id/event_id"
+  TENANTS ||--o{ NOTIFICATION_PREFERENCES : "tenant_id"
+  MEMBERS ||--o{ NOTIFICATION_PREFERENCES : "tenant_id/recipient_member_id"
+  TENANTS ||--o{ NOTIFICATION_DELIVERIES : "tenant_id"
+  NOTIFICATIONS ||--o{ NOTIFICATION_DELIVERIES : "tenant_id/notification_id"
+  TENANTS ||--o{ EXPORT_JOBS : "tenant_id"
+  USERS ||--o{ EXPORT_JOBS : "actor_id"
+  ROLE_GRANTS ||--o{ EXPORT_JOBS : "grant_id"
+  FILE_ASSETS o|--o{ EXPORT_JOBS : "tenant_id/file_id"
+  MIGRATION_RUNS ||--o{ MIGRATION_CROSSWALK : "run_id"
+  USERS ||--o{ GOVERNANCE_REQUESTS : "requested_by"
+  USERS o|--o{ GOVERNANCE_REQUESTS : "reviewed_by"
+  COLLEGES o|--o{ GOVERNANCE_REQUESTS : "target_tenant_id"
+  UNIVERSITIES o|--o{ GOVERNANCE_REQUESTS : "target_university_id"
+  TENANTS ||--o{ MAPPING_SUBJECT_PROPOSALS : "tenant_id"
+  MAPPING_VERSIONS ||--o{ MAPPING_SUBJECT_PROPOSALS : "tenant_id/mapping_id"
+  CURRICULUM_SUBJECTS o|--o{ MAPPING_SUBJECT_PROPOSALS : "tenant_id/confirmed_curriculum_subject_id"
+  TENANTS ||--o{ MAPPING_TEACHER_PROPOSALS : "tenant_id"
+  MAPPING_SUBJECT_PROPOSALS ||--o{ MAPPING_TEACHER_PROPOSALS : "tenant_id/subject_proposal_id"
+  FACULTY_PROFILES ||--o{ MAPPING_TEACHER_PROPOSALS : "tenant_id/faculty_id"
+  TENANTS ||--o{ TEACHER_CHANGE_REQUESTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ TEACHER_CHANGE_REQUESTS : "tenant_id/subject_offering_id"
+  FACULTY_PROFILES ||--o{ TEACHER_CHANGE_REQUESTS : "tenant_id/faculty_id"
+  TEACHING_ASSIGNMENTS o|--o{ TEACHER_CHANGE_REQUESTS : "tenant_id/replaces_assignment_id/subject_offering_id"
+  USERS ||--o{ TEACHER_CHANGE_REQUESTS : "requested_by"
+  USERS o|--o{ TEACHER_CHANGE_REQUESTS : "reviewed_by"

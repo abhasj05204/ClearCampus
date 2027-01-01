@@ -1,0 +1,90 @@
+[
+  {
+    "college_id": "b710395b-3c17-5c1f-96f4-33b25c95b4ac",
+    "college_key": "acrotech",
+    "official_name": "Acropolis Technical Campus",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://teqip.rgpv.ac.in/Events/EventDetails.aspx?Event_ID=7kAU4RA%2Bq24%3D",
+    "finding": "Historical CSE departmental activity, not a 2026-27 admission roster.",
+    "search_attempt_ids": "Q123",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "f2e71538-65bf-5be4-9e5c-607f38b65579",
+    "college_key": "ips_sce",
+    "official_name": "IPS Academy School of Computer and Electronics",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://ies.ipsacademy.org/wp-content/uploads/2024/01/Brochure%20IPSAIES.pdf#page=44",
+    "finding": "Historical separate School of Computer and Electronics name, not current legal equivalence or degree provision.",
+    "search_attempt_ids": "Q124",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "c40cf34a-feb2-5a0f-bbed-4c78273533de",
+    "college_key": "astralps",
+    "official_name": "Astral Institute of Professional Studies",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://www.dauniv.ac.in/adminassets/pdf/12-12-2026_0713pm14675.pdf#page=1",
+    "finding": "Registry listing corroborates name but cannot prove current teaching, admissions or closure.",
+    "search_attempt_ids": "Q098",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "0c75e058-6727-5d9d-a703-9b7d3f441f24",
+    "college_key": "astralbs",
+    "official_name": "Astral Institute of Business Studies",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://www.dauniv.ac.in/public/adminassets/pdf/12-20-2024_0459pm27781.pdf#page=1",
+    "finding": "Historical roster listing; no current admissions confirmation.",
+    "search_attempt_ids": "Q109",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "bf5455bf-0ced-50eb-9e47-fce86486da36",
+    "college_key": "rishi",
+    "official_name": "Rishiraj Institute of Technology",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://lnctindore.org/disclosures",
+    "finding": "Successor candidate LNCTS site located; no legal rename or clearance order.",
+    "search_attempt_ids": "Q094",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "25197f52-fa45-5ee4-9ab9-348e37a766ee",
+    "college_key": "truba",
+    "official_name": "Truba College of Engineering and Technology, Indore",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://www.rgpv.ac.in/%5CCDN%5CPubContent%5CAdvertisement%5CAISHE%202025-26011226041819.pdf#page=8",
+    "finding": "Registry lead not operating status certification.",
+    "search_attempt_ids": "Q103",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "37a6e5ed-6f48-54cb-8750-76a1182c3581",
+    "college_key": "venk",
+    "official_name": "Venkteshwar Institute of Technology",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://www.rgpv.ac.in/CDN/PubContent/Advertisement/AISHE%202022-23%20Pending%20Data020224105348.pdf#page=13",
+    "finding": "Historical name evidence; no current admissions or closure order.",
+    "search_attempt_ids": "Q104",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  },
+  {
+    "college_id": "0f0371ac-3866-5e9c-a3e5-eec4ec1630f1",
+    "college_key": "jdi",
+    "official_name": "Jagadguru Dattatray College, engineering candidate",
+    "status": "UNKNOWN",
+    "disposition": "HOLD_FROM_ONBOARDING",
+    "evidence_urls": "https://www.rgpv.ac.in/CDN/PubContent/Advertisement/AISHE%20Survey%202025-26181126020236.pdf#page=4",
+    "finding": "Registry identifies pharmacy candidate C-64145; engineering provision not established.",
+    "search_attempt_ids": "Q097",
+    "required_evidence": "Current approval/affiliation and actual admission notice, or regulator closure/rename order."
+  }
+]

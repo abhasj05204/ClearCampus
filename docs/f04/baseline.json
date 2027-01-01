@@ -1,0 +1,20 @@
+{
+  "research_and_seed_sha256": {
+    "ClearCampus_Phase1_Research_Package_v1.5.zip": "4eb13203f4be06e5b7e75452916dd77687e1cb40c2ad35fb5d9da926021d8663",
+    "ClearCampus_Verified_Seed_v1.5.zip": "5310bdaafeb49a037cd0e50881f80be5b3f60b2b93519c2862e6da78e870b141"
+  },
+  "F02_package": {
+    "name": "ClearCampus_F02_Audit_and_Requirements_Package_v1.0.zip",
+    "sha256": "88eb86b421b7b9c74dafaf9129cc83dee7476a62ceb7b8a793c5f8a29335a132"
+  },
+  "repo": "https://github.com/abhasj05204/ClearCampus",
+  "repo_frozen_revision": "9401dbb9f3f0a36fa53c71e0bf09f807529e735dbb17e511b09ee6b9884d8f69",
+  "repo_tracked_dirty": false,
+  "research_status": "accepted strict verified baseline; unresolved quarantined",
+  "phase": "F03 design only",
+  "F03_package": {
+    "name": "ClearCampus_F03_Architecture_Package_v1.0.zip",
+    "sha256": "d207841fdaa2d8b87e70ea496d5cfd1e1f42b878bef8719ad4aa81256421a863"
+  },
+  "quarantine_policy": "review-only, never imported; full original research archive retained in Library and scratch, not duplicated permanently in Git"
+}

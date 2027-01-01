@@ -1,0 +1,9 @@
+erDiagram
+  MIGRATION_RUNS {
+    uuid id PK
+  }
+  MIGRATION_CROSSWALK {
+    uuid id PK
+    uuid run_id FK
+  }
+  MIGRATION_RUNS ||--o{ MIGRATION_CROSSWALK : "run_id"

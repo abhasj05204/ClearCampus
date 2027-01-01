@@ -1,0 +1,2051 @@
+[
+  {
+    "id": "identity.session",
+    "method": "GET",
+    "path": "/session",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Verified session; bootstrap context without acting grant; session only, no data grants",
+    "request": null,
+    "response": "Session",
+    "public": false
+  },
+  {
+    "id": "identity.logout",
+    "method": "POST",
+    "path": "/session/logout",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Revoke current server session and clear cookie; no acting grant required",
+    "request": "inline",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "identity.claim",
+    "method": "POST",
+    "path": "/onboarding/invitations/claim",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Verified IdP session, explicit invite secret and verified intended email, claim once; no role grant yet",
+    "request": "ClaimInvite",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "catalog.authorities",
+    "method": "GET",
+    "path": "/catalog/authorities",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Strict approved current projection, public metadata only, parent filter verified, no enrollment authorization. q prefix bounded.",
+    "request": null,
+    "response": "PageCatalogRow",
+    "public": true
+  },
+  {
+    "id": "catalog.institutions",
+    "method": "GET",
+    "path": "/catalog/institutions",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Strict approved current projection, public metadata only, parent filter verified, no enrollment authorization. q prefix bounded.",
+    "request": null,
+    "response": "PageCatalogRow",
+    "public": true
+  },
+  {
+    "id": "catalog.programs",
+    "method": "GET",
+    "path": "/catalog/programs",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Strict approved current projection, public metadata only, parent filter verified, no enrollment authorization. q prefix bounded.",
+    "request": null,
+    "response": "PageCatalogRow",
+    "public": true
+  },
+  {
+    "id": "catalog.departments",
+    "method": "GET",
+    "path": "/catalog/departments",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Strict approved current projection, public metadata only, parent filter verified, no enrollment authorization. q prefix bounded.",
+    "request": null,
+    "response": "PageCatalogRow",
+    "public": true
+  },
+  {
+    "id": "catalog.courses",
+    "method": "GET",
+    "path": "/catalog/courses",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Strict approved current projection, public metadata only, parent filter verified, no enrollment authorization. q prefix bounded.",
+    "request": null,
+    "response": "PageCatalogRow",
+    "public": true
+  },
+  {
+    "id": "catalog.specializations",
+    "method": "GET",
+    "path": "/catalog/specializations",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Strict approved current projection, public metadata only, parent filter verified, no enrollment authorization. q prefix bounded.",
+    "request": null,
+    "response": "PageCatalogRow",
+    "public": true
+  },
+  {
+    "id": "catalog.reviewList",
+    "method": "GET",
+    "path": "/governance/reviews",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Restricted evidence: SA review admin; UA own authority; CA own institution; no operational selection",
+    "request": null,
+    "response": "PageReviewItem",
+    "public": false
+  },
+  {
+    "id": "catalog.reviewDecision",
+    "method": "POST",
+    "path": "/governance/reviews/{reviewId}/decision",
+    "roles": [
+      "SUPER_ADMIN"
+    ],
+    "scope": "Separate reviewer, evidence and release proposal; does not directly activate",
+    "request": "ReviewDecision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "catalog.releaseApprove",
+    "method": "POST",
+    "path": "/governance/releases/{releaseId}/approve",
+    "roles": [
+      "SUPER_ADMIN"
+    ],
+    "scope": "Separate reviewer, immutable manifest hash and validation; projection update by trusted importer",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "tenant.activate",
+    "method": "POST",
+    "path": "/governance/tenants/{collegeId}/activate",
+    "roles": [
+      "SUPER_ADMIN"
+    ],
+    "scope": "Verified catalog institution; registrar proof and two-person approval",
+    "request": "Activate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "identity.grant",
+    "method": "POST",
+    "path": "/governance/grants",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Explicit target role scope; SA platform/college/university; UA delegated own college; CA only subordinate roles; forbid self escalation; independent approval",
+    "request": "GrantCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "identity.grantApprove",
+    "method": "POST",
+    "path": "/governance/grant-requests/{requestId}/approve",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Second distinct authorized actor; privilege ceiling and same scope; pending request, grant created on commit",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "identity.grantRevoke",
+    "method": "POST",
+    "path": "/governance/grants/{grantId}/revoke",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Grant scope/owner verified; sessions epoch invalidation; cannot remove last platform admins without reviewed replacement",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "identity.grantList",
+    "method": "GET",
+    "path": "/governance/grants",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Only scoped grants and minimal membership identifiers, no secrets",
+    "request": null,
+    "response": "PageGrant",
+    "public": false
+  },
+  {
+    "id": "identity.breakGlass",
+    "method": "POST",
+    "path": "/governance/break-glass",
+    "roles": [
+      "SUPER_ADMIN"
+    ],
+    "scope": "Read-only target-specific reason and expiry, independent reviewer",
+    "request": "BreakGlass",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "identity.breakGlassApprove",
+    "method": "POST",
+    "path": "/governance/break-glass/{requestId}/approve",
+    "roles": [
+      "SUPER_ADMIN"
+    ],
+    "scope": "Separate authorized platform reviewer; audit and time box",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "membership.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/members",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY"
+    ],
+    "scope": "CA permission; H department, C assigned roster, F applicable published subject roster; minimal fields",
+    "request": null,
+    "response": "PageMember",
+    "public": false
+  },
+  {
+    "id": "membership.get",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/members/{memberId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Same scope; S own only; no contacts unless separately authorized",
+    "request": null,
+    "response": "Member",
+    "public": false
+  },
+  {
+    "id": "membership.invite",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/invitations",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "College-confirmed invitation, least privilege; no auto-link by email",
+    "request": "Invite",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "membership.state",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/members/{memberId}/state",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Scoped revoke/suspend, effect on grants; retain academics",
+    "request": "MemberState",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "membership.import",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/roster-imports",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Clean CSV file, preview only, no grants",
+    "request": "Import",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "membership.importPreview",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/roster-imports/{jobId}",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Scoped owner or reviewer, quote-aware validation",
+    "request": null,
+    "response": "ImportPreview",
+    "public": false
+  },
+  {
+    "id": "membership.importCommit",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/roster-imports/{jobId}/commit",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Independent reviewer, transactional approved valid rows; no implicit role privilege",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.departmentList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/departments",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Institution-confirmed department, catalog evidence optional; HOD reads own; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageDepartment",
+    "public": false
+  },
+  {
+    "id": "academic.departmentGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/departments/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Institution-confirmed department, catalog evidence optional; HOD reads own; same authorized context",
+    "request": null,
+    "response": "Department",
+    "public": false
+  },
+  {
+    "id": "academic.departmentCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/departments",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Institution-confirmed department, catalog evidence optional; HOD reads own",
+    "request": "DepartmentCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.departmentPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/departments/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Institution-confirmed department, catalog evidence optional; HOD reads own; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.programList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/programs",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Same institution, exact authority observation, current evidence; confirm unknown department/system; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageOffering",
+    "public": false
+  },
+  {
+    "id": "academic.programGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/programs/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Same institution, exact authority observation, current evidence; confirm unknown department/system; same authorized context",
+    "request": null,
+    "response": "Offering",
+    "public": false
+  },
+  {
+    "id": "academic.programCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/programs",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Same institution, exact authority observation, current evidence; confirm unknown department/system",
+    "request": "OfferingCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.programPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/programs/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Same institution, exact authority observation, current evidence; confirm unknown department/system; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.academicSessionList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/sessions",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Calendar within same institution; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageAcademicSession",
+    "public": false
+  },
+  {
+    "id": "academic.academicSessionGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/sessions/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Calendar within same institution; same authorized context",
+    "request": null,
+    "response": "AcademicSession",
+    "public": false
+  },
+  {
+    "id": "academic.academicSessionCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/sessions",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Calendar within same institution",
+    "request": "AcademicSessionCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.academicSessionPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/sessions/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Calendar within same institution; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.cohortList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/cohorts",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "CA institution/H department; draft then approve as required; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageCohort",
+    "public": false
+  },
+  {
+    "id": "academic.cohortGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/cohorts/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "CA institution/H department; draft then approve as required; same authorized context",
+    "request": null,
+    "response": "Cohort",
+    "public": false
+  },
+  {
+    "id": "academic.cohortCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cohorts",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "CA institution/H department; draft then approve as required",
+    "request": "CohortCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.cohortPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cohorts/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "CA institution/H department; draft then approve as required; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.curriculumList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/curricula",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Draft institution-confirmed plan; no inferred curriculum; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageCurriculum",
+    "public": false
+  },
+  {
+    "id": "academic.curriculumGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/curricula/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Draft institution-confirmed plan; no inferred curriculum; same authorized context",
+    "request": null,
+    "response": "Curriculum",
+    "public": false
+  },
+  {
+    "id": "academic.curriculumCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/curricula",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Draft institution-confirmed plan; no inferred curriculum",
+    "request": "CurriculumCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.curriculumPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/curricula/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Draft institution-confirmed plan; no inferred curriculum; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.subjectList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/subjects",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Confirmed local subject definition; H own department; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageSubject",
+    "public": false
+  },
+  {
+    "id": "academic.subjectGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/subjects/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Confirmed local subject definition; H own department; same authorized context",
+    "request": null,
+    "response": "Subject",
+    "public": false
+  },
+  {
+    "id": "academic.subjectCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subjects",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Confirmed local subject definition; H own department",
+    "request": "SubjectCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.subjectPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subjects/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Confirmed local subject definition; H own department; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.termList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/terms",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageTerm",
+    "public": false
+  },
+  {
+    "id": "academic.termGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/terms/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum; same authorized context",
+    "request": null,
+    "response": "Term",
+    "public": false
+  },
+  {
+    "id": "academic.termCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/terms",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum",
+    "request": "TermCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.termPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/terms/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.sectionList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/sections",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Same tenant/cohort term H dept or CA institution; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment",
+    "request": null,
+    "response": "PageSection",
+    "public": false
+  },
+  {
+    "id": "academic.sectionGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/sections/{resourceId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Same tenant/cohort term H dept or CA institution; same authorized context",
+    "request": null,
+    "response": "Section",
+    "public": false
+  },
+  {
+    "id": "academic.sectionCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/sections",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Same tenant/cohort term H dept or CA institution",
+    "request": "SectionCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.sectionPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/sections/{resourceId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Same tenant/cohort term H dept or CA institution; separate reviewer for material approvals, no silent modification of history",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.curriculumSubjectCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/curricula/{curriculumId}/subjects",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Same program/department, draft only, valid confirmed subject code",
+    "request": "CurriculumSubjectCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "academic.curriculumSubjects",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/curricula/{curriculumId}/subjects",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Authorized plan; published for S/F",
+    "request": null,
+    "response": "PageCurriculumSubject",
+    "public": false
+  },
+  {
+    "id": "enrollment.create",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/enrollments",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Student profile active; verified offering active and actual eligibility",
+    "request": "Enroll",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "enrollment.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/enrollments",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "CA/H scoped; C/F assigned roster; S own; no cross scope",
+    "request": null,
+    "response": "PageEnrollment",
+    "public": false
+  },
+  {
+    "id": "enrollment.transition",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/enrollments/{enrollmentId}/transition",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Promote/repeat/transfer/withdraw, reviewer and effective dates, preview hash (not in-place rewriting)",
+    "request": "EnrollmentTransition",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "enrollment.preview",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/enrollments/{enrollmentId}/transition-preview",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "CA/H own, coordinator assigned section proposal; no mutation",
+    "request": "EnrollPreview",
+    "response": "EnrollmentPreview",
+    "public": false
+  },
+  {
+    "id": "enrollment.sectionAssign",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/sections/{sectionId}/enrollments",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "COORDINATOR"
+    ],
+    "scope": "CA or coordinator delegated roster permission; exact enrollment cohort and section term",
+    "request": "SectionEnroll",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "enrollment.sectionRoster",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/sections/{sectionId}/enrollments",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "CA/H own; C assigned section, F assigned offering roster only, S own",
+    "request": null,
+    "response": "PageSectionEnrollment",
+    "public": false
+  },
+  {
+    "id": "mapping.draft",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/sections/{sectionId}/mappings",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Coordinator assigned section and term; manual subject + faculty input; draft only",
+    "request": "MappingDraft",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/sections/{sectionId}/mappings",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "CA/H scoped; coordinator own; F/S published own contexts only",
+    "request": null,
+    "response": "PageMapping",
+    "public": false
+  },
+  {
+    "id": "mapping.submit",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/mappings/{mappingId}/submit",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Own scoped draft; valid curriculum, teacher membership/date and subject list",
+    "request": "Version",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.review",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/mappings/{mappingId}/review",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent reviewer, approve/publish or reject; lock section and compare version",
+    "request": "MappingReview",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.teacherChange",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subject-offerings/{offeringId}/teacher-change",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Coordinator proposes; CA/H separate approval on submitted amendment; existing records keep actor history",
+    "request": "TeacherChange",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.subjectEnroll",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subject-offerings/{offeringId}/enrollments",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Authorized section roster + published offering; elective applicability",
+    "request": "SubjectEnroll",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.subjectRoster",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/subject-offerings/{offeringId}/enrollments",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Assigned subject, coordinator/class scope or own student",
+    "request": null,
+    "response": "PageSubjectRoster",
+    "public": false
+  },
+  {
+    "id": "attendance.policyCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attendance/policies",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Propose versioned confirmed institutional threshold",
+    "request": "AttendancePolicyCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "attendance.policyPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attendance/policies/{policyId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent review and immutable published policy",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "attendance.policyList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/attendance/policies",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Scope applicable program and published policies for students",
+    "request": null,
+    "response": "PageAttendancePolicy",
+    "public": false
+  },
+  {
+    "id": "attendance.register",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subject-offerings/{offeringId}/attendance-registers",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "FACULTY"
+    ],
+    "scope": "Same offering + compatible program approved policy; F assigned and delegated",
+    "request": "RegisterCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "attendance.registerList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/attendance/registers",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Scoped registers, applicable enrollment, no cross-tenant data",
+    "request": null,
+    "response": "PageRegister",
+    "public": false
+  },
+  {
+    "id": "attendance.periodCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attendance/registers/{registerId}/periods",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned valid offering, mode and dates, not closed",
+    "request": "PeriodCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "attendance.periodList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/attendance/registers/{registerId}/periods",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Applicable register only; student sees own applicable periods",
+    "request": null,
+    "response": "PagePeriod",
+    "public": false
+  },
+  {
+    "id": "attendance.record",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attendance/periods/{periodId}/entries",
+    "roles": [
+      "FACULTY",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Assigned faculty or CA explicitly delegated correction; active as-of roster, counts checked; preserve revision",
+    "request": "AttendanceRecord",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "attendance.entries",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/attendance/periods/{periodId}/entries",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own roster/subject/section/department; student own accepted revision only",
+    "request": null,
+    "response": "PageAttendance",
+    "public": false
+  },
+  {
+    "id": "attendance.close",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attendance/registers/{registerId}/close",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Delegated attendance reviewer, completeness and snapshot; coordinator proposes not close",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "attendance.reopen",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attendance/registers/{registerId}/reopen",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent documented correction; invalidate affected case readiness; version",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "marks.schemeCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subject-offerings/{offeringId}/assessment-schemes",
+    "roles": [
+      "HOD",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Own department/program or CA draft",
+    "request": "SchemeCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "marks.assessmentCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/assessment-schemes/{schemeId}/components",
+    "roles": [
+      "HOD",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Draft scheme, max, term applicability; total weights at publish",
+    "request": "AssessmentCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "marks.schemePublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/assessment-schemes/{schemeId}/publish",
+    "roles": [
+      "HOD",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Independent approval, total weights/valid components",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "marks.schemeList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/assessment-schemes",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own scope published policy; staff authorized drafts",
+    "request": null,
+    "response": "PageScheme",
+    "public": false
+  },
+  {
+    "id": "marks.componentList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/assessment-schemes/{schemeId}/components",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Same scheme permissions",
+    "request": null,
+    "response": "PageAssessment",
+    "public": false
+  },
+  {
+    "id": "marks.record",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/assessments/{assessmentId}/marks",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned faculty draft, eligible roster and max, revision",
+    "request": "MarkRecord",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "marks.publish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/assessments/{assessmentId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent authorized reviewer; append published versions; expected draft revision list",
+    "request": "MarksPublish",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "marks.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/assessments/{assessmentId}/marks",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "S own published only; C published in assigned class; F own assigned draft; H/CA permitted scoped",
+    "request": null,
+    "response": "PageMark",
+    "public": false
+  },
+  {
+    "id": "file.stage",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/files",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Upload intent tied to authorized existing offering/task/case or tenant import context; 10MiB pilot max; presigned private staging",
+    "request": "FileStage",
+    "response": "Upload",
+    "public": false
+  },
+  {
+    "id": "file.finalize",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/files/{fileId}/finalize",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Uploader and context bind; verify actual size/hash, scan async",
+    "request": "Version",
+    "response": "FileState",
+    "public": false
+  },
+  {
+    "id": "file.state",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/files/{fileId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Uploader or permitted resource actor; no object key",
+    "request": null,
+    "response": "FileState",
+    "public": false
+  },
+  {
+    "id": "file.download",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/files/{fileId}/download",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "FACULTY",
+      "STUDENT",
+      "COORDINATOR"
+    ],
+    "scope": "Clean file; resolve parent task/attempt/evidence and exact file rights; coordinator statuses only unless separately permitted",
+    "request": null,
+    "response": "Download",
+    "public": false
+  },
+  {
+    "id": "task.create",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/subject-offerings/{offeringId}/tasks",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned faculty, valid due dates and requirement kind",
+    "request": "TaskCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "task.revise",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/tasks/{taskId}/versions",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned faculty, immutable version, after signoff requires controlled reopen",
+    "request": "TaskRevise",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "task.publish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/tasks/{taskId}/publish",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned faculty, immutable next version and dates",
+    "request": "Version",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "task.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/tasks",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "S own enrolled published; staff scoped progress; H/CA no arbitrary files",
+    "request": null,
+    "response": "PageTask",
+    "public": false
+  },
+  {
+    "id": "task.extend",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/tasks/{taskId}/extensions",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned subject student and reason; policy exception scope",
+    "request": "Extension",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "submission.create",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/tasks/{taskId}/attempts",
+    "roles": [
+      "STUDENT",
+      "FACULTY"
+    ],
+    "scope": "S own active applicable enrollment upload; F physical record only, no impersonation; current version and deadline",
+    "request": "AttemptCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "submission.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/tasks/{taskId}/attempts",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Student own; faculty assigned; coordinator/H/CA status only no attachment/feedback unless delegated",
+    "request": null,
+    "response": "PageAttempt",
+    "public": false
+  },
+  {
+    "id": "submission.review",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/attempts/{attemptId}/reviews",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned faculty, exact attempt, clean file or physical receipt, revision and reason",
+    "request": "SubmissionReview",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.policyCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/clearance/policies",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Versioned program policy, attendance policy same, optional marks, exceptions",
+    "request": "ClearancePolicyCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.policyPublish",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/clearance/policies/{policyId}/publish",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent approval, policy completeness",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.policyList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/clearance/policies",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Applicable policy only, staff drafts permitted",
+    "request": null,
+    "response": "PageClearancePolicy",
+    "public": false
+  },
+  {
+    "id": "clearance.cycleCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/exam-cycles",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Scoped term and matching published clearance policy",
+    "request": "CycleCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.cycleOpen",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/exam-cycles/{cycleId}/open",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Scoped authorized reviewer; instantiate cases/requirements atomically from applicable roster",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.cycleList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/exam-cycles",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Authorized cohort term, student own",
+    "request": null,
+    "response": "PageCycle",
+    "public": false
+  },
+  {
+    "id": "clearance.caseList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/exam-cycles/{cycleId}/cases",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "CA/H scope, C assigned, F own subject projection, S own",
+    "request": null,
+    "response": "PageCase",
+    "public": false
+  },
+  {
+    "id": "clearance.caseGet",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/cases/{caseId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Exact object checks; faculty limited own subject reason projection",
+    "request": null,
+    "response": "Case",
+    "public": false
+  },
+  {
+    "id": "clearance.requirements",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/cases/{caseId}/requirements",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Individual applicable subject requirements; F only assigned",
+    "request": null,
+    "response": "PageRequirement",
+    "public": false
+  },
+  {
+    "id": "clearance.signoff",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/requirements/{requirementId}/signoff",
+    "roles": [
+      "FACULTY"
+    ],
+    "scope": "Assigned faculty, task gates and applicable subject; immutable signature evidence",
+    "request": "Signoff",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.evaluate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cases/{caseId}/evaluate",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Authorized assigned section, compute inside versioned transaction no manual ready override",
+    "request": "Version",
+    "response": "Case",
+    "public": false
+  },
+  {
+    "id": "clearance.approve",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cases/{caseId}/approve",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "C assigned class or delegated forms CA/H; all gates, lock and reevaluate, immutable snapshot and document reference",
+    "request": "Decision",
+    "response": "Case",
+    "public": false
+  },
+  {
+    "id": "clearance.bulkApprove",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cases/bulk-approve",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Each assigned case independently lock/version, atomic all-or-none maximum 100; snapshot each",
+    "request": "BulkApprove",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.forward",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cases/{caseId}/forward",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "COORDINATOR"
+    ],
+    "scope": "Delegated forms admin/assigned coordinator; actual manual receipt and current approved decision",
+    "request": "Forward",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.document",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/cases/{caseId}/document",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "STUDENT"
+    ],
+    "scope": "Current or explicitly selected approved version; S own; render from immutable snapshot",
+    "request": null,
+    "response": "Download",
+    "public": false
+  },
+  {
+    "id": "clearance.exceptionRequest",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/cases/{caseId}/exceptions",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Scoped requester, published policy allows; never automatic bypass",
+    "request": "ExceptionRequest",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "clearance.exceptionList",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/cases/{caseId}/exceptions",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own scoped case with minimized evidence",
+    "request": null,
+    "response": "PageException",
+    "public": false
+  },
+  {
+    "id": "clearance.exceptionReview",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/exceptions/{exceptionId}/review",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent policy-authorized reviewer, exact gate; audit, recompute",
+    "request": "ExceptionReview",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "correction.request",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/corrections",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own or permitted target; typed attendance/mark/case/profile; no direct grade changes",
+    "request": "CorrectionCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "correction.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/corrections",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own/proper department/class/subject; no PII leaks",
+    "request": null,
+    "response": "PageCorrection",
+    "public": false
+  },
+  {
+    "id": "correction.review",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/corrections/{correctionId}/review",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent delegated reviewer; approved correction triggers new revision, superseding case when needed",
+    "request": "CorrectionReview",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "notification.list",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/notifications",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own recipient only",
+    "request": null,
+    "response": "PageNotification",
+    "public": false
+  },
+  {
+    "id": "notification.read",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/notifications/{notificationId}/read",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own recipient only",
+    "request": "inline",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "notification.preference",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/notification-preferences",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own preferences, critical security events cannot all be disabled",
+    "request": "Preference",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "report.scoped",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/reports",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Enforce role scope and minimum population; S own personal progress only; no other students",
+    "request": null,
+    "response": "Report",
+    "public": false
+  },
+  {
+    "id": "report.authority",
+    "method": "GET",
+    "path": "/reports/authority",
+    "roles": [
+      "UNIVERSITY_ADMIN",
+      "SUPER_ADMIN"
+    ],
+    "scope": "UA only verified authority program edges and masked aggregates; SA platform non-PII counts, dedicated aggregation service",
+    "request": null,
+    "response": "Report",
+    "public": false
+  },
+  {
+    "id": "report.export",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/exports",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Own allowed projection, cap, recheck at delivery, audit, CSV formula escaping",
+    "request": "ExportCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "report.exportStatus",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/exports/{exportId}",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Requestor only or explicitly authorized reviewer; expire and revoke",
+    "request": null,
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "audit.scoped",
+    "method": "GET",
+    "path": "/tenants/{tenantId}/audit",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR",
+      "FACULTY",
+      "STUDENT"
+    ],
+    "scope": "Scoped minimal activity data; student own case history only; no raw before/after payload",
+    "request": null,
+    "response": "PageAudit",
+    "public": false
+  },
+  {
+    "id": "audit.platform",
+    "method": "GET",
+    "path": "/governance/audit",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN"
+    ],
+    "scope": "Platform/authority metadata only; UA own authority; no unrestricted personal data",
+    "request": null,
+    "response": "PageAudit",
+    "public": false
+  },
+  {
+    "id": "config.create",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/config-versions",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Propose typed config version with retention and limits; no permission policy",
+    "request": "ConfigCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "config.approve",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/config-versions/{configId}/approve",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Independent reviewer; explicit config version",
+    "request": "Decision",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "membership.profileCreate",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/members/{memberId}/profiles",
+    "roles": [
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Scoped member, explicitly student/faculty, not automatically granted role",
+    "request": "ProfileCreate",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.revise",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/mappings/{mappingId}/revise",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Draft only; whole validated subject list, optimistic concurrency",
+    "request": "MappingRevise",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "tenant.activationRequest",
+    "method": "POST",
+    "path": "/governance/tenant-requests",
+    "roles": [
+      "SUPER_ADMIN",
+      "UNIVERSITY_ADMIN",
+      "COLLEGE_ADMIN"
+    ],
+    "scope": "Create registrar verification proposal targeting catalog college; no operational activation",
+    "request": "ActivationRequest",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.manualSubject",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/mappings/{mappingId}/subject-proposals",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Coordinator of exact section manually enters subject code/title, credits if confirmed, kind, required; draft only; HOD confirms before mapping publish",
+    "request": "ManualSubject",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.manualTeacher",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/mapping-subject-proposals/{proposalId}/teachers",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD",
+      "COORDINATOR"
+    ],
+    "scope": "Same draft coordinator/department, select active faculty by stable ID, dated assignment",
+    "request": "ManualTeacher",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.confirmManual",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/mapping-subject-proposals/{proposalId}/confirm",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Independent reviewer matches confirmed curriculum subject or first creates/approves curriculum amendment; no guessed syllabus",
+    "request": "ManualConfirm",
+    "response": "Ack",
+    "public": false
+  },
+  {
+    "id": "mapping.teacherChangeReview",
+    "method": "POST",
+    "path": "/tenants/{tenantId}/teacher-change-requests/{requestId}/review",
+    "roles": [
+      "COLLEGE_ADMIN",
+      "HOD"
+    ],
+    "scope": "Separate reviewer, row lock, non-overlap, end previous and append prospective teacher, audit",
+    "request": "TeacherChangeReview",
+    "response": "Ack",
+    "public": false
+  }
+]

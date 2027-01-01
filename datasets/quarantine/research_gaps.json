@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "aaa6d965-02eb-52d3-a7d5-7088e4784970",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "f43d2024-fe81-5ed7-bfa5-8488a9633e09"
+  },
+  {
+    "id": "de0d4e50-83e2-5c27-ad50-6536c72525d0",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "f43d2024-fe81-5ed7-bfa5-8488a9633e09"
+  },
+  {
+    "id": "59c947e8-46e3-5020-9468-ca13613c1790",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "f43d2024-fe81-5ed7-bfa5-8488a9633e09"
+  },
+  {
+    "id": "6cf0933a-5890-5a9d-9f91-92b44d2d9d0b",
+    "college_id": "08f8d2f3-860f-5bce-a5e1-9cc347a940a3",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "0557e118-92e8-55c4-bba1-57818069cb58"
+  },
+  {
+    "id": "78910322-c39c-5194-aa67-886c945c872b",
+    "college_id": "01d2749f-ae9b-569b-9854-bca5459b21bf",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "0557e118-92e8-55c4-bba1-57818069cb58"
+  },
+  {
+    "id": "77746e2a-99f3-5438-b176-0105de3efaca",
+    "college_id": "b710395b-3c17-5c1f-96f4-33b25c95b4ac",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "f1a42d50-d426-5d1e-8795-e6a3c5e2a236",
+    "college_id": "b710395b-3c17-5c1f-96f4-33b25c95b4ac",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "26a23624-21eb-5419-ae91-59800cea7877",
+    "college_id": "b710395b-3c17-5c1f-96f4-33b25c95b4ac",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "d42d009c-5e82-5735-8700-21031867f3e1",
+    "college_id": "b710395b-3c17-5c1f-96f4-33b25c95b4ac",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "5001c0c7-bea3-562f-a5d0-dd9cad58d5f3",
+    "college_id": "2e12ecc0-08f1-59ba-847b-f4c5929b189b",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "0557e118-92e8-55c4-bba1-57818069cb58"
+  },
+  {
+    "id": "3407a0d6-d263-5a73-bba1-44d537bd67ab",
+    "college_id": "2e12ecc0-08f1-59ba-847b-f4c5929b189b",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "0557e118-92e8-55c4-bba1-57818069cb58"
+  },
+  {
+    "id": "b1df2637-9c2b-5148-8405-be541f2439dc",
+    "college_id": "125086f7-5f45-5d13-8114-8c13191d1eeb",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "379d532e-8810-57dc-b690-af88c07f7d86"
+  },
+  {
+    "id": "51a4967d-dfdb-5302-87fc-ea5ed1864177",
+    "college_id": "125086f7-5f45-5d13-8114-8c13191d1eeb",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "379d532e-8810-57dc-b690-af88c07f7d86"
+  },
+  {
+    "id": "81bdb741-9a09-53b8-9425-c70f30c7afb9",
+    "college_id": "08627ce9-2e9e-5ab7-be34-60027fb7cfa0",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "306d080e-3cd0-5bb9-b55b-4d1295c416d5"
+  },
+  {
+    "id": "6a283bf4-5360-5222-b720-9b88e36fe862",
+    "college_id": "08627ce9-2e9e-5ab7-be34-60027fb7cfa0",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "306d080e-3cd0-5bb9-b55b-4d1295c416d5"
+  },
+  {
+    "id": "489cfcec-77c8-5db1-8b95-d316132b0d93",
+    "college_id": "29496872-e77f-5b36-b5f8-a33e7ee94df6",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a8fa7bbb-4040-567f-bbe9-16ea2d55cb10"
+  },
+  {
+    "id": "b84d5e71-c432-5f44-830e-1195f475e110",
+    "college_id": "29496872-e77f-5b36-b5f8-a33e7ee94df6",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "a8fa7bbb-4040-567f-bbe9-16ea2d55cb10"
+  },
+  {
+    "id": "83f2b92e-af50-5b2b-b338-236522694c2b",
+    "college_id": "28132779-a104-5315-be37-46e7e30df517",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "83c97f64-0c77-5b3f-9833-3a1868faa339"
+  },
+  {
+    "id": "59466584-7213-5cd1-a6ba-127dfffb1902",
+    "college_id": "28132779-a104-5315-be37-46e7e30df517",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "83c97f64-0c77-5b3f-9833-3a1868faa339"
+  },
+  {
+    "id": "04a863eb-307e-52e9-98ca-2a99196c4fad",
+    "college_id": "28132779-a104-5315-be37-46e7e30df517",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "83c97f64-0c77-5b3f-9833-3a1868faa339"
+  },
+  {
+    "id": "fc0756e1-4cf6-5289-958f-f7136684d9a9",
+    "college_id": "28132779-a104-5315-be37-46e7e30df517",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "83c97f64-0c77-5b3f-9833-3a1868faa339"
+  },
+  {
+    "id": "a93f9e24-837d-505e-9dab-10ba3f88f66e",
+    "college_id": "f2e71538-65bf-5be4-9e5c-607f38b65579",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "8016bbde-7846-5e4f-8376-956d96505243",
+    "college_id": "f2e71538-65bf-5be4-9e5c-607f38b65579",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "851ade7a-1a52-5f51-acd5-67e07121002d",
+    "college_id": "f2e71538-65bf-5be4-9e5c-607f38b65579",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "45be8cfd-529e-5543-9bd4-baa41861eff3",
+    "college_id": "f2e71538-65bf-5be4-9e5c-607f38b65579",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "eee0b25a-8f4a-584a-add3-328c93b642cf",
+    "college_id": "383dbbf8-430d-5dee-81b2-4160c374dd3b",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a5f9a4c0-2882-5d17-a83b-df8c4a0a4ab8"
+  },
+  {
+    "id": "378428d9-10a7-5994-9a84-53e9b8b65afe",
+    "college_id": "383dbbf8-430d-5dee-81b2-4160c374dd3b",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a5f9a4c0-2882-5d17-a83b-df8c4a0a4ab8"
+  },
+  {
+    "id": "91fcde4b-0a7e-5ca5-9be3-27d5895746b1",
+    "college_id": "37c6be9e-a906-59fd-a37c-e9f0d35e890f",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a30d8188-bd1c-56c9-9608-483233d5fa47"
+  },
+  {
+    "id": "2b05bef0-cd14-5e99-8753-31ac2ff72fe7",
+    "college_id": "37c6be9e-a906-59fd-a37c-e9f0d35e890f",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a30d8188-bd1c-56c9-9608-483233d5fa47"
+  },
+  {
+    "id": "d7f4bb5f-a155-5e0e-9d21-ef6b93b7cbea",
+    "college_id": "d08040c9-cf66-5fdf-a0d1-19a2ab2a71a6",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "d9741f9f-c877-5895-a808-1d64f09ed461"
+  },
+  {
+    "id": "7ad54295-66d7-5f3f-973d-081e13a946ab",
+    "college_id": "d08040c9-cf66-5fdf-a0d1-19a2ab2a71a6",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "d9741f9f-c877-5895-a808-1d64f09ed461"
+  },
+  {
+    "id": "d2edcabd-ceab-5fcd-a651-706fee70b429",
+    "college_id": "c90ca887-4a6e-5d32-a271-6938a6d7a288",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "1913ea27-cc18-5ebf-a122-67b3039182e2"
+  },
+  {
+    "id": "bc8d8ee4-e4ae-530f-bdf9-7db3a6aa8243",
+    "college_id": "c90ca887-4a6e-5d32-a271-6938a6d7a288",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "1913ea27-cc18-5ebf-a122-67b3039182e2"
+  },
+  {
+    "id": "127769ec-06f3-5b13-98f8-30239ac7053a",
+    "college_id": "c90ca887-4a6e-5d32-a271-6938a6d7a288",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "1913ea27-cc18-5ebf-a122-67b3039182e2"
+  },
+  {
+    "id": "b85078c6-9b0c-5374-a5aa-4b099fff2671",
+    "college_id": "650ebc2a-0010-5551-b64f-d53ab1c7a446",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "ac0a4d00-ced0-5183-b9d3-468d6afa7764"
+  },
+  {
+    "id": "55840b21-37c6-550e-9572-1cfdccf082ee",
+    "college_id": "c5fa405e-0443-57c0-9719-84d09908e2bf",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "e477f950-8cc7-557e-a7d3-816e282a6ed5"
+  },
+  {
+    "id": "c09d1d41-24fc-5d45-891a-700031f79a1c",
+    "college_id": "c5fa405e-0443-57c0-9719-84d09908e2bf",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "e477f950-8cc7-557e-a7d3-816e282a6ed5"
+  },
+  {
+    "id": "81d14073-01a0-5a76-9e52-87a5376121db",
+    "college_id": "c5fa405e-0443-57c0-9719-84d09908e2bf",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "e477f950-8cc7-557e-a7d3-816e282a6ed5"
+  },
+  {
+    "id": "c6f25059-f7b7-5d57-ba03-08b3dca66b93",
+    "college_id": "955fa8ab-0d21-52e1-82aa-6818e6cae553",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "ec8879f0-d7ac-5fef-8dc5-2c7b7a393103"
+  },
+  {
+    "id": "69b719ab-3151-5eaa-8f1b-1d8a32822ef9",
+    "college_id": "955fa8ab-0d21-52e1-82aa-6818e6cae553",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "ec8879f0-d7ac-5fef-8dc5-2c7b7a393103"
+  },
+  {
+    "id": "5a557604-d1b2-5913-ad4b-43c06bacf4d7",
+    "college_id": "bd4db444-d371-51f1-a075-b775ad744006",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "b3d4faee-f704-52d0-a197-59d89c3c9803"
+  },
+  {
+    "id": "28ebc2ce-c2df-54b2-bf70-11fa70fee6d3",
+    "college_id": "bd4db444-d371-51f1-a075-b775ad744006",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "b3d4faee-f704-52d0-a197-59d89c3c9803"
+  },
+  {
+    "id": "6f579917-117c-5f97-bb9e-8f82fad2ce84",
+    "college_id": "6a627222-6610-5286-99c3-b8ae9054bc82",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "5fe05edf-6750-54e4-8895-dc31a88c9f6a"
+  },
+  {
+    "id": "ff4e70b0-d0e0-51b4-8965-f964e9f9f56b",
+    "college_id": "6a627222-6610-5286-99c3-b8ae9054bc82",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "5fe05edf-6750-54e4-8895-dc31a88c9f6a"
+  },
+  {
+    "id": "ec4d625d-c0fb-5f9d-9d9f-71cbeb363265",
+    "college_id": "c10625d1-3b89-5a37-ba45-e1a3b7b4cd3f",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "6eeaa207-4174-5df4-952f-cab6ed1fbb3e"
+  },
+  {
+    "id": "640f4bd7-8de8-51dd-b777-bd70df8e15da",
+    "college_id": "c10625d1-3b89-5a37-ba45-e1a3b7b4cd3f",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "6eeaa207-4174-5df4-952f-cab6ed1fbb3e"
+  },
+  {
+    "id": "415ba0b1-80e4-5999-b0a2-8a6071f12c73",
+    "college_id": "c10625d1-3b89-5a37-ba45-e1a3b7b4cd3f",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "6eeaa207-4174-5df4-952f-cab6ed1fbb3e"
+  },
+  {
+    "id": "3b4f4225-017a-50ec-b410-2d88750f7958",
+    "college_id": "b885eb3f-e1af-513d-8d61-403bb37875ae",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "614f7de5-2a9c-5c43-a4f2-6e52a2dc7196"
+  },
+  {
+    "id": "eca6df05-39aa-56e0-8ffe-6b2f2976a835",
+    "college_id": "b885eb3f-e1af-513d-8d61-403bb37875ae",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "614f7de5-2a9c-5c43-a4f2-6e52a2dc7196"
+  },
+  {
+    "id": "ba748b4e-b9b8-53bd-a160-3447b10614e6",
+    "college_id": "81da7ecf-c3c9-5241-ab0e-f5e1047ed71e",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "fbe15249-6d20-5fc3-a1bd-d1a2349da5ff"
+  },
+  {
+    "id": "1b3f51ce-7610-5df5-821d-782b0d7c0382",
+    "college_id": "81da7ecf-c3c9-5241-ab0e-f5e1047ed71e",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "fbe15249-6d20-5fc3-a1bd-d1a2349da5ff"
+  },
+  {
+    "id": "5b669565-c498-55cb-bbb6-0356bfe57357",
+    "college_id": "c40cf34a-feb2-5a0f-bbed-4c78273533de",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "736e6bff-5330-5f43-872d-35185ab95615",
+    "college_id": "c40cf34a-feb2-5a0f-bbed-4c78273533de",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "f00961cc-4690-5520-b1ed-30b580c1072a",
+    "college_id": "c40cf34a-feb2-5a0f-bbed-4c78273533de",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "db477d0b-67b0-5625-a228-181ca4036acb",
+    "college_id": "0c75e058-6727-5d9d-a703-9b7d3f441f24",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "4cedacd5-a290-5929-ab40-5f2e14f920e1",
+    "college_id": "0c75e058-6727-5d9d-a703-9b7d3f441f24",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "0f345f30-5d16-5e26-b407-79bb080847eb",
+    "college_id": "0c75e058-6727-5d9d-a703-9b7d3f441f24",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "caea1b15-988d-5b31-ab5f-e0f330bd8c1d"
+  },
+  {
+    "id": "49bc47f6-dc05-55b2-8b1c-f4cec3c3dd3a",
+    "college_id": "2b740407-74d1-5d0e-bab8-4cd7c34ee760",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a58a292c-50ce-5fca-af5e-0d0b6eb81f94"
+  },
+  {
+    "id": "fc0978c4-4391-547b-926c-9876d015ea18",
+    "college_id": "2b740407-74d1-5d0e-bab8-4cd7c34ee760",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "a58a292c-50ce-5fca-af5e-0d0b6eb81f94"
+  },
+  {
+    "id": "16dd9c83-8d61-50ba-a421-b8acb1fbf595",
+    "college_id": "266570fa-08d0-5327-927c-a55e2a01542a",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "40175e27-0523-5217-97d0-a97c62468150"
+  },
+  {
+    "id": "1264ecc1-1510-515b-b231-c51d2fc80963",
+    "college_id": "266570fa-08d0-5327-927c-a55e2a01542a",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "40175e27-0523-5217-97d0-a97c62468150"
+  },
+  {
+    "id": "0bfcc82e-a57b-5101-82fa-10725bd3118f",
+    "college_id": "71c82488-dd72-5f51-9e8b-0778e6991238",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "ff12fada-7f84-507a-8961-be0c43946c75"
+  },
+  {
+    "id": "ee8808ee-9fee-50e5-aad9-bf3948066f08",
+    "college_id": "71c82488-dd72-5f51-9e8b-0778e6991238",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "ff12fada-7f84-507a-8961-be0c43946c75"
+  },
+  {
+    "id": "cc30e800-2c51-56aa-a1b1-b07afcb23f62",
+    "college_id": "24e3473e-0d6e-5312-8345-c02d78c0e4ca",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "20992568-8055-5431-b1bc-7c6d6e1d8dfa"
+  },
+  {
+    "id": "1b38148f-8e2c-55cf-ab4f-b1de8fa9f9b0",
+    "college_id": "24e3473e-0d6e-5312-8345-c02d78c0e4ca",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "20992568-8055-5431-b1bc-7c6d6e1d8dfa"
+  },
+  {
+    "id": "e3e5c638-107b-5fa0-8912-615e3cd5234b",
+    "college_id": "e60f4c5f-c078-5ef2-a050-1c0c3e0b323f",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "73291b8f-883b-5bdb-bc0c-57cb20f7325e"
+  },
+  {
+    "id": "7e2c7888-57e5-5a5d-a11d-283edf22c4a6",
+    "college_id": "e60f4c5f-c078-5ef2-a050-1c0c3e0b323f",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "73291b8f-883b-5bdb-bc0c-57cb20f7325e"
+  },
+  {
+    "id": "a0ad10b6-0165-56b8-bdd6-8146d1d14c79",
+    "college_id": "a8cb69e7-4ad8-522d-b8e4-54a23756a6a8",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "4db0030c-2154-5a47-84b3-277324d5a175"
+  },
+  {
+    "id": "1c30db18-a464-5be0-87d2-68f167d294ae",
+    "college_id": "a8cb69e7-4ad8-522d-b8e4-54a23756a6a8",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "4db0030c-2154-5a47-84b3-277324d5a175"
+  },
+  {
+    "id": "5a69e0ac-f9d9-5866-8770-5958dc6e1afa",
+    "college_id": "6edbeacc-dd73-5914-9371-fe0f5868ffd7",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "6f7253ad-a4d6-549b-9735-9186534780c6"
+  },
+  {
+    "id": "3fba51c2-a287-5038-b4b8-94ff73d27078",
+    "college_id": "6edbeacc-dd73-5914-9371-fe0f5868ffd7",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "6f7253ad-a4d6-549b-9735-9186534780c6"
+  },
+  {
+    "id": "5028a6d3-0396-574c-bba9-3b80c79f4fb7",
+    "college_id": "f33ad6d3-2eb1-54f3-9383-04049a9f708a",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "20b3bca8-9482-5108-af8d-8765307ac659"
+  },
+  {
+    "id": "71921702-804d-5c99-b294-13b0d0fba3ed",
+    "college_id": "f33ad6d3-2eb1-54f3-9383-04049a9f708a",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "20b3bca8-9482-5108-af8d-8765307ac659"
+  },
+  {
+    "id": "3cd7e297-22e1-534e-b165-44112e7daf39",
+    "college_id": "307de7f1-af7a-55cb-8b0c-4f791a2c4b43",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2436c9fd-068c-5bd5-8f19-f074f5a9027a"
+  },
+  {
+    "id": "718fa7ad-fe2b-5011-8985-9e09ef8ec106",
+    "college_id": "6480029b-2c11-56af-a0f4-cd08ef7f0b97",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2436c9fd-068c-5bd5-8f19-f074f5a9027a"
+  },
+  {
+    "id": "f7088cc0-1a29-5c16-b422-08090a2b9d16",
+    "college_id": "6480029b-2c11-56af-a0f4-cd08ef7f0b97",
+    "issue": "Program awarding authority missing",
+    "priority": "HIGH",
+    "next_action": "Obtain course-level affiliation/degree document; keep nullable and excluded from enrollment. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2436c9fd-068c-5bd5-8f19-f074f5a9027a"
+  },
+  {
+    "id": "d82a3032-3f11-5286-bab9-91cbd3e72bf8",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "5be2dd7a-8438-5e43-8c7f-f99233fc12c4"
+  },
+  {
+    "id": "48419022-aa24-59bd-9c62-20f5900d7b42",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "5be2dd7a-8438-5e43-8c7f-f99233fc12c4"
+  },
+  {
+    "id": "560a2792-726a-510e-8b53-c0a72df275e5",
+    "college_id": "dbbb8b4b-7abe-5aaa-932c-9e9cef701397",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "c5b75d34-759b-5559-8beb-ba03eb8bd6cc"
+  },
+  {
+    "id": "be300930-7604-5ca0-9b19-dac4b835279e",
+    "college_id": "dbbb8b4b-7abe-5aaa-932c-9e9cef701397",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "c5b75d34-759b-5559-8beb-ba03eb8bd6cc"
+  },
+  {
+    "id": "f26e56a8-2cdc-5464-8330-8d68af04c4a4",
+    "college_id": "dbbb8b4b-7abe-5aaa-932c-9e9cef701397",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "c5b75d34-759b-5559-8beb-ba03eb8bd6cc"
+  },
+  {
+    "id": "31130e9b-5833-5cc3-8521-3efee79534c0",
+    "college_id": "f0da95e7-3d31-54a8-8743-608d22493dde",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "632d33ba-f1c5-502c-bd24-fb8d6a07c991"
+  },
+  {
+    "id": "f69ae5dc-23ee-53c9-8517-bac5a78154e5",
+    "college_id": "f0da95e7-3d31-54a8-8743-608d22493dde",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "632d33ba-f1c5-502c-bd24-fb8d6a07c991"
+  },
+  {
+    "id": "23188ccd-a7cd-5be9-b892-c4ed670736dd",
+    "college_id": "f0da95e7-3d31-54a8-8743-608d22493dde",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "632d33ba-f1c5-502c-bd24-fb8d6a07c991"
+  },
+  {
+    "id": "73c442e3-740f-5c2d-b6ec-751bfe338139",
+    "college_id": "268cc41c-ff72-5f3f-9ab5-8f6c8a5e85ea",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "daad3a06-f659-50f3-84fd-4632c13d359d"
+  },
+  {
+    "id": "56e65512-bbad-5133-ab5c-b7f15d64a60c",
+    "college_id": "268cc41c-ff72-5f3f-9ab5-8f6c8a5e85ea",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "daad3a06-f659-50f3-84fd-4632c13d359d"
+  },
+  {
+    "id": "427fc46c-4b5c-5568-9e46-3a5b5135360b",
+    "college_id": "268cc41c-ff72-5f3f-9ab5-8f6c8a5e85ea",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "daad3a06-f659-50f3-84fd-4632c13d359d"
+  },
+  {
+    "id": "cc45d66a-80be-586b-94b4-cf9a03d5ae3f",
+    "college_id": "ac6e6aff-6540-55e1-aafa-7d92d6adbd8b",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "cf1ce2cf-2b96-52fc-b1ff-d6bc78794361"
+  },
+  {
+    "id": "09213320-3f04-5b1d-b62f-0d17bd139392",
+    "college_id": "ac6e6aff-6540-55e1-aafa-7d92d6adbd8b",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "cf1ce2cf-2b96-52fc-b1ff-d6bc78794361"
+  },
+  {
+    "id": "859cb862-1a62-57ce-9c6f-f9b019568ced",
+    "college_id": "ac6e6aff-6540-55e1-aafa-7d92d6adbd8b",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "cf1ce2cf-2b96-52fc-b1ff-d6bc78794361"
+  },
+  {
+    "id": "81db2786-5f6a-5365-90ba-79a3c376be11",
+    "college_id": "31713f91-b558-54b8-89e6-10d6f8935754",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "e2890a87-fffd-5a01-ba08-56da85eea3b8"
+  },
+  {
+    "id": "9cfc09a9-a198-5c8c-a7fd-7eab00e7d0b3",
+    "college_id": "31713f91-b558-54b8-89e6-10d6f8935754",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "e2890a87-fffd-5a01-ba08-56da85eea3b8"
+  },
+  {
+    "id": "bab8ce57-29ab-54f0-8636-c349887311b8",
+    "college_id": "24fdb012-c6b2-505d-a614-ce81ddf5679a",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "fce680d7-5568-5c19-b5fc-681c3bb97f38"
+  },
+  {
+    "id": "55f1eab5-8b74-5277-ab6d-5f2f18471a50",
+    "college_id": "24fdb012-c6b2-505d-a614-ce81ddf5679a",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "fce680d7-5568-5c19-b5fc-681c3bb97f38"
+  },
+  {
+    "id": "0904a0f7-b836-5982-b212-8f828bb08db6",
+    "college_id": "fe05dddf-e03d-5d5f-b559-93e6a10bb485",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a"
+  },
+  {
+    "id": "02643a7d-1503-5cf4-b98b-5d2ddd1d83ea",
+    "college_id": "b82d8b34-7cef-5821-a951-377b364d7f6f",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "b4d77a78-a8c9-5ae9-8022-cef0922e6d51"
+  },
+  {
+    "id": "5bb8595e-354d-5ba8-a66d-46408967f41e",
+    "college_id": "b82d8b34-7cef-5821-a951-377b364d7f6f",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "b4d77a78-a8c9-5ae9-8022-cef0922e6d51"
+  },
+  {
+    "id": "1f5b59db-171a-542b-a725-15d55248d981",
+    "college_id": "79feedcd-48b5-5ae7-88e6-47d7b8965b75",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "0cd494ef-aebb-5416-a33b-70d24fea26f1"
+  },
+  {
+    "id": "5926c1fc-d8a3-55fe-b0cb-1b708b09ab5a",
+    "college_id": "79feedcd-48b5-5ae7-88e6-47d7b8965b75",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "0cd494ef-aebb-5416-a33b-70d24fea26f1"
+  },
+  {
+    "id": "854c0ae8-c356-554e-a653-539d238d09b9",
+    "college_id": "79feedcd-48b5-5ae7-88e6-47d7b8965b75",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "0cd494ef-aebb-5416-a33b-70d24fea26f1"
+  },
+  {
+    "id": "cd599eb1-b9a6-50c0-9278-084457f4fdec",
+    "college_id": "4a5cd1a5-91f2-5b83-b9bd-a7801766316c",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "46dba141-0b54-5cff-b90e-4c3c3ef66786"
+  },
+  {
+    "id": "30f579cb-855c-58e3-92ed-548dea64f7b2",
+    "college_id": "4a5cd1a5-91f2-5b83-b9bd-a7801766316c",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "46dba141-0b54-5cff-b90e-4c3c3ef66786"
+  },
+  {
+    "id": "b0ace0c0-3d61-516a-94d1-5713026e09e7",
+    "college_id": "4a5cd1a5-91f2-5b83-b9bd-a7801766316c",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "46dba141-0b54-5cff-b90e-4c3c3ef66786"
+  },
+  {
+    "id": "35472f77-ffe2-59e1-836c-4dcc54df3492",
+    "college_id": "3d89e2ef-0d1a-558e-90a4-808c7f80895c",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "772baa8c-22c9-5cfe-b193-7702ab6416cb"
+  },
+  {
+    "id": "63f6d1d7-5e88-5393-8290-31be4d01f362",
+    "college_id": "aad66c06-969b-5fae-b898-ae0bfb5a0822",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "c59dda92-ce4d-589d-9fed-57a4aa0a7aff"
+  },
+  {
+    "id": "e7c087d0-29db-52a6-bbda-e66f84954f75",
+    "college_id": "9f3b99da-8ae7-5842-a702-ff53c2aed805",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a"
+  },
+  {
+    "id": "154cad0a-907f-51dd-bc53-fcdb36d05d87",
+    "college_id": "9f3b99da-8ae7-5842-a702-ff53c2aed805",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a"
+  },
+  {
+    "id": "f3dcefbe-6536-5910-bef2-e740234dadf7",
+    "college_id": "bf5455bf-0ced-50eb-9e47-fce86486da36",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "32df5adb-6328-5ae0-9810-86634a2f36c4"
+  },
+  {
+    "id": "45259e15-bb44-57cd-b384-b8a2917c2b3c",
+    "college_id": "bf5455bf-0ced-50eb-9e47-fce86486da36",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "32df5adb-6328-5ae0-9810-86634a2f36c4"
+  },
+  {
+    "id": "288d4000-1955-536c-9fd1-8fe834b201e8",
+    "college_id": "bf5455bf-0ced-50eb-9e47-fce86486da36",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "32df5adb-6328-5ae0-9810-86634a2f36c4"
+  },
+  {
+    "id": "89e2ae53-d345-59b3-a23b-ba0f645b1c56",
+    "college_id": "bf5455bf-0ced-50eb-9e47-fce86486da36",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "32df5adb-6328-5ae0-9810-86634a2f36c4"
+  },
+  {
+    "id": "424bee8c-e6ec-52ba-9469-77502b9a17b0",
+    "college_id": "25197f52-fa45-5ee4-9ab9-348e37a766ee",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "06ef2f76-9a35-53a4-9747-75f041c10f48"
+  },
+  {
+    "id": "77be023e-d978-5f40-8e83-567668f3c65d",
+    "college_id": "25197f52-fa45-5ee4-9ab9-348e37a766ee",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "06ef2f76-9a35-53a4-9747-75f041c10f48"
+  },
+  {
+    "id": "55a83aac-d40a-5ab2-b6c2-56556f346dca",
+    "college_id": "25197f52-fa45-5ee4-9ab9-348e37a766ee",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "06ef2f76-9a35-53a4-9747-75f041c10f48"
+  },
+  {
+    "id": "ef1f9758-98d0-5962-8d17-90cc20b0b252",
+    "college_id": "37a6e5ed-6f48-54cb-8750-76a1182c3581",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "8723101c-b373-52f1-8d4c-d7a028b9aa66"
+  },
+  {
+    "id": "11cbe39f-f9bd-5ce6-a9ac-0eacd5940fc5",
+    "college_id": "37a6e5ed-6f48-54cb-8750-76a1182c3581",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "8723101c-b373-52f1-8d4c-d7a028b9aa66"
+  },
+  {
+    "id": "8373ed61-227e-51ff-a9ae-e7d84977c63d",
+    "college_id": "37a6e5ed-6f48-54cb-8750-76a1182c3581",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "8723101c-b373-52f1-8d4c-d7a028b9aa66"
+  },
+  {
+    "id": "c11c16be-0edb-5726-a71e-17347ffe913b",
+    "college_id": "37a6e5ed-6f48-54cb-8750-76a1182c3581",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "8723101c-b373-52f1-8d4c-d7a028b9aa66"
+  },
+  {
+    "id": "cd9436b6-e075-5dda-8ead-c567d51121d1",
+    "college_id": "e2a6c861-5276-50ff-a0fa-5818bb8af1f8",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "20ed58e7-b3b7-5f11-ae41-f39681d96142"
+  },
+  {
+    "id": "7afbfc65-75af-5ea9-af7f-ce2ce0d4b93b",
+    "college_id": "0f0371ac-3866-5e9c-a3e5-eec4ec1630f1",
+    "issue": "No institution-specific program rows captured",
+    "priority": "HIGH",
+    "next_action": "Obtain current registrar/EOA catalog; verify operational status before onboarding. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "58dace09-2ed3-59fa-8771-137242db5a13",
+    "college_id": "0f0371ac-3866-5e9c-a3e5-eec4ec1630f1",
+    "issue": "Operating status unresolved",
+    "priority": "HIGH",
+    "next_action": "Confirm current AICTE EOA/admissions or official merger/closure notification. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "b04ba66a-0d9d-5273-8099-a8e033a48196",
+    "college_id": "0f0371ac-3866-5e9c-a3e5-eec4ec1630f1",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "f2c331bc-f0e6-570b-acc1-41d517144d06",
+    "college_id": "0f0371ac-3866-5e9c-a3e5-eec4ec1630f1",
+    "issue": "Full campus address unavailable",
+    "priority": "MEDIUM",
+    "next_action": "Verify official postal address and administrative district. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "90fe220e-9291-5a96-a55a-180e197c8c78"
+  },
+  {
+    "id": "7f7fe94a-66a4-559f-9500-0c7df084ffed",
+    "college_id": "8e33d87e-8d87-5857-a810-26ee72ef6a44",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "ed06881e-6d89-5166-b320-3aec83685cdd"
+  },
+  {
+    "id": "fcd89d23-d055-592a-8bd1-7dafa809c096",
+    "college_id": "2bd1f5a5-1153-512a-936d-f5125b5c4db8",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "acbc6db3-9a46-5e74-9129-5fa7a0404be7"
+  },
+  {
+    "id": "b89df93d-d355-5118-96a6-d462ed3ae18a",
+    "college_id": "2bd1f5a5-1153-512a-936d-f5125b5c4db8",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "acbc6db3-9a46-5e74-9129-5fa7a0404be7"
+  },
+  {
+    "id": "14a6c75c-a908-5120-bf77-db772ee50f18",
+    "college_id": "2bd1f5a5-1153-512a-936d-f5125b5c4db8",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "acbc6db3-9a46-5e74-9129-5fa7a0404be7"
+  },
+  {
+    "id": "23f5534b-63f6-5cb2-a880-02b8602a2b46",
+    "college_id": "42d97146-35c1-534d-83ab-5c752acdf8cd",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "acbc6db3-9a46-5e74-9129-5fa7a0404be7"
+  },
+  {
+    "id": "722eb3ad-26df-5860-999a-a6b1735d0d98",
+    "college_id": "42d97146-35c1-534d-83ab-5c752acdf8cd",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "acbc6db3-9a46-5e74-9129-5fa7a0404be7"
+  },
+  {
+    "id": "e32510ea-500f-51b9-b123-ba33d8706c03",
+    "college_id": "42d97146-35c1-534d-83ab-5c752acdf8cd",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "acbc6db3-9a46-5e74-9129-5fa7a0404be7"
+  },
+  {
+    "id": "5322f608-3199-5eab-acec-5ede242a9a2d",
+    "college_id": "25392506-6459-514d-88f0-48cf65457f70",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "98d254c0-158b-5703-b875-a249a2596b03"
+  },
+  {
+    "id": "e6701a4e-fec9-5d03-b133-f256cfb86912",
+    "college_id": "25392506-6459-514d-88f0-48cf65457f70",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "98d254c0-158b-5703-b875-a249a2596b03"
+  },
+  {
+    "id": "690f9b47-9906-55bc-ad56-3971aca82a38",
+    "college_id": "61a58aa5-5324-5bc5-ac08-f8747245011f",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "caa6303f-8e7e-58e6-b19b-40ce3265e15e",
+    "college_id": "61a58aa5-5324-5bc5-ac08-f8747245011f",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "e6e957e0-8586-5811-a94a-c8a8a5e4c166",
+    "college_id": "56802b70-c55e-59fa-9981-6aac8c5b27fb",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "bc1c8e6f-4149-5232-b01e-1573f3bb1511",
+    "college_id": "56802b70-c55e-59fa-9981-6aac8c5b27fb",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "7433a86d-d3b4-52b8-87aa-bb430d207ae8",
+    "college_id": "0f46dccd-ae4c-5a95-8406-6ba514dbb188",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "250a8a02-51fa-5d00-b733-241eccaea77a",
+    "college_id": "0f46dccd-ae4c-5a95-8406-6ba514dbb188",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "e1dbace2-740b-5586-9385-cf4ecdc2f1ef",
+    "college_id": "f4dab093-1951-5485-8ce5-2e901b986736",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "a47e1440-1ccd-5184-a4d4-db8d5fe6c84b",
+    "college_id": "f4dab093-1951-5485-8ce5-2e901b986736",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "f6fbafe2-527f-5185-914f-0be13a95e42f",
+    "college_id": "633aa4c2-01b4-579b-b16a-50f3116c3e85",
+    "issue": "Establishment year not verified",
+    "priority": "MEDIUM",
+    "next_action": "Check legal establishment order or official disclosure. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a"
+  },
+  {
+    "id": "0b31d4e1-975a-5180-be55-07cfaa97e26f",
+    "college_id": "633aa4c2-01b4-579b-b16a-50f3116c3e85",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a"
+  },
+  {
+    "id": "30d2aab8-998e-57ea-941b-23562187d6a1",
+    "college_id": "633aa4c2-01b4-579b-b16a-50f3116c3e85",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "2766a70f-9c0b-5df3-8f24-bda4aa5c6b3a"
+  },
+  {
+    "id": "bd1ab489-63ec-5bee-a55f-37826e206c1f",
+    "college_id": "61b78a63-812f-5800-a467-fe34f4f093a3",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "b137e7da-99c5-516f-96c4-7d94b30201b2",
+    "college_id": "61b78a63-812f-5800-a467-fe34f4f093a3",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "88c068dc-514d-5920-a012-5999ebed9825",
+    "college_id": "bace76df-233f-5765-9390-24dac9f2e168",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Dashboard captured; verify award titles, corrigenda, non-AICTE programs and current registrar catalog. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "89fa4864-e240-5b18-b375-7aacabe2ad3c",
+    "college_id": "bace76df-233f-5765-9390-24dac9f2e168",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "7a1a4b00-1e44-5cec-85f9-32aea5186e66",
+    "college_id": "7b0d97b7-b538-5456-9898-419fa825ba87",
+    "issue": "Complete current program and intake roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain complete 2026-27 regulator/registrar roster, including unallotted or non-DTE branches. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "c8244030-b5c2-5348-abf0-1e2fe2c509a8",
+    "college_id": "7b0d97b7-b538-5456-9898-419fa825ba87",
+    "issue": "Institution-specific complete current curriculum/cohort not established",
+    "priority": "HIGH",
+    "next_action": "Registrar/coordinator validate current course-specific scheme, year, term and elective offering. v1.5: Partial evidence recorded; obtain signed current institution/registrar confirmation.",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc"
+  },
+  {
+    "id": "043caaed-cc98-547d-a2e6-cbfd4792b085",
+    "college_id": "c04ef54a-4359-5ca0-9598-fff1b7798902",
+    "issue": "2026-27 pharmacy program and approval roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain session-specific PCI decision and program-level examining authority/seat roster.",
+    "source_id": "c9900151-c95d-5a91-9127-c11a47a9e64f"
+  },
+  {
+    "id": "c501f6d1-c99e-5a5d-b6fe-4f5995267483",
+    "college_id": "451d9dac-eeb5-5707-8fe4-3493bec98e1d",
+    "issue": "2026-27 pharmacy program and approval roster not certified",
+    "priority": "HIGH",
+    "next_action": "Obtain session-specific PCI decision and program-level examining authority/seat roster.",
+    "source_id": "76b9d4de-d46d-5482-af83-4bbc9bdd341d"
+  }
+]

@@ -1,0 +1,104 @@
+erDiagram
+  FILE_ASSETS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid created_by FK
+  }
+  TASKS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid created_by FK
+  }
+  TASK_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_id FK
+    uuid created_by FK
+  }
+  TASK_FILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_version_id FK
+    uuid file_id FK
+  }
+  TASK_EXTENSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    uuid approved_by FK
+  }
+  SUBMISSION_ATTEMPTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid task_id FK
+    uuid task_version_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    uuid submitted_by FK
+  }
+  SUBMISSION_FILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attempt_id FK
+    uuid file_id FK
+  }
+  SUBMISSION_REVIEWS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attempt_id FK
+    uuid reviewed_by FK
+  }
+  SUBJECT_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid section_enrollment_id FK
+    uuid section_id FK
+  }
+  SUBJECT_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    uuid mapping_id FK
+    uuid curriculum_subject_id FK
+  }
+  TENANTS {
+    uuid id PK
+    uuid activated_by FK
+  }
+  USERS {
+    uuid id PK
+  }
+  TENANTS ||--o{ FILE_ASSETS : "tenant_id"
+  USERS ||--o{ FILE_ASSETS : "created_by"
+  TENANTS ||--o{ TASKS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ TASKS : "tenant_id/subject_offering_id"
+  USERS ||--o{ TASKS : "created_by"
+  TENANTS ||--o{ TASK_VERSIONS : "tenant_id"
+  TASKS ||--o{ TASK_VERSIONS : "tenant_id/task_id"
+  USERS ||--o{ TASK_VERSIONS : "created_by"
+  TENANTS ||--o{ TASK_FILES : "tenant_id"
+  TASK_VERSIONS ||--o{ TASK_FILES : "tenant_id/task_version_id"
+  FILE_ASSETS ||--o{ TASK_FILES : "tenant_id/file_id"
+  TENANTS ||--o{ TASK_EXTENSIONS : "tenant_id"
+  TASKS ||--o{ TASK_EXTENSIONS : "tenant_id/task_id/subject_offering_id"
+  SUBJECT_ENROLLMENTS ||--o{ TASK_EXTENSIONS : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ TASK_EXTENSIONS : "approved_by"
+  TENANTS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id"
+  TASKS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id/task_id/subject_offering_id"
+  TASK_VERSIONS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id/task_version_id/task_id"
+  SUBJECT_ENROLLMENTS ||--o{ SUBMISSION_ATTEMPTS : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ SUBMISSION_ATTEMPTS : "submitted_by"
+  TENANTS ||--o{ SUBMISSION_FILES : "tenant_id"
+  SUBMISSION_ATTEMPTS ||--o{ SUBMISSION_FILES : "tenant_id/attempt_id"
+  FILE_ASSETS ||--o{ SUBMISSION_FILES : "tenant_id/file_id"
+  TENANTS ||--o{ SUBMISSION_REVIEWS : "tenant_id"
+  SUBMISSION_ATTEMPTS ||--o{ SUBMISSION_REVIEWS : "tenant_id/attempt_id"
+  USERS ||--o{ SUBMISSION_REVIEWS : "reviewed_by"
+  TENANTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/subject_offering_id/section_id"
+  TENANTS ||--o{ SUBJECT_OFFERINGS : "tenant_id"
+  USERS o|--o{ TENANTS : "activated_by"
