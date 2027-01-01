@@ -29,20 +29,33 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
       TURBO_TELEMETRY_DISABLED: '1'
     steps:
-      - name: Initialize supported Git object format
+      - name: Checkout and verify exact source commit
         shell: bash
+        env:
+          CHECKOUT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CHECKOUT_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          CHECKOUT_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          CHECKOUT_TOKEN: ${{ github.token }}
         run: |
-          # The repository is currently SHA-256; checkout normally initializes SHA-1.
-          # On standard SHA-1 repositories leave checkout's normal behavior unchanged.
-          if [[ ${#GITHUB_SHA} == 64 ]]; then
-            git init --object-format=sha256 .
-            git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
-            test "$(git rev-parse --show-object-format)" = sha256
+          # The repository uses SHA-256 Git objects. Native Git supports both formats.
+          # Validate PR head explicitly (the mirrored server may lack synthetic merge refs).
+          case "${#CHECKOUT_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Invalid commit hash length"; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "${GITHUB_SERVER_URL}/${CHECKOUT_REPOSITORY}"
+          basic=$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)
+          echo "::add-mask::$basic"
+          if ! git -c "http.extraheader=AUTHORIZATION: basic $basic" fetch --no-tags --no-recurse-submodules origin "$CHECKOUT_SHA"; then
+            git -c "http.extraheader=AUTHORIZATION: basic $basic" fetch --no-tags --no-recurse-submodules origin "refs/heads/$CHECKOUT_REF"
           fi
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
+          unset basic CHECKOUT_TOKEN
+          git checkout --detach "$CHECKOUT_SHA"
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          test "$(git rev-parse --show-object-format)" = "$format"
+          echo "Verified source commit $(git rev-parse HEAD)"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
