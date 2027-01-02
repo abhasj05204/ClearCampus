@@ -13,7 +13,9 @@
     "build": "npm run generate && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "generate": "node ../../scripts/run-tool.mjs prisma generate --no-hints --schema prisma/schema.prisma",
-    "validate": "node ../../scripts/run-tool.mjs prisma validate --schema prisma/schema.prisma"
+    "validate": "node ../../scripts/run-tool.mjs prisma validate --schema prisma/schema.prisma",
+    "migrate:deploy": "node ../../scripts/run-tool.mjs prisma migrate deploy",
+    "migrate:status": "node ../../scripts/run-tool.mjs prisma migrate status"
   },
   "dependencies": {
     "@prisma/client": "7.10.1",
