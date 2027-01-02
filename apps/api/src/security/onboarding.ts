@@ -76,8 +76,33 @@ export class OnboardingService {
   }
   async audit(raw: string, grant: string, limit: number, before?: string) {
     return this.auth.db.transaction(async (tx) => {
-      const { actor } = await this.auth.requireActor(tx, raw, grant, 'audit.platform');
-      if (actor.role !== 'SUPER_ADMIN') throw deny();
+      const s = await this.auth.session(tx, raw);
+      const g = (await grants(tx, s.user_id)).find((x) => x.id === grant);
+      if (!g) throw deny();
+      const privileged = [
+        'SUPER_ADMIN',
+        'COLLEGE_ADMIN',
+        'HOD',
+        'COORDINATOR',
+        'UNIVERSITY_ADMIN',
+      ].includes(g.role_code);
+      if (privileged && !s.mfa_at) throw deny();
+      if (g.role_code !== 'SUPER_ADMIN') {
+        if (!g.tenant_id || !g.permissions.includes('audit.scoped')) throw deny();
+        // Existing identity events do not contain reliable department/section identifiers.
+        // For narrow roles expose own activity only; never infer wider visibility from role names.
+        return tx.$queryRaw`SELECT id,actor_id,action,outcome,occurred_at,target_ref,tenant_id
+          FROM auth_private.security_events WHERE tenant_id=${g.tenant_id}::uuid
+          AND (${g.role_code}='COLLEGE_ADMIN' OR actor_id=${s.user_id}::uuid)
+          AND (${before ?? null}::timestamptz IS NULL OR occurred_at<${before ?? null}::timestamptz)
+          ORDER BY occurred_at DESC,id DESC LIMIT ${limit}`;
+      }
+      if (
+        !g.permissions.includes('audit.platform') ||
+        !s.mfa_at ||
+        Date.now() - s.reauthenticated_at.getTime() > 300000
+      )
+        throw deny();
       return tx.$queryRaw`SELECT id,actor_id,action,outcome,request_id,occurred_at,target_ref,tenant_id,acting_grant_id FROM auth_private.security_events WHERE (${before ?? null}::timestamptz IS NULL OR occurred_at<${before ?? null}::timestamptz) ORDER BY occurred_at DESC,id DESC LIMIT ${limit}`;
     });
   }

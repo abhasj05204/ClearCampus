@@ -48,6 +48,9 @@ export class AuthService {
     if (mfaKey.length !== 32) throw new Error('MFA key must be 32 bytes');
     this.outbox = new AuthOutbox(db, mail, mfaKey);
   }
+  async recordDenied(requestId: string) {
+    await this.db.transaction((tx) => event(tx, null, 'AUTHORIZATION', 'DENIED', requestId));
+  }
   async limit(key: string, max: number, seconds = 900) {
     if (!(await this.db.transaction((tx) => throttle(tx, key, max, seconds))))
       throw new HttpError(429, 'RATE_LIMITED', 'Try again later');

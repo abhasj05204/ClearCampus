@@ -1,4 +1,4 @@
-import { Router, type Request, type Response } from 'express';
+import { Router, type Request, type Response, type NextFunction } from 'express';
 import {
   authSchemas,
   grantProposalSchema,
@@ -331,6 +331,13 @@ export function authRouter(
     if (!resources) throw new HttpError(503, 'AUTH_UNAVAILABLE', 'Academic access not configured');
     const b = parse(authSchemas.revoke, { id: req.params.id });
     res.json(await resources.offering(raw(req), grant(req), 'academic.subjectGet', b.id));
+  });
+  router.use(async (err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof HttpError && err.status === 403 && service) {
+      // Record denial without untrusted target data, cookies or request bodies.
+      await service.recordDenied(requestId(res)).catch(() => {});
+    }
+    next(err);
   });
   return router;
 }
