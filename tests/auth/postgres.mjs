@@ -21,10 +21,17 @@ const db = createIdentityDatabase(process.env.IDENTITY_DATABASE_URL),
   owner = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await owner.connect();
 const inbox = [],
+  deliveries = [],
+  transportState = { failNext: false },
   service = new AuthService(
     db,
     {
-      async send(m) {
+      async send(m, key) {
+        deliveries.push(key);
+        if (transportState.failNext) {
+          transportState.failNext = false;
+          throw new Error('synthetic failure');
+        }
         inbox.push(m);
       },
     },
@@ -295,6 +302,7 @@ try {
   const targetMe = await request('/me', undefined, 200);
   assert.equal(targetMe.grants[0].tenant_id, tenant);
   checks++;
+  const targetSession = { cookie, csrf };
   const targetOptions = { headers: { 'x-acting-grant': targetMe.grants[0].id } };
   await request(
     '/invitations',
@@ -344,6 +352,96 @@ try {
     }
     inbox.length = 0;
   }
+  // Separate lifecycle/security batch; do not relax production rate-limit thresholds.
+  await owner.query('DELETE FROM auth_private.rate_buckets WHERE bucket=$1', [
+    digest('auth-ip:127.0.0.1'),
+  ]);
+  const studentSession = { cookie, csrf };
+  cookie = targetSession.cookie;
+  csrf = targetSession.csrf;
+  await request('/mfa/disable', { password: targetPassword, code: '000000' }, 403);
+  const existingInvite = await request(
+    '/invitations',
+    { email: invite.to, tenantId: tenant, role: 'STUDENT', ttlMinutes: 60 },
+    202,
+    targetOptions,
+  );
+  const oldToken = inbox.pop().token;
+  const listed = await request('/invitations?limit=20', undefined, 200, targetOptions);
+  assert(listed.items.some((x) => x.id === existingInvite.id && x.requested_role === 'STUDENT'));
+  const renewed = await request(
+    '/invitations/reissue',
+    { id: existingInvite.id },
+    200,
+    targetOptions,
+  );
+  const newToken = inbox.pop().token;
+  assert.notEqual(renewed.id, existingInvite.id);
+  await request(
+    '/invitations/claim',
+    { token: oldToken, name: 'Synthetic Student', password: invitePassword },
+    401,
+  );
+  await request(
+    '/invitations/claim',
+    { token: newToken, name: 'Synthetic Student', password: invitePassword },
+    409,
+  );
+  await request('/invitations/accept', { token: newToken }, 401);
+  cookie = studentSession.cookie;
+  csrf = studentSession.csrf;
+  await request('/invitations/accept', { token: newToken }, 200);
+  await request('/invitations/accept', { token: newToken }, 401);
+  cookie = targetSession.cookie;
+  csrf = targetSession.csrf;
+  transportState.failNext = true;
+  const retryInvite = await request(
+    '/invitations',
+    { email: 'retry@example.invalid', tenantId: tenant, role: 'FACULTY' },
+    202,
+    targetOptions,
+  );
+  const failed = await owner.query(
+    'SELECT id,envelope,attempts FROM auth_private.mail_outbox WHERE envelope IS NOT NULL AND attempts=1',
+  );
+  assert.equal(failed.rowCount, 1);
+  assert(!failed.rows[0].envelope.includes('retry@example.invalid'));
+  await owner.query('UPDATE auth_private.mail_outbox SET next_attempt_at=now() WHERE id=$1', [
+    failed.rows[0].id,
+  ]);
+  await service.outbox.drain();
+  assert.equal(deliveries.at(-1), deliveries.at(-2));
+  assert.equal(inbox.at(-1).to, 'retry@example.invalid');
+  const retryToken = inbox.pop().token;
+  await request('/invitations/cancel', { id: retryInvite.id }, 200, targetOptions);
+  await request(
+    '/invitations/claim',
+    { token: retryToken, name: 'Synthetic Retry', password: invitePassword },
+    401,
+  );
+  await service.outbox.cleanup();
+  checks += 4;
+  cookie = studentSession.cookie;
+  csrf = studentSession.csrf;
+  const studentMfa = await request('/mfa/enroll', { password: invitePassword }, 200);
+  const mfaSecret = decode32(studentMfa.secret),
+    mfaStep = Math.floor(Date.now() / 30000);
+  await request(
+    '/mfa/confirm',
+    { challenge: studentMfa.challenge, code: totp(mfaSecret, mfaStep) },
+    200,
+    { capture: true },
+  );
+  await request('/mfa/disable', { password: invitePassword, code: totp(mfaSecret, mfaStep) }, 401);
+  await request(
+    '/mfa/disable',
+    { password: invitePassword, code: totp(mfaSecret, mfaStep + 1) },
+    200,
+  );
+  await request('/me', undefined, 401);
+  await request('/login', { email: invite.to, password: invitePassword }, 200, { capture: true });
+  assert.equal((await request('/me', undefined, 200)).mfaVerified, false);
+  inbox.length = 0;
   cookie = initialSession.cookie;
   csrf = initialSession.csrf;
 
@@ -404,6 +502,9 @@ try {
     (await owner.query('SELECT count(*)::int n FROM auth_private.security_events')).rows[0].n > 0,
   );
   checks++;
+  await owner.query('DELETE FROM auth_private.rate_buckets WHERE bucket=$1', [
+    digest('auth-ip:127.0.0.1'),
+  ]);
   checks += await validateScopes({
     owner,
     db,
