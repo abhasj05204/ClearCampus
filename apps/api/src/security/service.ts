@@ -215,6 +215,25 @@ export class AuthService {
       await event(tx, s.user_id, 'PASSWORD_CHANGE', 'SUCCESS', requestId);
     });
   }
+  async reauthenticate(raw: string, password: string, code: string, requestId: string) {
+    await this.limit('reauth:' + raw, 5, 300);
+    const result = await this.db.transaction(async (tx) => {
+      const s = await this.session(tx, raw);
+      const [c] = await tx.$queryRaw<
+        Credential[]
+      >`SELECT * FROM auth_private.credentials WHERE user_id=${s.user_id}::uuid FOR UPDATE`;
+      if (!c?.mfa_secret || !(await passwordMatches(password, c.password_hash))) return null;
+      const step = matchingStep(unseal(c.mfa_secret, this.mfaKey), code);
+      if (step === null || (c.mfa_last_step !== null && BigInt(step) <= c.mfa_last_step))
+        return null;
+      await tx.$executeRaw`UPDATE auth_private.credentials SET mfa_last_step=${step} WHERE user_id=${s.user_id}::uuid`;
+      await tx.$executeRaw`UPDATE sessions SET revoked_at=now() WHERE id=${s.id}::uuid`;
+      await event(tx, s.user_id, 'REAUTHENTICATE', 'SUCCESS', requestId);
+      return newSession(tx, s.user_id, true);
+    });
+    if (!result) throw denied();
+    return result;
+  }
   async beginMfa(raw: string, password: string) {
     return this.db.transaction(async (tx) => {
       const s = await this.session(tx, raw);

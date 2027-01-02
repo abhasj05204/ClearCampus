@@ -177,3 +177,7 @@ export const userSearchSchema = z.strictObject({
   limit: z.coerce.number().int().min(1).max(50).default(20),
   after: z.uuid().optional(),
 });
+export const reauthSchema = z.strictObject({
+  password: z.string().min(1).max(256),
+  code: z.string().regex(/^[0-9]{6}$/),
+});

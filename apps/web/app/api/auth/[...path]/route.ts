@@ -17,6 +17,7 @@ const write = new Set([
   'mfa/confirm',
   'invitations',
   'invitations/claim',
+  'reauthenticate',
 ]);
 async function forward(req: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const path = (await params).path.join('/');

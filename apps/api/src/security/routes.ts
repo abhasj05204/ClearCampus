@@ -8,6 +8,7 @@ import {
   membershipStateSchema,
   accountStateSchema,
   userSearchSchema,
+  reauthSchema,
   type ApiEnv,
 } from '@clearcampus/validation';
 import { HttpError } from '../errors.js';
@@ -247,6 +248,13 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
     res.json({
       items: await new LifecycleService(auth()).search(raw(req), grant(req), b.q, b.limit, b.after),
     });
+  });
+  router.post('/reauthenticate', async (req, res) => {
+    const b = parse(reauthSchema, req.body);
+    session(
+      res,
+      await auth().reauthenticate(await secure(req), b.password, b.code, requestId(res)),
+    );
   });
   return router;
 }
