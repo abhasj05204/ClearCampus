@@ -84,6 +84,9 @@ try {
     F07_TEST_PASSWORD: password,
     F07_REVIEWER_PASSWORD: reviewerPassword,
   });
+  if (process.env.F05_POSTGRES_CONTAINER)
+    run('node', ['scripts/test-database-backup.mjs'], { F05_TEST_DATABASE_URL: url.href });
+  else console.log('F07 native backup deferred: disposable CI PostgreSQL container not provided');
 } finally {
   if (created) await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
   if (role) await admin.query('DROP ROLE ' + login);
