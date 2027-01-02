@@ -144,6 +144,7 @@ export function AuthForm({ flow }: { flow: string }) {
                     <input
                       className={field}
                       name="password"
+                      aria-label="Password"
                       type={visible ? 'text' : 'password'}
                       minLength={flow === 'login' ? 1 : 12}
                       autoComplete={flow === 'login' ? 'current-password' : 'new-password'}
