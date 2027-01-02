@@ -134,3 +134,24 @@ export const authSchemas = {
   context: z.strictObject({ grantId: z.uuid() }),
   empty: z.strictObject({}),
 };
+export const grantProposalSchema = z.strictObject({
+  userId: z.uuid(),
+  role: roleSchema,
+  tenantId: z.uuid().nullable(),
+  authorityId: z.uuid().nullable(),
+  departmentId: z.uuid().nullable(),
+  sectionId: z.uuid().nullable(),
+  institutionCode: z.string().trim().min(1).max(120).nullable(),
+  permissions: z
+    .array(z.string().min(1).max(100))
+    .min(1)
+    .max(134)
+    .refine((v) => new Set(v).size === v.length),
+  reason: z.string().trim().min(10).max(500),
+});
+export const grantReviewSchema = z.strictObject({
+  id: z.uuid(),
+  approve: z.boolean(),
+  reason: z.string().trim().min(10).max(500),
+});
+export type GrantProposal = z.infer<typeof grantProposalSchema>;

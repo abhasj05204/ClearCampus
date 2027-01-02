@@ -1,7 +1,13 @@
 import { Router, type Request, type Response } from 'express';
-import { authSchemas, type ApiEnv } from '@clearcampus/validation';
+import {
+  authSchemas,
+  grantProposalSchema,
+  grantReviewSchema,
+  type ApiEnv,
+} from '@clearcampus/validation';
 import { HttpError } from '../errors.js';
 import type { AuthService } from './service.js';
+import { GovernanceService } from './governance.js';
 
 function parse<T>(
   schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
@@ -146,6 +152,31 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
     const b = parse(authSchemas.claim, req.body);
     await auth().claim(b.token, b.name, b.password, requestId(res));
     res.status(201).json({ ok: true });
+  });
+  router.post('/grants/propose', async (req, res) => {
+    const p = parse(grantProposalSchema, req.body);
+    res
+      .status(201)
+      .json(
+        await new GovernanceService(auth()).propose(
+          await secure(req),
+          grant(req),
+          p,
+          requestId(res),
+        ),
+      );
+  });
+  router.post('/grants/review', async (req, res) => {
+    const b = parse(grantReviewSchema, req.body);
+    await new GovernanceService(auth()).review(
+      await secure(req),
+      grant(req),
+      b.id,
+      b.approve,
+      b.reason,
+      requestId(res),
+    );
+    res.json({ ok: true });
   });
   return router;
 }
