@@ -13,7 +13,7 @@ export async function catalogTransaction(url, role, work) {
     const {
       rows: [login],
     } = await client.query(
-      "SELECT NOT (rolsuper OR rolbypassrls OR rolcreatedb OR rolcreaterole OR rolreplication OR rolinherit) AND NOT EXISTS(SELECT 1 FROM pg_class WHERE relnamespace='public'::regnamespace AND relowner=r.oid) AS safe FROM pg_roles r WHERE rolname=session_user",
+      "SELECT NOT (rolsuper OR rolbypassrls OR rolcreatedb OR rolcreaterole OR rolreplication OR rolinherit) AND NOT EXISTS(SELECT 1 FROM pg_class WHERE relnamespace='public'::regnamespace AND relowner=r.oid) AND NOT EXISTS(SELECT 1 FROM pg_auth_members m JOIN pg_roles g ON g.oid=m.roleid WHERE m.member=r.oid AND g.rolname<>$1) AS safe FROM pg_roles r WHERE rolname=session_user", [role],
     );
     if (!login?.safe)
       throw new Error('Catalog operation requires a dedicated NOINHERIT least-privilege login');

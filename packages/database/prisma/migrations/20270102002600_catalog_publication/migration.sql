@@ -8,8 +8,7 @@ BEGIN
   SELECT * INTO STRICT rel FROM public.catalog_releases WHERE version=release_version FOR UPDATE;
   IF rel.seed_sha256<>expected_hash OR rel.manifest->>'stagedBy' IS NULL OR rel.manifest->>'stagedBy'=actor::text
     THEN RAISE EXCEPTION 'Release hash mismatch or independent approver required' USING ERRCODE='23514'; END IF;
-  IF rel.state='APPROVED' THEN RETURN 0; END IF;
-  IF rel.state<>'STAGED' THEN RAISE EXCEPTION 'Release not staged'; END IF;
+  IF rel.state NOT IN ('STAGED','APPROVED') THEN RAISE EXCEPTION 'Release not staged'; END IF;
   FOREACH t IN ARRAY ARRAY['courses','data_sources','specializations','states','college_groups','districts','colleges','universities','college_affiliations','departments','institution_relationships','college_programs'] LOOP
     expected := (rel.manifest->'counts'->>t)::integer;
     SELECT count(*) INTO actual FROM public.catalog_release_records WHERE release_id=rel.id AND source_table=t AND disposition='STRICT';
@@ -23,7 +22,9 @@ BEGIN
          (t IN ('colleges','universities') AND r.payload->>'status' IS DISTINCT FROM 'ACTIVE') OR
          (t='college_programs' AND r.payload->>'program_status' IS DISTINCT FROM 'OFFERED_CATALOG')
         THEN RAISE EXCEPTION 'Non-strict row %/%',t,r.source_key; END IF;
-      EXECUTE format('INSERT INTO public.%I SELECT (jsonb_populate_record(NULL::public.%I,$1)).* ON CONFLICT (id) DO NOTHING',t,t) USING r.payload;
+      IF rel.state='STAGED' THEN
+        EXECUTE format('INSERT INTO public.%I SELECT (jsonb_populate_record(NULL::public.%I,$1)).* ON CONFLICT (id) DO NOTHING',t,t) USING r.payload;
+      END IF;
       EXECUTE format('SELECT to_jsonb(c)=$2 FROM public.%I c WHERE id=$1::uuid',t) INTO same USING r.source_key,r.payload;
       IF same IS DISTINCT FROM true THEN RAISE EXCEPTION 'Catalog collision or field mismatch %/%',t,r.source_key USING ERRCODE='23514'; END IF;
       total := total+1;
@@ -31,6 +32,7 @@ BEGIN
   END LOOP;
   IF total<>(SELECT count(*) FROM public.catalog_release_records WHERE release_id=rel.id AND disposition='STRICT')
     THEN RAISE EXCEPTION 'Unexpected strict table'; END IF;
+  IF rel.state='APPROVED' THEN RETURN 0; END IF;
   UPDATE public.catalog_releases SET state='APPROVED',approved_by=actor,approved_at=now() WHERE id=rel.id;
   INSERT INTO public.platform_audit_events(actor_id,action,resource_ref,request_id,details)
     VALUES(actor,'CATALOG_PUBLISHED',rel.id::text,gen_random_uuid()::text,jsonb_build_object('version',release_version,'seedSha256',expected_hash,'records',total));
