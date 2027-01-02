@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
 import pg from 'pg';
+import { readFile } from 'node:fs/promises';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createIdentityDatabase } from '@clearcampus/database';
 import { readApiEnv } from '@clearcampus/validation';
 import { AuthService } from '../../apps/api/dist/security/service.js';
 import { createApp } from '../../apps/api/dist/app.js';
-import { totp, digest, passwordMatches } from '../../apps/api/dist/security/crypto.js';
+import {
+  totp,
+  digest,
+  passwordMatches,
+  passwordHash,
+} from '../../apps/api/dist/security/crypto.js';
 const db = createIdentityDatabase(process.env.IDENTITY_DATABASE_URL),
   owner = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await owner.connect();
@@ -110,6 +116,140 @@ try {
   await request('/context', { grantId: current.grants[0].id }, 200);
   await request('/context', { grantId: randomUUID() }, 403);
   await request('/sessions', undefined, 200);
+  const initialSession = { cookie, csrf };
+  // Populate the approved catalog only in this disposable database; the F06 suite separately tests publication.
+  const manifest = JSON.parse(await readFile('datasets/v1.5/seed/manifest.json', 'utf8'));
+  for (const table of manifest.import_order) {
+    const records = JSON.parse(await readFile('datasets/v1.5/seed/' + table + '.json', 'utf8'));
+    for (const row of records)
+      await owner.query(
+        'INSERT INTO ' + table + ' SELECT (jsonb_populate_record(NULL::' + table + ',$1::jsonb)).*',
+        [JSON.stringify(row)],
+      );
+  }
+  const { rows: colleges } = await owner.query('SELECT id FROM colleges ORDER BY id LIMIT 2');
+  assert.equal(colleges.length, 2);
+  const [tenant, otherTenant] = colleges.map((c) => c.id);
+  for (const id of [tenant, otherTenant])
+    await owner.query(
+      "INSERT INTO tenants(id,state,activated_by,activated_at) VALUES($1,'ACTIVE',$2,now())",
+      [id, current.id],
+    );
+  const target = randomUUID(),
+    targetEmail = 'college-admin@example.invalid',
+    targetPassword = randomBytes(24).toString('base64url');
+  await owner.query('INSERT INTO users(id,display_name,email) VALUES($1,$2,$3)', [
+    target,
+    'Synthetic College Admin',
+    targetEmail,
+  ]);
+  await owner.query(
+    'INSERT INTO auth_private.credentials(user_id,email,password_hash,verified_at) VALUES($1,$2,$3,now())',
+    [target, targetEmail, await passwordHash(targetPassword)],
+  );
+  const proposal = {
+    userId: target,
+    role: 'COLLEGE_ADMIN',
+    tenantId: tenant,
+    authorityId: null,
+    departmentId: null,
+    sectionId: null,
+    institutionCode: 'TEST-ADMIN',
+    permissions: ['identity.grant', 'identity.grantApprove'],
+    reason: 'Synthetic independent grant validation',
+  };
+  const options = { headers: { 'x-acting-grant': current.grants[0].id } };
+  const proposed = await request('/grants/propose', proposal, 201, options);
+  await request(
+    '/grants/review',
+    { id: proposed.id, approve: true, reason: 'Self-review must be denied' },
+    403,
+    options,
+  );
+  await request('/grants/propose', { ...proposal, role: 'SUPER_ADMIN' }, 403, options);
+  await request(
+    '/login',
+    { email: 'second@example.invalid', password: process.env.F07_REVIEWER_PASSWORD },
+    200,
+    { capture: true },
+  );
+  const enroll2 = await request(
+    '/mfa/enroll',
+    { password: process.env.F07_REVIEWER_PASSWORD },
+    200,
+  );
+  await request(
+    '/mfa/confirm',
+    {
+      challenge: enroll2.challenge,
+      code: totp(decode32(enroll2.secret), Math.floor(Date.now() / 30000)),
+    },
+    200,
+    { capture: true },
+  );
+  const reviewer = await request('/me', undefined, 200);
+  const reviewerOptions = { headers: { 'x-acting-grant': reviewer.grants[0].id } };
+  await request(
+    '/grants/review',
+    { id: proposed.id, approve: true, reason: 'Independent synthetic approval' },
+    200,
+    reviewerOptions,
+  );
+  await request(
+    '/grants/review',
+    { id: proposed.id, approve: true, reason: 'Replay must be denied' },
+    409,
+    reviewerOptions,
+  );
+  await request('/login', { email: targetEmail, password: targetPassword }, 200, { capture: true });
+  const targetEnroll = await request('/mfa/enroll', { password: targetPassword }, 200);
+  await request(
+    '/mfa/confirm',
+    {
+      challenge: targetEnroll.challenge,
+      code: totp(decode32(targetEnroll.secret), Math.floor(Date.now() / 30000)),
+    },
+    200,
+    { capture: true },
+  );
+  const targetMe = await request('/me', undefined, 200);
+  assert.equal(targetMe.grants[0].tenant_id, tenant);
+  checks++;
+  const targetOptions = { headers: { 'x-acting-grant': targetMe.grants[0].id } };
+  await request(
+    '/invitations',
+    { email: 'synthetic-student@example.invalid', tenantId: otherTenant },
+    403,
+    targetOptions,
+  );
+  await request(
+    '/invitations',
+    { email: 'synthetic-student@example.invalid', tenantId: tenant },
+    202,
+    targetOptions,
+  );
+  const invite = inbox.pop();
+  assert.equal(invite.purpose, 'INVITE');
+  const invitePassword = randomBytes(24).toString('base64url');
+  await request(
+    '/invitations/claim',
+    { token: invite.token, name: 'Synthetic Student', password: invitePassword },
+    201,
+  );
+  await request(
+    '/invitations/claim',
+    { token: invite.token, name: 'Synthetic Student', password: invitePassword },
+    401,
+  );
+  await request('/login', { email: invite.to, password: invitePassword }, 200, { capture: true });
+  const studentMe = await request('/me', undefined, 200);
+  assert.deepEqual(studentMe.grants, []);
+  checks++;
+  await request('/context', { grantId: targetMe.grants[0].id }, 403);
+  await request('/catalog/publish', { version: '1.5', sha256: '0'.repeat(64) }, 403, targetOptions);
+  cookie = initialSession.cookie;
+  csrf = initialSession.csrf;
+
   await request('/logout', {}, 200);
   await request('/me', undefined, 401);
   const challenge = await request('/login', { email, password }, 200);

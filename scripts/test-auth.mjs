@@ -37,18 +37,20 @@ try {
   identity.username = login;
   identity.password = pw;
   const password = randomBytes(24).toString('base64url');
+  const reviewerPassword = randomBytes(24).toString('base64url');
   run('node', ['scripts/auth-bootstrap.mjs'], {
     ...env,
     BOOTSTRAP_CONFIRM: 'two-operators-verified',
     BOOTSTRAP_ADMIN_EMAIL: 'first@example.invalid',
     BOOTSTRAP_REVIEWER_EMAIL: 'second@example.invalid',
     BOOTSTRAP_ADMIN_PASSWORD: password,
-    BOOTSTRAP_REVIEWER_PASSWORD: randomBytes(24).toString('base64url'),
+    BOOTSTRAP_REVIEWER_PASSWORD: reviewerPassword,
   });
   run('node', ['tests/auth/postgres.mjs'], {
     ...env,
     IDENTITY_DATABASE_URL: identity.href,
     F07_TEST_PASSWORD: password,
+    F07_REVIEWER_PASSWORD: reviewerPassword,
   });
 } finally {
   if (created) await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
