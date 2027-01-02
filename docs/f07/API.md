@@ -16,8 +16,12 @@ All paths under /api/v1/auth. JSON request bodies strict Zod schemas in packages
 | POST /change-password | oldPassword,password | current session; active MFA if enrolled |
 | POST /mfa/enroll | password | existing session, password verification |
 | POST /mfa/confirm | challenge,code | setup, new session, show recovery codes once |
+| POST /mfa/disable | password,code | recent MFA, fresh code, nonprivileged account only; revoke all |
 | POST /reauthenticate | password,code | fresh TOTP, session rotation |
-| POST /invitations | email,tenantId | scoped college admin with identity.grant |
+| POST /invitations | email,tenantId,role,ttlMinutes | scoped college admin with identity.grant |
+| GET /invitations | limit,after | scoped admin list, no token hash |
+| POST /invitations/cancel, /invitations/reissue | id | scoped admin, original revoked |
+| POST /invitations/accept | token | existing verified account with same address, no grant |
 | POST /invitations/claim | token,name,password | single-use token, no membership granted |
 | POST /grants/propose | strict GrantProposal | scoped eligible delegator, ceiling and target |
 | POST /grants/review | id,approve,reason | independent reviewer, current proposer checked |
@@ -29,6 +33,7 @@ All paths under /api/v1/auth. JSON request bodies strict Zod schemas in packages
 | POST /catalog/publish | version,sha256 | authenticated independent platform publisher |
 | POST /onboarding/propose | collegeId,authorityId,evidence,reason | published eligible catalog, platform permission |
 | POST /onboarding/review | id,approve,reason | independent platform reviewer |
-| GET /audit | limit,before | platform audit permission + recent MFA |
+| GET /audit | limit,before | platform audit with recent MFA or tenant audit.scoped; noncollege roles own activity only |
+| GET /offerings/:id | UUID path | academic.subjectGet; verified acting grant, subject-specific authorization, RLS |
 
-Common errors 400 invalid body/query, 401 authentication failed, 403 authorization/CSRF/origin denied, 404 resource not found, 409 governance conflict, 415 content type, 429 throttled, 503 unavailable. Unexpected database errors sanitized 500; map expected SQL constraint conflicts in final pass. F03 paths and full OpenAPI still require reconciliation. All new operations fail closed when identity service unavailable.
+Common errors 400 invalid body/query, 401 authentication failed, 403 authorization/CSRF/origin denied, 404 resource not found, 409 governance conflict, 415 content type, 429 throttled, 503 unavailable. Unexpected database errors sanitized 500; expected SQL constraint conflicts sanitized as 409; forbidden SQL state maps to 403. Machine-readable implemented delta in openapi.json, generated and drift-checked by npm run test:auth-contract. F03 original contracts remain frozen; new F07 paths are explicitly a delta, not implementation of future modules. All new operations fail closed when identity service unavailable.

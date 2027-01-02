@@ -12,6 +12,12 @@ Baseline: F06 merged main 082e419d3b1aca7bfc159763aa11ce5c163e50f290af90761cc520
 - CI runs F07 native PG test suite and browser integration.
 
 ## Latest resumed checkpoint (2027-01-02)
+- Expanded PostgreSQL run now passed **129 checks**, including real catalog review with stale conflict mapped to 409, concurrent existing-account invitation acceptance, password change, expired verification token rejection and valid verification. Real browser smoke passed again.
+- Synthetic performance validated native login, session, grant and five concurrent logins; sanitized p50/p95 and index plans in PERFORMANCE.md.
+- Generated 35-operation F07 OpenAPI contract from the actual Zod schemas and wired artifact drift check into CI. F03 baseline untouched.
+- Added private-schema backup/restore fingerprinting to real CI PostgreSQL; not yet confirmed on final head (local embedded server has no pg_dump/pg_restore).
+- Remaining: validate expanded administrative browser workflows, negative security coverage and remaining governance lifecycle controls, finalize threat model, role/resource matrix, traceability and evidence package; run exact-head CI and all regression suites.
+
 Remote PR #4: 42 substantive commits at 5ea9791939c50c284569f6f9eadadb7926153cfd327e55551c26a9128c06393a, exact local/remote source tree matched. Draft/unmerged; exact-head CI 53294355902 was in progress at inspection.
 - Added configurable invitation expiry, reissue/cancel/list and existing-account acceptance; encrypted transactional mail outbox with bounded retry and cleanup; session and action account-lock serialization.
 - Verified subject-specific offering read using dedicated tenant-runtime login, including 22 native scope assertions across seven roles, assigned/unassigned subjects, different department, different tenant, multi-role no-union, membership state and missing permission.
