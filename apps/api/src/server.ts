@@ -35,6 +35,29 @@ const auth = identity
       Buffer.from(config.AUTH_MFA_KEY!, 'hex'),
     )
   : undefined;
+let running = false;
+const mailTimer = auth
+  ? setInterval(() => {
+      if (running) return;
+      running = true;
+      void auth.outbox
+        .drain()
+        .catch(() => console.error('Auth outbox worker failure'))
+        .finally(() => {
+          running = false;
+        });
+    }, 1000)
+  : undefined;
+mailTimer?.unref();
+const cleanupTimer = auth
+  ? setInterval(
+      () => {
+        void auth.outbox.cleanup().catch(() => console.error('Auth cleanup failure'));
+      },
+      60 * 60 * 1000,
+    )
+  : undefined;
+cleanupTimer?.unref();
 const app = createApp(config, db, catalog, auth);
 const server = app.listen(config.PORT, config.HOST, () =>
   console.log(
@@ -44,6 +67,8 @@ const server = app.listen(config.PORT, config.HOST, () =>
 server.requestTimeout = 15_000;
 server.headersTimeout = 10_000;
 function stop() {
+  clearInterval(mailTimer);
+  clearInterval(cleanupTimer);
   const timer = setTimeout(() => process.exit(1), 8000);
   timer.unref();
   server.close(() => {

@@ -60,6 +60,7 @@ async function request(path, body, status, options = {}) {
   const j = await r.json();
   assert.equal(r.status, status, path + ' ' + JSON.stringify(j));
   checks++;
+  await service.outbox.drain();
   if (options.capture) {
     const c = r.headers.get('set-cookie');
     assert(c?.includes('HttpOnly') && c.includes('SameSite=Lax'));
@@ -321,12 +322,20 @@ try {
   await request('/context', { grantId: targetMe.grants[0].id }, 403);
   await request('/catalog/publish', { version: '1.5', sha256: '0'.repeat(64) }, 403, targetOptions);
   if (process.env.F07_BROWSER === '1') {
-    await validateBrowser(
-      'http://127.0.0.1:' + server.address().port,
-      invite.to,
-      invitePassword,
-      inbox,
-    );
+    const worker = setInterval(() => {
+      void service.outbox.drain().catch(() => {});
+    }, 100);
+    worker.unref();
+    try {
+      await validateBrowser(
+        'http://127.0.0.1:' + server.address().port,
+        invite.to,
+        invitePassword,
+        inbox,
+      );
+    } finally {
+      clearInterval(worker);
+    }
     inbox.length = 0;
   }
   cookie = initialSession.cookie;

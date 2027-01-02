@@ -25,6 +25,7 @@ import {
   token,
 } from './crypto.js';
 import type { MailTransport } from './mail.js';
+import { AuthOutbox } from './outbox.js';
 const denied = () => new HttpError(401, 'AUTH_REQUIRED', 'Authentication failed');
 const forbidden = () => new HttpError(403, 'FORBIDDEN', 'Permission denied');
 type Credential = {
@@ -38,12 +39,14 @@ type Credential = {
 const privileged = (role: string) =>
   ['SUPER_ADMIN', 'UNIVERSITY_ADMIN', 'COLLEGE_ADMIN', 'HOD', 'COORDINATOR'].includes(role);
 export class AuthService {
+  readonly outbox: AuthOutbox;
   constructor(
     readonly db: IdentityDatabase,
-    private readonly mail: MailTransport,
+    mail: MailTransport,
     private readonly mfaKey: Buffer,
   ) {
     if (mfaKey.length !== 32) throw new Error('MFA key must be 32 bytes');
+    this.outbox = new AuthOutbox(db, mail, mfaKey);
   }
   async limit(key: string, max: number, seconds = 900) {
     if (!(await this.db.transaction((tx) => throttle(tx, key, max, seconds))))
@@ -161,10 +164,10 @@ export class AuthService {
   }
   async requestEmail(email: string, purpose: 'VERIFY' | 'RESET', requestId: string) {
     await this.limit('mail:' + purpose + ':' + email, 3, 3600);
-    const message = await this.db.transaction(async (tx) => {
+    await this.db.transaction(async (tx) => {
       const [c] = await tx.$queryRaw<
         Credential[]
-      >`SELECT c.*,u.disabled_at FROM auth_private.credentials c JOIN users u ON u.id=c.user_id WHERE c.email=${email}`;
+      >`SELECT c.*,u.disabled_at FROM auth_private.credentials c JOIN users u ON u.id=c.user_id WHERE c.email=${email} FOR UPDATE OF c`;
       if (
         !c ||
         c.disabled_at ||
@@ -175,12 +178,8 @@ export class AuthService {
       await tx.$executeRaw`UPDATE auth_private.action_tokens SET consumed_at=now() WHERE user_id=${c.user_id}::uuid AND purpose=${purpose} AND consumed_at IS NULL`;
       const raw = await issueAction(tx, c.user_id, purpose, 30);
       await event(tx, c.user_id, 'EMAIL_' + purpose, 'REQUESTED', requestId);
-      return { to: email, purpose, token: raw };
+      await this.outbox.queue(tx, { to: email, purpose, token: raw });
     });
-    if (message)
-      await this.mail.send(message).catch(() => {
-        /* generic response; resend allowed */
-      });
   }
   async verifyEmail(raw: string, requestId: string) {
     await this.db.transaction(async (tx) => {
@@ -199,6 +198,11 @@ export class AuthService {
       await tx.$executeRaw`UPDATE auth_private.credentials SET password_hash=${hash} WHERE user_id=${a.user_id}::uuid`;
       await revokeAll(tx, a.user_id);
       await event(tx, a.user_id, 'PASSWORD_RESET', 'SUCCESS', requestId);
+      const [recipient] = await tx.$queryRaw<
+        Array<{ email: string }>
+      >`SELECT email FROM auth_private.credentials WHERE user_id=${a.user_id}::uuid`;
+      if (recipient)
+        await this.outbox.queue(tx, { to: recipient.email, purpose: 'SECURITY' }, 1440);
     });
   }
   async changePassword(raw: string, old: string, password: string, requestId: string) {
@@ -213,6 +217,7 @@ export class AuthService {
       await tx.$executeRaw`UPDATE auth_private.credentials SET password_hash=${hash} WHERE user_id=${s.user_id}::uuid`;
       await revokeAll(tx, s.user_id);
       await event(tx, s.user_id, 'PASSWORD_CHANGE', 'SUCCESS', requestId);
+      await this.outbox.queue(tx, { to: s.email, purpose: 'SECURITY' }, 1440);
     });
   }
   async reauthenticate(raw: string, password: string, code: string, requestId: string) {
@@ -296,7 +301,8 @@ export class AuthService {
       tenant,
       grant: actor.grantId,
     });
-    return { id: inv!.id, token, to: email, purpose: 'INVITE' as const };
+    await this.outbox.queue(tx, { to: email, purpose: 'INVITE', token }, ttl);
+    return { id: inv!.id };
   }
   async invite(
     raw: string,
@@ -313,7 +319,6 @@ export class AuthService {
       if (actor.role !== 'COLLEGE_ADMIN' || actor.scope.tenantId !== tenant) throw forbidden();
       return this.insertInvitation(tx, actor, tenant, email, role, ttl, requestId);
     });
-    await this.mail.send(invitation);
     return { id: invitation.id };
   }
   async listInvitations(raw: string, grant: string, limit: number, after?: string) {
@@ -356,7 +361,6 @@ export class AuthService {
           )
         : null;
     });
-    if (message) await this.mail.send(message);
     return { ok: true, ...(message ? { id: message.id } : {}) };
   }
   private async claimInvitation(tx: IdentityTx, raw: string) {
