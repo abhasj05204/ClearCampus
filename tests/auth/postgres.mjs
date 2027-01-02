@@ -39,18 +39,19 @@ const inbox = [],
     randomBytes(32),
   );
 const tenantDb = createTenantDatabase(process.env.F07_TENANT_URL);
-const app = createApp(
-  readApiEnv({
-    NODE_ENV: 'test',
-    LOG_LEVEL: 'silent',
-    ALLOWED_ORIGINS: 'http://localhost:3000,http://127.0.0.1:3001',
-  }),
-  { check: async () => true, close: async () => {} },
-  undefined,
-  service,
-  new ScopedAcademicAccess(service, tenantDb),
-);
-const server = app.listen(0, '127.0.0.1');
+const makeApp = () =>
+  createApp(
+    readApiEnv({
+      NODE_ENV: 'test',
+      LOG_LEVEL: 'silent',
+      ALLOWED_ORIGINS: 'http://localhost:3000,http://127.0.0.1:3001',
+    }),
+    { check: async () => true, close: async () => {} },
+    undefined,
+    service,
+    new ScopedAcademicAccess(service, tenantDb),
+  );
+const server = makeApp().listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
 const base = 'http://127.0.0.1:' + server.address().port + '/api/v1/auth';
 const requestTimings = { login: [], session: [], authorization: [], other: [] };
@@ -286,6 +287,41 @@ try {
     'ACTIVE',
   );
   checks++;
+  for (const action of ['SUSPEND', 'RESTORE']) {
+    cookie = initialSession.cookie;
+    csrf = initialSession.csrf;
+    const stateRequest = await request(
+      '/onboarding/propose',
+      {
+        action,
+        collegeId: candidate.college_id,
+        authorityId: candidate.university_id,
+        evidence: 'Synthetic institutional state evidence',
+        reason: 'Independent synthetic state transition',
+      },
+      201,
+      options,
+    );
+    await request(
+      '/onboarding/review',
+      { id: stateRequest.id, approve: true, reason: 'Cannot independently self review' },
+      403,
+      options,
+    );
+    cookie = reviewerSession.cookie;
+    csrf = reviewerSession.csrf;
+    await request(
+      '/onboarding/review',
+      { id: stateRequest.id, approve: true, reason: 'Independent institution state approval' },
+      200,
+      reviewerOptions,
+    );
+    const state = await owner.query('SELECT state FROM tenants WHERE id=$1', [
+      candidate.college_id,
+    ]);
+    assert.equal(state.rows[0].state, action === 'SUSPEND' ? 'SUSPENDED' : 'ACTIVE');
+    checks++;
+  }
   await request('/audit', undefined, 200, reviewerOptions);
   const {
     rows: [reviewItem],
@@ -579,15 +615,28 @@ try {
   await owner.query('DELETE FROM auth_private.rate_buckets WHERE bucket=$1', [
     digest('auth-ip:127.0.0.1'),
   ]);
-  checks += await validateScopes({
-    owner,
-    db,
-    base,
-    tenant,
-    otherTenant,
-    admin: current.id,
-    reviewer: reviewer.id,
-  });
+  // Independent HTTP scope test process with a fresh in-memory edge limiter;
+  // the PostgreSQL limiter is separately exercised, not disabled in production.
+  const scopeServer = makeApp().listen(0, '127.0.0.1');
+  await new Promise((r) => scopeServer.once('listening', r));
+  try {
+    checks += await validateScopes({
+      owner,
+      db,
+      base: 'http://127.0.0.1:' + scopeServer.address().port + '/api/v1/auth',
+      tenant,
+      otherTenant,
+      admin: current.id,
+      reviewer: reviewer.id,
+    });
+  } finally {
+    scopeServer.close();
+  }
+  const rateKey = 'synthetic-rate-' + randomUUID();
+  await service.limit(rateKey, 2, 60);
+  await service.limit(rateKey, 2, 60);
+  await assert.rejects(service.limit(rateKey, 2, 60), (e) => e.status === 429);
+  checks++;
   await validatePerformance(owner, service, requestTimings, {
     id: verifyUser,
     email: verifyAddress,
