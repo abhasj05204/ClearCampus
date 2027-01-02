@@ -13,6 +13,8 @@ export async function issueAction(
   return raw;
 }
 export async function consumeAction(tx: IdentityTx, raw: string, purpose: string) {
+  // Lock user before consuming its action, matching revokeAll and authenticated sessions.
+  await tx.$queryRaw`SELECT u.id FROM users u JOIN auth_private.action_tokens a ON a.user_id=u.id WHERE a.token_hash=${digest(raw)} AND a.purpose=${purpose} FOR UPDATE OF u`;
   const [r] = await tx.$queryRaw<
     Array<{ user_id: string | null; payload: Record<string, unknown> }>
   >`UPDATE auth_private.action_tokens SET consumed_at=now()

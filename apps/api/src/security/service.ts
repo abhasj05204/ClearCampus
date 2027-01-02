@@ -60,6 +60,7 @@ export class AuthService {
   async login(email: string, password: string, requestId: string) {
     await this.limit('login:' + email, 8);
     const result = await this.db.transaction(async (tx) => {
+      await tx.$queryRaw`SELECT u.id FROM users u JOIN auth_private.credentials c ON c.user_id=u.id WHERE c.email=${email} FOR UPDATE OF u`;
       const [c] = await tx.$queryRaw<
         Credential[]
       >`SELECT c.*,u.disabled_at FROM auth_private.credentials c JOIN users u ON u.id=c.user_id WHERE c.email=${email} FOR UPDATE OF c,u`;
@@ -165,6 +166,7 @@ export class AuthService {
   async requestEmail(email: string, purpose: 'VERIFY' | 'RESET', requestId: string) {
     await this.limit('mail:' + purpose + ':' + email, 3, 3600);
     await this.db.transaction(async (tx) => {
+      await tx.$queryRaw`SELECT u.id FROM users u JOIN auth_private.credentials c ON c.user_id=u.id WHERE c.email=${email} FOR UPDATE OF u`;
       const [c] = await tx.$queryRaw<
         Credential[]
       >`SELECT c.*,u.disabled_at FROM auth_private.credentials c JOIN users u ON u.id=c.user_id WHERE c.email=${email} FOR UPDATE OF c`;
@@ -195,6 +197,10 @@ export class AuthService {
     await this.db.transaction(async (tx) => {
       const a = await consumeAction(tx, raw, 'RESET');
       if (!a?.user_id) throw denied();
+      const [account] = await tx.$queryRaw<
+        Array<{ ok: boolean }>
+      >`SELECT disabled_at IS NULL AS ok FROM users WHERE id=${a.user_id}::uuid`;
+      if (!account?.ok) throw denied();
       await tx.$executeRaw`UPDATE auth_private.credentials SET password_hash=${hash} WHERE user_id=${a.user_id}::uuid`;
       await revokeAll(tx, a.user_id);
       await event(tx, a.user_id, 'PASSWORD_RESET', 'SUCCESS', requestId);

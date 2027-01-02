@@ -22,6 +22,12 @@ export type Grant = {
 };
 export async function activeSession(tx: IdentityTx, raw: string): Promise<Session | null> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(raw)) return null;
+  // Serialize validation and security mutations against the actor's account row.
+  // The second statement reads a fresh snapshot after acquiring the lock.
+  const [account] = await tx.$queryRaw<
+    Array<{ id: string }>
+  >`SELECT u.id FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=${digest(raw)} FOR UPDATE OF u`;
+  if (!account) return null;
   const [row] = await tx.$queryRaw<
     Session[]
   >`SELECT s.id,s.user_id,c.email,u.display_name,s.mfa_at,s.expires_at,st.reauthenticated_at

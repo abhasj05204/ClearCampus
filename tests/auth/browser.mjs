@@ -56,6 +56,8 @@ export async function validateBrowser(apiOrigin, email, password, inbox) {
     await page.getByLabel('Email').fill(email);
     await page.getByRole('button', { name: 'Continue' }).click();
     await page.getByText('If eligible, check your inbox for the next step.').waitFor();
+    for (let i = 0; i < 50 && !inbox.some((x) => x.to === email && x.purpose === 'RESET'); i++)
+      await new Promise((r) => setTimeout(r, 100));
     assert(inbox.some((x) => x.to === email && x.purpose === 'RESET'));
     console.log(
       'F07_BROWSER_PASS: mobile login, real API, password visibility, session management, logout, route protection, CSP and recovery request',
