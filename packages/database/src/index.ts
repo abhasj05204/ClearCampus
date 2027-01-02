@@ -25,3 +25,5 @@ export function createDatabaseProbe(url?: string): DatabaseProbe {
     },
   };
 }
+
+export { createTenantDatabase } from './tenant.js';

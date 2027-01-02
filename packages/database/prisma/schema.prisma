@@ -1,5 +1,4 @@
-// F04 connectivity only. F03 schema remains intact in docs/architecture/schema.
-// No application tables, migrations, seed or production records.
+// F05 — F03 models; SQL migrations are authoritative for checks, partial indexes and RLS.
 generator client {
   provider            = "prisma-client"
   output              = "../src/generated/prisma"
@@ -9,4 +8,1994 @@ generator client {
 }
 datasource db {
   provider = "postgresql"
+}
+
+model Courses {
+  id String @db.Uuid
+  code String 
+  name String 
+  degree_level String 
+  typical_years Int? 
+  typical_term_system String 
+  remarks String 
+  back_college_programs_4 CollegePrograms[] @relation("rel_college_programs_4")
+  @@id([id])
+  @@unique([code], map: "uq_courses_1")
+  @@map("courses")
+}
+
+model DataSources {
+  id String @db.Uuid
+  url String 
+  title String 
+  source_type String 
+  publication_date DateTime? @db.Date
+  document_session String? 
+  retrieved_on DateTime @db.Date
+  official Boolean 
+  back_college_groups_1 CollegeGroups[] @relation("rel_college_groups_1")
+  back_colleges_3 Colleges[] @relation("rel_colleges_3")
+  back_colleges_4 Colleges[] @relation("rel_colleges_4")
+  back_colleges_5 Colleges[] @relation("rel_colleges_5")
+  back_universities_2 Universities[] @relation("rel_universities_2")
+  back_universities_3 Universities[] @relation("rel_universities_3")
+  back_college_affiliations_3 CollegeAffiliations[] @relation("rel_college_affiliations_3")
+  back_departments_2 Departments[] @relation("rel_departments_2")
+  back_institution_relationships_4 InstitutionRelationships[] @relation("rel_institution_relationships_4")
+  back_college_programs_7 CollegePrograms[] @relation("rel_college_programs_7")
+  @@id([id])
+  @@unique([url], map: "uq_data_sources_1")
+  @@map("data_sources")
+}
+
+model Specializations {
+  id String @db.Uuid
+  name String 
+  normalized_name String 
+  scope String 
+  back_college_programs_6 CollegePrograms[] @relation("rel_college_programs_6")
+  @@id([id])
+  @@unique([normalized_name], map: "uq_specializations_1")
+  @@map("specializations")
+}
+
+model States {
+  id String @db.Uuid
+  name String 
+  country String 
+  state_code String 
+  back_districts_1 Districts[] @relation("rel_districts_1")
+  @@id([id])
+  @@map("states")
+}
+
+model CollegeGroups {
+  id String @db.Uuid
+  name String 
+  source_id String @db.Uuid
+  verification_status String 
+  rel_1 DataSources @relation("rel_college_groups_1", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_groups_1")
+  back_colleges_1 Colleges[] @relation("rel_colleges_1")
+  @@id([id])
+  @@index([source_id], map: "ix_college_groups_1")
+  @@map("college_groups")
+}
+
+model Districts {
+  id String @db.Uuid
+  name String 
+  state_id String @db.Uuid
+  rel_1 States @relation("rel_districts_1", fields: [state_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_districts_1")
+  back_colleges_2 Colleges[] @relation("rel_colleges_2")
+  back_universities_1 Universities[] @relation("rel_universities_1")
+  @@id([id])
+  @@index([state_id], map: "ix_districts_1")
+  @@map("districts")
+}
+
+model Colleges {
+  id String @db.Uuid
+  key String 
+  official_name String 
+  short_name String 
+  group_id String? @db.Uuid
+  category String 
+  ownership String 
+  autonomous_status String 
+  district_id String @db.Uuid
+  locality String 
+  address String? 
+  established_year Int? 
+  official_identifier String? 
+  website_or_source String 
+  status String 
+  verification_status String 
+  source_id String @db.Uuid
+  verification_date DateTime @db.Date
+  remarks String 
+  establishment_address_source_id String? @db.Uuid
+  dte_identity_source_id String? @db.Uuid
+  dte_reported_established_year Int? 
+  dte_reported_institution_type String? 
+  rel_1 CollegeGroups? @relation("rel_colleges_1", fields: [group_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_colleges_1")
+  rel_2 Districts @relation("rel_colleges_2", fields: [district_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_colleges_2")
+  rel_3 DataSources @relation("rel_colleges_3", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_colleges_3")
+  rel_4 DataSources? @relation("rel_colleges_4", fields: [establishment_address_source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_colleges_4")
+  rel_5 DataSources? @relation("rel_colleges_5", fields: [dte_identity_source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_colleges_5")
+  back_college_affiliations_1 CollegeAffiliations[] @relation("rel_college_affiliations_1")
+  back_departments_1 Departments[] @relation("rel_departments_1")
+  back_institution_relationships_1 InstitutionRelationships[] @relation("rel_institution_relationships_1")
+  back_institution_relationships_3 InstitutionRelationships[] @relation("rel_institution_relationships_3")
+  back_college_programs_1 CollegePrograms[] @relation("rel_college_programs_1")
+  back_tenants_1 Tenants[] @relation("rel_tenants_1")
+  back_governance_requests_3 GovernanceRequests[] @relation("rel_governance_requests_3")
+  @@id([id])
+  @@unique([key], map: "uq_colleges_1")
+  @@index([group_id], map: "ix_colleges_1")
+  @@index([district_id], map: "ix_colleges_2")
+  @@index([source_id], map: "ix_colleges_3")
+  @@index([establishment_address_source_id], map: "ix_colleges_4")
+  @@index([dte_identity_source_id], map: "ix_colleges_5")
+  @@map("colleges")
+}
+
+model Universities {
+  id String @db.Uuid
+  key String 
+  official_name String 
+  abbreviation String 
+  authority_type String 
+  degree_awarding_authority Boolean 
+  district_id String @db.Uuid
+  city String 
+  established_year Int? 
+  official_website String 
+  official_address String? 
+  ugc_recognition String? 
+  official_code String? 
+  status String 
+  verification_status String 
+  source_id String @db.Uuid
+  verification_date DateTime @db.Date
+  remarks String 
+  recognition_source_id String @db.Uuid
+  recognition_notes String 
+  rel_1 Districts @relation("rel_universities_1", fields: [district_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_universities_1")
+  rel_2 DataSources @relation("rel_universities_2", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_universities_2")
+  rel_3 DataSources @relation("rel_universities_3", fields: [recognition_source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_universities_3")
+  back_college_affiliations_2 CollegeAffiliations[] @relation("rel_college_affiliations_2")
+  back_institution_relationships_2 InstitutionRelationships[] @relation("rel_institution_relationships_2")
+  back_college_programs_2 CollegePrograms[] @relation("rel_college_programs_2")
+  back_role_grants_6 RoleGrants[] @relation("rel_role_grants_6")
+  back_governance_requests_4 GovernanceRequests[] @relation("rel_governance_requests_4")
+  @@id([id])
+  @@unique([key], map: "uq_universities_1")
+  @@index([district_id], map: "ix_universities_1")
+  @@index([source_id], map: "ix_universities_2")
+  @@index([recognition_source_id], map: "ix_universities_3")
+  @@map("universities")
+}
+
+model CollegeAffiliations {
+  id String @db.Uuid
+  college_id String @db.Uuid
+  university_id String @db.Uuid
+  relationship_type String 
+  scope String 
+  valid_from DateTime? @db.Date
+  valid_to DateTime? @db.Date
+  document_session String? 
+  verification_status String 
+  source_id String @db.Uuid
+  remarks String 
+  rel_1 Colleges @relation("rel_college_affiliations_1", fields: [college_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_affiliations_1")
+  rel_2 Universities @relation("rel_college_affiliations_2", fields: [university_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_affiliations_2")
+  rel_3 DataSources @relation("rel_college_affiliations_3", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_affiliations_3")
+  back_college_programs_3 CollegePrograms[] @relation("rel_college_programs_3")
+  back_college_programs_8 CollegePrograms[] @relation("rel_college_programs_8")
+  @@id([id])
+  @@unique([id, college_id, university_id], map: "uq_college_affiliations_1")
+  @@index([college_id], map: "ix_college_affiliations_1")
+  @@index([university_id], map: "ix_college_affiliations_2")
+  @@index([source_id], map: "ix_college_affiliations_3")
+  @@map("college_affiliations")
+}
+
+model Departments {
+  id String @db.Uuid
+  college_id String @db.Uuid
+  name String 
+  department_code String? 
+  mapping_type String 
+  verification_status String 
+  source_id String @db.Uuid
+  remarks String 
+  rel_1 Colleges @relation("rel_departments_1", fields: [college_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_departments_1")
+  rel_2 DataSources @relation("rel_departments_2", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_departments_2")
+  back_college_programs_5 CollegePrograms[] @relation("rel_college_programs_5")
+  back_college_programs_9 CollegePrograms[] @relation("rel_college_programs_9")
+  back_academic_departments_2 AcademicDepartments[] @relation("rel_academic_departments_2")
+  @@id([id])
+  @@unique([id, college_id], map: "uq_departments_1")
+  @@index([college_id], map: "ix_departments_1")
+  @@index([source_id], map: "ix_departments_2")
+  @@map("departments")
+}
+
+model InstitutionRelationships {
+  id String @db.Uuid
+  college_id String @db.Uuid
+  university_id String @db.Uuid
+  relationship_type String 
+  parent_college_id String? @db.Uuid
+  source_id String @db.Uuid
+  verification_status String 
+  rel_1 Colleges @relation("rel_institution_relationships_1", fields: [college_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_institution_relationships_1")
+  rel_2 Universities @relation("rel_institution_relationships_2", fields: [university_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_institution_relationships_2")
+  rel_3 Colleges? @relation("rel_institution_relationships_3", fields: [parent_college_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_institution_relationships_3")
+  rel_4 DataSources @relation("rel_institution_relationships_4", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_institution_relationships_4")
+  @@id([id])
+  @@index([college_id], map: "ix_institution_relationships_1")
+  @@index([university_id], map: "ix_institution_relationships_2")
+  @@index([parent_college_id], map: "ix_institution_relationships_3")
+  @@index([source_id], map: "ix_institution_relationships_4")
+  @@map("institution_relationships")
+}
+
+model CollegePrograms {
+  id String @db.Uuid
+  college_id String @db.Uuid
+  university_id String? @db.Uuid
+  affiliation_id String? @db.Uuid
+  course_id String @db.Uuid
+  department_id String? @db.Uuid
+  specialization_id String? @db.Uuid
+  source_program_name String 
+  academic_session String? 
+  duration_years Int? 
+  term_system String 
+  published_intake Int? 
+  intake_basis String? 
+  program_status String 
+  verification_status String 
+  source_id String @db.Uuid
+  verification_date DateTime @db.Date
+  remarks String 
+  rel_1 Colleges @relation("rel_college_programs_1", fields: [college_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_1")
+  rel_2 Universities? @relation("rel_college_programs_2", fields: [university_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_2")
+  rel_3 CollegeAffiliations? @relation("rel_college_programs_3", fields: [affiliation_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_3")
+  rel_4 Courses @relation("rel_college_programs_4", fields: [course_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_4")
+  rel_5 Departments? @relation("rel_college_programs_5", fields: [department_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_5")
+  rel_6 Specializations? @relation("rel_college_programs_6", fields: [specialization_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_6")
+  rel_7 DataSources @relation("rel_college_programs_7", fields: [source_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_7")
+  rel_8 CollegeAffiliations? @relation("rel_college_programs_8", fields: [affiliation_id, college_id, university_id], references: [id, college_id, university_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_8")
+  rel_9 Departments? @relation("rel_college_programs_9", fields: [department_id, college_id], references: [id, college_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_college_programs_9")
+  back_program_offerings_2 ProgramOfferings[] @relation("rel_program_offerings_2")
+  @@id([id])
+  @@unique([id, college_id], map: "uq_college_programs_1")
+  @@index([college_id], map: "ix_college_programs_1")
+  @@index([university_id], map: "ix_college_programs_2")
+  @@index([affiliation_id], map: "ix_college_programs_3")
+  @@index([course_id], map: "ix_college_programs_4")
+  @@index([department_id], map: "ix_college_programs_5")
+  @@index([specialization_id], map: "ix_college_programs_6")
+  @@index([source_id], map: "ix_college_programs_7")
+  @@index([affiliation_id, college_id, university_id], map: "ix_college_programs_8")
+  @@index([department_id, college_id], map: "ix_college_programs_9")
+  @@map("college_programs")
+}
+
+model CatalogReleases {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  version String 
+  archive_sha256 String 
+  seed_sha256 String 
+  manifest Json @db.JsonB
+  approved_at DateTime? @db.Timestamptz(6)
+  approved_by String? @db.Uuid
+  state String 
+  rel_1 Users? @relation("rel_catalog_releases_1", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_catalog_releases_1")
+  back_catalog_release_records_1 CatalogReleaseRecords[] @relation("rel_catalog_release_records_1")
+  back_catalog_review_items_1 CatalogReviewItems[] @relation("rel_catalog_review_items_1")
+  @@id([id])
+  @@unique([version], map: "uq_catalog_releases_1")
+  @@index([approved_by], map: "ix_catalog_releases_1")
+  @@map("catalog_releases")
+}
+
+model CatalogReleaseRecords {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  release_id String @db.Uuid
+  source_table String 
+  source_key String 
+  payload Json @db.JsonB
+  row_sha256 String 
+  disposition String 
+  rel_1 CatalogReleases @relation("rel_catalog_release_records_1", fields: [release_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_catalog_release_records_1")
+  @@id([id])
+  @@unique([release_id, source_table, source_key], map: "uq_catalog_release_records_1")
+  @@map("catalog_release_records")
+}
+
+model CatalogReviewItems {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  release_id String @db.Uuid
+  category String 
+  source_key String 
+  reason String 
+  payload Json @db.JsonB
+  state String 
+  version Int  @default(1)
+  rel_1 CatalogReleases @relation("rel_catalog_review_items_1", fields: [release_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_catalog_review_items_1")
+  back_catalog_review_events_1 CatalogReviewEvents[] @relation("rel_catalog_review_events_1")
+  @@id([id])
+  @@unique([release_id, category, source_key], map: "uq_catalog_review_items_1")
+  @@map("catalog_review_items")
+}
+
+model CatalogReviewEvents {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  item_id String @db.Uuid
+  actor_id String @db.Uuid
+  decision String 
+  evidence_uri String 
+  reason String 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 CatalogReviewItems @relation("rel_catalog_review_events_1", fields: [item_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_catalog_review_events_1")
+  rel_2 Users @relation("rel_catalog_review_events_2", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_catalog_review_events_2")
+  @@id([id])
+  @@index([item_id], map: "ix_catalog_review_events_1")
+  @@index([actor_id], map: "ix_catalog_review_events_2")
+  @@map("catalog_review_events")
+}
+
+model Users {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  display_name String 
+  email String? 
+  disabled_at DateTime? @db.Timestamptz(6)
+  auth_epoch Int  @default(1)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  back_catalog_releases_1 CatalogReleases[] @relation("rel_catalog_releases_1")
+  back_catalog_review_events_2 CatalogReviewEvents[] @relation("rel_catalog_review_events_2")
+  back_identities_1 Identities[] @relation("rel_identities_1")
+  back_sessions_1 Sessions[] @relation("rel_sessions_1")
+  back_tenants_2 Tenants[] @relation("rel_tenants_2")
+  back_members_2 Members[] @relation("rel_members_2")
+  back_role_grants_1 RoleGrants[] @relation("rel_role_grants_1")
+  back_role_grants_2 RoleGrants[] @relation("rel_role_grants_2")
+  back_role_grants_3 RoleGrants[] @relation("rel_role_grants_3")
+  back_invitations_3 Invitations[] @relation("rel_invitations_3")
+  back_invitations_4 Invitations[] @relation("rel_invitations_4")
+  back_break_glass_requests_1 BreakGlassRequests[] @relation("rel_break_glass_requests_1")
+  back_break_glass_requests_2 BreakGlassRequests[] @relation("rel_break_glass_requests_2")
+  back_program_offerings_4 ProgramOfferings[] @relation("rel_program_offerings_4")
+  back_curriculum_versions_3 CurriculumVersions[] @relation("rel_curriculum_versions_3")
+  back_curriculum_versions_4 CurriculumVersions[] @relation("rel_curriculum_versions_4")
+  back_mapping_versions_3 MappingVersions[] @relation("rel_mapping_versions_3")
+  back_mapping_versions_4 MappingVersions[] @relation("rel_mapping_versions_4")
+  back_attendance_policies_3 AttendancePolicies[] @relation("rel_attendance_policies_3")
+  back_attendance_policies_4 AttendancePolicies[] @relation("rel_attendance_policies_4")
+  back_attendance_registers_4 AttendanceRegisters[] @relation("rel_attendance_registers_4")
+  back_attendance_entries_4 AttendanceEntries[] @relation("rel_attendance_entries_4")
+  back_assessment_schemes_3 AssessmentSchemes[] @relation("rel_assessment_schemes_3")
+  back_assessment_schemes_4 AssessmentSchemes[] @relation("rel_assessment_schemes_4")
+  back_mark_entries_4 MarkEntries[] @relation("rel_mark_entries_4")
+  back_mark_entries_5 MarkEntries[] @relation("rel_mark_entries_5")
+  back_file_assets_2 FileAssets[] @relation("rel_file_assets_2")
+  back_tasks_3 Tasks[] @relation("rel_tasks_3")
+  back_task_versions_3 TaskVersions[] @relation("rel_task_versions_3")
+  back_task_extensions_4 TaskExtensions[] @relation("rel_task_extensions_4")
+  back_submission_attempts_5 SubmissionAttempts[] @relation("rel_submission_attempts_5")
+  back_submission_reviews_3 SubmissionReviews[] @relation("rel_submission_reviews_3")
+  back_clearance_policies_4 ClearancePolicies[] @relation("rel_clearance_policies_4")
+  back_clearance_policies_5 ClearancePolicies[] @relation("rel_clearance_policies_5")
+  back_subject_signoffs_3 SubjectSignoffs[] @relation("rel_subject_signoffs_3")
+  back_case_exceptions_5 CaseExceptions[] @relation("rel_case_exceptions_5")
+  back_case_exceptions_6 CaseExceptions[] @relation("rel_case_exceptions_6")
+  back_clearance_decisions_4 ClearanceDecisions[] @relation("rel_clearance_decisions_4")
+  back_forwarding_events_4 ForwardingEvents[] @relation("rel_forwarding_events_4")
+  back_correction_requests_6 CorrectionRequests[] @relation("rel_correction_requests_6")
+  back_correction_requests_7 CorrectionRequests[] @relation("rel_correction_requests_7")
+  back_tenant_config_versions_2 TenantConfigVersions[] @relation("rel_tenant_config_versions_2")
+  back_tenant_config_versions_3 TenantConfigVersions[] @relation("rel_tenant_config_versions_3")
+  back_import_jobs_2 ImportJobs[] @relation("rel_import_jobs_2")
+  back_import_jobs_3 ImportJobs[] @relation("rel_import_jobs_3")
+  back_audit_events_2 AuditEvents[] @relation("rel_audit_events_2")
+  back_platform_audit_events_1 PlatformAuditEvents[] @relation("rel_platform_audit_events_1")
+  back_idempotency_keys_2 IdempotencyKeys[] @relation("rel_idempotency_keys_2")
+  back_export_jobs_2 ExportJobs[] @relation("rel_export_jobs_2")
+  back_governance_requests_1 GovernanceRequests[] @relation("rel_governance_requests_1")
+  back_governance_requests_2 GovernanceRequests[] @relation("rel_governance_requests_2")
+  back_teacher_change_requests_5 TeacherChangeRequests[] @relation("rel_teacher_change_requests_5")
+  back_teacher_change_requests_6 TeacherChangeRequests[] @relation("rel_teacher_change_requests_6")
+  @@id([id])
+  @@map("users")
+}
+
+model Identities {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  user_id String @db.Uuid
+  issuer String 
+  subject String 
+  email_verified_at DateTime? @db.Timestamptz(6)
+  linked_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Users @relation("rel_identities_1", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_identities_1")
+  @@id([id])
+  @@unique([issuer, subject], map: "uq_identities_1")
+  @@index([user_id], map: "ix_identities_1")
+  @@map("identities")
+}
+
+model Sessions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  user_id String @db.Uuid
+  token_hash String 
+  auth_epoch Int 
+  expires_at DateTime @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  mfa_at DateTime? @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Users @relation("rel_sessions_1", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_sessions_1")
+  @@id([id])
+  @@unique([token_hash], map: "uq_sessions_1")
+  @@index([user_id], map: "ix_sessions_1")
+  @@map("sessions")
+}
+
+model Tenants {
+  id String @db.Uuid
+  state String 
+  activated_by String? @db.Uuid
+  activated_at DateTime? @db.Timestamptz(6)
+  timezone String  @default("Asia/Kolkata")
+  version Int  @default(1)
+  rel_1 Colleges @relation("rel_tenants_1", fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tenants_1")
+  rel_2 Users? @relation("rel_tenants_2", fields: [activated_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tenants_2")
+  back_members_1 Members[] @relation("rel_members_1")
+  back_role_grants_5 RoleGrants[] @relation("rel_role_grants_5")
+  back_invitations_1 Invitations[] @relation("rel_invitations_1")
+  back_break_glass_requests_3 BreakGlassRequests[] @relation("rel_break_glass_requests_3")
+  back_academic_departments_1 AcademicDepartments[] @relation("rel_academic_departments_1")
+  back_faculty_profiles_1 FacultyProfiles[] @relation("rel_faculty_profiles_1")
+  back_student_profiles_1 StudentProfiles[] @relation("rel_student_profiles_1")
+  back_program_offerings_1 ProgramOfferings[] @relation("rel_program_offerings_1")
+  back_academic_sessions_1 AcademicSessions[] @relation("rel_academic_sessions_1")
+  back_cohorts_1 Cohorts[] @relation("rel_cohorts_1")
+  back_curriculum_versions_1 CurriculumVersions[] @relation("rel_curriculum_versions_1")
+  back_subjects_1 Subjects[] @relation("rel_subjects_1")
+  back_curriculum_subjects_1 CurriculumSubjects[] @relation("rel_curriculum_subjects_1")
+  back_cohort_terms_1 CohortTerms[] @relation("rel_cohort_terms_1")
+  back_sections_1 Sections[] @relation("rel_sections_1")
+  back_enrollments_1 Enrollments[] @relation("rel_enrollments_1")
+  back_section_enrollments_1 SectionEnrollments[] @relation("rel_section_enrollments_1")
+  back_mapping_versions_1 MappingVersions[] @relation("rel_mapping_versions_1")
+  back_subject_offerings_1 SubjectOfferings[] @relation("rel_subject_offerings_1")
+  back_teaching_assignments_1 TeachingAssignments[] @relation("rel_teaching_assignments_1")
+  back_subject_enrollments_1 SubjectEnrollments[] @relation("rel_subject_enrollments_1")
+  back_attendance_policies_1 AttendancePolicies[] @relation("rel_attendance_policies_1")
+  back_attendance_registers_1 AttendanceRegisters[] @relation("rel_attendance_registers_1")
+  back_attendance_periods_1 AttendancePeriods[] @relation("rel_attendance_periods_1")
+  back_attendance_entries_1 AttendanceEntries[] @relation("rel_attendance_entries_1")
+  back_assessment_schemes_1 AssessmentSchemes[] @relation("rel_assessment_schemes_1")
+  back_assessments_1 Assessments[] @relation("rel_assessments_1")
+  back_mark_entries_1 MarkEntries[] @relation("rel_mark_entries_1")
+  back_file_assets_1 FileAssets[] @relation("rel_file_assets_1")
+  back_tasks_1 Tasks[] @relation("rel_tasks_1")
+  back_task_versions_1 TaskVersions[] @relation("rel_task_versions_1")
+  back_task_files_1 TaskFiles[] @relation("rel_task_files_1")
+  back_task_extensions_1 TaskExtensions[] @relation("rel_task_extensions_1")
+  back_submission_attempts_1 SubmissionAttempts[] @relation("rel_submission_attempts_1")
+  back_submission_files_1 SubmissionFiles[] @relation("rel_submission_files_1")
+  back_submission_reviews_1 SubmissionReviews[] @relation("rel_submission_reviews_1")
+  back_clearance_policies_1 ClearancePolicies[] @relation("rel_clearance_policies_1")
+  back_exam_cycles_1 ExamCycles[] @relation("rel_exam_cycles_1")
+  back_exam_cases_1 ExamCases[] @relation("rel_exam_cases_1")
+  back_case_requirements_1 CaseRequirements[] @relation("rel_case_requirements_1")
+  back_subject_signoffs_1 SubjectSignoffs[] @relation("rel_subject_signoffs_1")
+  back_case_exceptions_1 CaseExceptions[] @relation("rel_case_exceptions_1")
+  back_clearance_decisions_1 ClearanceDecisions[] @relation("rel_clearance_decisions_1")
+  back_forwarding_events_1 ForwardingEvents[] @relation("rel_forwarding_events_1")
+  back_correction_requests_1 CorrectionRequests[] @relation("rel_correction_requests_1")
+  back_tenant_config_versions_1 TenantConfigVersions[] @relation("rel_tenant_config_versions_1")
+  back_import_jobs_1 ImportJobs[] @relation("rel_import_jobs_1")
+  back_import_rows_1 ImportRows[] @relation("rel_import_rows_1")
+  back_audit_events_1 AuditEvents[] @relation("rel_audit_events_1")
+  back_idempotency_keys_1 IdempotencyKeys[] @relation("rel_idempotency_keys_1")
+  back_outbox_events_1 OutboxEvents[] @relation("rel_outbox_events_1")
+  back_notifications_1 Notifications[] @relation("rel_notifications_1")
+  back_notification_preferences_1 NotificationPreferences[] @relation("rel_notification_preferences_1")
+  back_notification_deliveries_1 NotificationDeliveries[] @relation("rel_notification_deliveries_1")
+  back_export_jobs_1 ExportJobs[] @relation("rel_export_jobs_1")
+  back_mapping_subject_proposals_1 MappingSubjectProposals[] @relation("rel_mapping_subject_proposals_1")
+  back_mapping_teacher_proposals_1 MappingTeacherProposals[] @relation("rel_mapping_teacher_proposals_1")
+  back_teacher_change_requests_1 TeacherChangeRequests[] @relation("rel_teacher_change_requests_1")
+  @@id([id])
+  @@index([activated_by], map: "ix_tenants_1")
+  @@map("tenants")
+}
+
+model Members {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  user_id String @db.Uuid
+  institution_code String 
+  status String 
+  joined_on DateTime @db.Date
+  left_on DateTime? @db.Date
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_members_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_members_1")
+  rel_2 Users @relation("rel_members_2", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_members_2")
+  back_role_grants_7 RoleGrants[] @relation("rel_role_grants_7")
+  back_faculty_profiles_2 FacultyProfiles[] @relation("rel_faculty_profiles_2")
+  back_student_profiles_2 StudentProfiles[] @relation("rel_student_profiles_2")
+  back_correction_requests_5 CorrectionRequests[] @relation("rel_correction_requests_5")
+  back_import_rows_3 ImportRows[] @relation("rel_import_rows_3")
+  back_notifications_2 Notifications[] @relation("rel_notifications_2")
+  back_notification_preferences_2 NotificationPreferences[] @relation("rel_notification_preferences_2")
+  @@id([id])
+  @@unique([tenant_id, user_id], map: "uq_members_1")
+  @@unique([tenant_id, institution_code], map: "uq_members_2")
+  @@unique([tenant_id, id], map: "uq_members_3")
+  @@index([user_id], map: "ix_members_1")
+  @@map("members")
+}
+
+model Roles {
+  code String 
+  label String 
+  back_role_permissions_1 RolePermissions[] @relation("rel_role_permissions_1")
+  back_role_grants_4 RoleGrants[] @relation("rel_role_grants_4")
+  back_invitations_2 Invitations[] @relation("rel_invitations_2")
+  @@id([code])
+  @@map("roles")
+}
+
+model Permissions {
+  code String 
+  description String 
+  back_role_permissions_2 RolePermissions[] @relation("rel_role_permissions_2")
+  @@id([code])
+  @@map("permissions")
+}
+
+model RolePermissions {
+  role_code String 
+  permission_code String 
+  rel_1 Roles @relation("rel_role_permissions_1", fields: [role_code], references: [code], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_permissions_1")
+  rel_2 Permissions @relation("rel_role_permissions_2", fields: [permission_code], references: [code], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_permissions_2")
+  back_grant_permissions_2 GrantPermissions[] @relation("rel_grant_permissions_2")
+  @@id([role_code, permission_code])
+  @@index([permission_code], map: "ix_role_permissions_1")
+  @@map("role_permissions")
+}
+
+model RoleGrants {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  user_id String @db.Uuid
+  role_code String 
+  tenant_id String? @db.Uuid
+  university_id String? @db.Uuid
+  department_id String? @db.Uuid
+  section_id String? @db.Uuid
+  starts_at DateTime @db.Timestamptz(6)
+  ends_at DateTime? @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  granted_by String @db.Uuid
+  approved_by String @db.Uuid
+  version Int  @default(1)
+  rel_1 Users @relation("rel_role_grants_1", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_1")
+  rel_2 Users @relation("rel_role_grants_2", fields: [granted_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_2")
+  rel_3 Users @relation("rel_role_grants_3", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_3")
+  rel_4 Roles @relation("rel_role_grants_4", fields: [role_code], references: [code], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_4")
+  rel_5 Tenants? @relation("rel_role_grants_5", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_5")
+  rel_6 Universities? @relation("rel_role_grants_6", fields: [university_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_6")
+  rel_7 Members? @relation("rel_role_grants_7", fields: [tenant_id, user_id], references: [tenant_id, user_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_7")
+  rel_8 AcademicDepartments? @relation("rel_role_grants_8", fields: [tenant_id, department_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_8")
+  rel_9 Sections? @relation("rel_role_grants_9", fields: [tenant_id, section_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_role_grants_9")
+  back_grant_permissions_1 GrantPermissions[] @relation("rel_grant_permissions_1")
+  back_audit_events_3 AuditEvents[] @relation("rel_audit_events_3")
+  back_idempotency_keys_3 IdempotencyKeys[] @relation("rel_idempotency_keys_3")
+  back_export_jobs_3 ExportJobs[] @relation("rel_export_jobs_3")
+  @@id([id])
+  @@unique([id, role_code], map: "uq_role_grants_1")
+  @@index([user_id], map: "ix_role_grants_1")
+  @@index([granted_by], map: "ix_role_grants_2")
+  @@index([approved_by], map: "ix_role_grants_3")
+  @@index([role_code], map: "ix_role_grants_4")
+  @@index([tenant_id], map: "ix_role_grants_5")
+  @@index([university_id], map: "ix_role_grants_6")
+  @@index([tenant_id, user_id], map: "ix_role_grants_7")
+  @@index([tenant_id, department_id], map: "ix_role_grants_8")
+  @@index([tenant_id, section_id], map: "ix_role_grants_9")
+  @@map("role_grants")
+}
+
+model GrantPermissions {
+  grant_id String @db.Uuid
+  role_code String 
+  permission_code String 
+  rel_1 RoleGrants @relation("rel_grant_permissions_1", fields: [grant_id, role_code], references: [id, role_code], onDelete: Restrict, onUpdate: Restrict, map: "fk_grant_permissions_1")
+  rel_2 RolePermissions @relation("rel_grant_permissions_2", fields: [role_code, permission_code], references: [role_code, permission_code], onDelete: Restrict, onUpdate: Restrict, map: "fk_grant_permissions_2")
+  @@id([grant_id, permission_code])
+  @@index([grant_id, role_code], map: "ix_grant_permissions_1")
+  @@index([role_code, permission_code], map: "ix_grant_permissions_2")
+  @@map("grant_permissions")
+}
+
+model Invitations {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  email String 
+  token_hash String 
+  requested_role String 
+  issued_by String @db.Uuid
+  expires_at DateTime @db.Timestamptz(6)
+  claimed_by String? @db.Uuid
+  claimed_at DateTime? @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  rel_1 Tenants @relation("rel_invitations_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_invitations_1")
+  rel_2 Roles @relation("rel_invitations_2", fields: [requested_role], references: [code], onDelete: Restrict, onUpdate: Restrict, map: "fk_invitations_2")
+  rel_3 Users @relation("rel_invitations_3", fields: [issued_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_invitations_3")
+  rel_4 Users? @relation("rel_invitations_4", fields: [claimed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_invitations_4")
+  @@id([id])
+  @@unique([token_hash], map: "uq_invitations_1")
+  @@index([tenant_id], map: "ix_invitations_1")
+  @@index([requested_role], map: "ix_invitations_2")
+  @@index([issued_by], map: "ix_invitations_3")
+  @@index([claimed_by], map: "ix_invitations_4")
+  @@map("invitations")
+}
+
+model BreakGlassRequests {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  requester_id String @db.Uuid
+  reviewer_id String? @db.Uuid
+  tenant_id String @db.Uuid
+  reason String 
+  resource_ref String 
+  expires_at DateTime @db.Timestamptz(6)
+  state String 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Users @relation("rel_break_glass_requests_1", fields: [requester_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_break_glass_requests_1")
+  rel_2 Users? @relation("rel_break_glass_requests_2", fields: [reviewer_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_break_glass_requests_2")
+  rel_3 Tenants @relation("rel_break_glass_requests_3", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_break_glass_requests_3")
+  @@id([id])
+  @@index([requester_id], map: "ix_break_glass_requests_1")
+  @@index([reviewer_id], map: "ix_break_glass_requests_2")
+  @@index([tenant_id], map: "ix_break_glass_requests_3")
+  @@map("break_glass_requests")
+}
+
+model AcademicDepartments {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  catalog_department_id String? @db.Uuid
+  code String 
+  name String 
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_academic_departments_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_academic_departments_1")
+  rel_2 Departments? @relation("rel_academic_departments_2", fields: [catalog_department_id, tenant_id], references: [id, college_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_academic_departments_2")
+  back_role_grants_8 RoleGrants[] @relation("rel_role_grants_8")
+  back_faculty_profiles_3 FacultyProfiles[] @relation("rel_faculty_profiles_3")
+  back_program_offerings_3 ProgramOfferings[] @relation("rel_program_offerings_3")
+  back_subjects_2 Subjects[] @relation("rel_subjects_2")
+  @@id([id])
+  @@unique([tenant_id, code], map: "uq_academic_departments_1")
+  @@unique([tenant_id, id], map: "uq_academic_departments_2")
+  @@index([catalog_department_id, tenant_id], map: "ix_academic_departments_1")
+  @@map("academic_departments")
+}
+
+model FacultyProfiles {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  member_id String @db.Uuid
+  department_id String @db.Uuid
+  designation String? 
+  state String 
+  rel_1 Tenants @relation("rel_faculty_profiles_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_faculty_profiles_1")
+  rel_2 Members @relation("rel_faculty_profiles_2", fields: [tenant_id, member_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_faculty_profiles_2")
+  rel_3 AcademicDepartments @relation("rel_faculty_profiles_3", fields: [tenant_id, department_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_faculty_profiles_3")
+  back_teaching_assignments_3 TeachingAssignments[] @relation("rel_teaching_assignments_3")
+  back_mapping_teacher_proposals_3 MappingTeacherProposals[] @relation("rel_mapping_teacher_proposals_3")
+  back_teacher_change_requests_3 TeacherChangeRequests[] @relation("rel_teacher_change_requests_3")
+  @@id([id])
+  @@unique([tenant_id, member_id], map: "uq_faculty_profiles_1")
+  @@unique([tenant_id, id], map: "uq_faculty_profiles_2")
+  @@index([tenant_id, department_id], map: "ix_faculty_profiles_1")
+  @@map("faculty_profiles")
+}
+
+model StudentProfiles {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  member_id String @db.Uuid
+  registration_code String 
+  state String 
+  rel_1 Tenants @relation("rel_student_profiles_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_student_profiles_1")
+  rel_2 Members @relation("rel_student_profiles_2", fields: [tenant_id, member_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_student_profiles_2")
+  back_enrollments_2 Enrollments[] @relation("rel_enrollments_2")
+  @@id([id])
+  @@unique([tenant_id, member_id], map: "uq_student_profiles_1")
+  @@unique([tenant_id, registration_code], map: "uq_student_profiles_2")
+  @@unique([tenant_id, id], map: "uq_student_profiles_3")
+  @@map("student_profiles")
+}
+
+model ProgramOfferings {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  catalog_program_id String @db.Uuid
+  department_id String @db.Uuid
+  program_code String 
+  term_system String 
+  duration_years Int 
+  term_count Int 
+  effective_from DateTime @db.Date
+  effective_to DateTime? @db.Date
+  evidence_uri String 
+  confirmed_by String @db.Uuid
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_program_offerings_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_offerings_1")
+  rel_2 CollegePrograms @relation("rel_program_offerings_2", fields: [catalog_program_id, tenant_id], references: [id, college_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_offerings_2")
+  rel_3 AcademicDepartments @relation("rel_program_offerings_3", fields: [tenant_id, department_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_offerings_3")
+  rel_4 Users @relation("rel_program_offerings_4", fields: [confirmed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_offerings_4")
+  back_cohorts_2 Cohorts[] @relation("rel_cohorts_2")
+  back_curriculum_versions_2 CurriculumVersions[] @relation("rel_curriculum_versions_2")
+  back_attendance_policies_2 AttendancePolicies[] @relation("rel_attendance_policies_2")
+  back_clearance_policies_2 ClearancePolicies[] @relation("rel_clearance_policies_2")
+  @@id([id])
+  @@unique([tenant_id, program_code, effective_from], map: "uq_program_offerings_1")
+  @@unique([tenant_id, id], map: "uq_program_offerings_2")
+  @@index([catalog_program_id, tenant_id], map: "ix_program_offerings_1")
+  @@index([tenant_id, department_id], map: "ix_program_offerings_2")
+  @@index([confirmed_by], map: "ix_program_offerings_3")
+  @@map("program_offerings")
+}
+
+model AcademicSessions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  label String 
+  starts_on DateTime @db.Date
+  ends_on DateTime @db.Date
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_academic_sessions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_academic_sessions_1")
+  back_cohorts_3 Cohorts[] @relation("rel_cohorts_3")
+  back_cohort_terms_4 CohortTerms[] @relation("rel_cohort_terms_4")
+  @@id([id])
+  @@unique([tenant_id, label], map: "uq_academic_sessions_1")
+  @@unique([tenant_id, id], map: "uq_academic_sessions_2")
+  @@map("academic_sessions")
+}
+
+model Cohorts {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  program_id String @db.Uuid
+  admission_session_id String @db.Uuid
+  code String 
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_cohorts_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohorts_1")
+  rel_2 ProgramOfferings @relation("rel_cohorts_2", fields: [tenant_id, program_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohorts_2")
+  rel_3 AcademicSessions @relation("rel_cohorts_3", fields: [tenant_id, admission_session_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohorts_3")
+  back_cohort_terms_2 CohortTerms[] @relation("rel_cohort_terms_2")
+  back_enrollments_3 Enrollments[] @relation("rel_enrollments_3")
+  @@id([id])
+  @@unique([tenant_id, program_id, code], map: "uq_cohorts_1")
+  @@unique([tenant_id, id, program_id], map: "uq_cohorts_2")
+  @@unique([tenant_id, id], map: "uq_cohorts_3")
+  @@index([tenant_id, admission_session_id], map: "ix_cohorts_1")
+  @@map("cohorts")
+}
+
+model CurriculumVersions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  program_id String @db.Uuid
+  version_label String 
+  effective_from DateTime @db.Date
+  state String 
+  created_by String @db.Uuid
+  approved_by String? @db.Uuid
+  approved_at DateTime? @db.Timestamptz(6)
+  rel_1 Tenants @relation("rel_curriculum_versions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_versions_1")
+  rel_2 ProgramOfferings @relation("rel_curriculum_versions_2", fields: [tenant_id, program_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_versions_2")
+  rel_3 Users @relation("rel_curriculum_versions_3", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_versions_3")
+  rel_4 Users? @relation("rel_curriculum_versions_4", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_versions_4")
+  back_curriculum_subjects_2 CurriculumSubjects[] @relation("rel_curriculum_subjects_2")
+  back_cohort_terms_3 CohortTerms[] @relation("rel_cohort_terms_3")
+  @@id([id])
+  @@unique([tenant_id, program_id, version_label], map: "uq_curriculum_versions_1")
+  @@unique([tenant_id, id], map: "uq_curriculum_versions_2")
+  @@unique([tenant_id, id, program_id], map: "uq_curriculum_versions_3")
+  @@index([created_by], map: "ix_curriculum_versions_1")
+  @@index([approved_by], map: "ix_curriculum_versions_2")
+  @@map("curriculum_versions")
+}
+
+model Subjects {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  code String 
+  title String 
+  department_id String? @db.Uuid
+  state String 
+  rel_1 Tenants @relation("rel_subjects_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subjects_1")
+  rel_2 AcademicDepartments? @relation("rel_subjects_2", fields: [tenant_id, department_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subjects_2")
+  back_curriculum_subjects_3 CurriculumSubjects[] @relation("rel_curriculum_subjects_3")
+  @@id([id])
+  @@unique([tenant_id, code], map: "uq_subjects_1")
+  @@unique([tenant_id, id], map: "uq_subjects_2")
+  @@index([tenant_id, department_id], map: "ix_subjects_1")
+  @@map("subjects")
+}
+
+model CurriculumSubjects {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  curriculum_id String @db.Uuid
+  subject_id String @db.Uuid
+  term_no Int 
+  credits Decimal? @db.Decimal(6,2)
+  kind String 
+  requirement String 
+  rel_1 Tenants @relation("rel_curriculum_subjects_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_subjects_1")
+  rel_2 CurriculumVersions @relation("rel_curriculum_subjects_2", fields: [tenant_id, curriculum_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_subjects_2")
+  rel_3 Subjects @relation("rel_curriculum_subjects_3", fields: [tenant_id, subject_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_curriculum_subjects_3")
+  back_subject_offerings_3 SubjectOfferings[] @relation("rel_subject_offerings_3")
+  back_mapping_subject_proposals_3 MappingSubjectProposals[] @relation("rel_mapping_subject_proposals_3")
+  @@id([id])
+  @@unique([tenant_id, curriculum_id, term_no, subject_id], map: "uq_curriculum_subjects_1")
+  @@unique([tenant_id, id], map: "uq_curriculum_subjects_2")
+  @@index([tenant_id, subject_id], map: "ix_curriculum_subjects_1")
+  @@map("curriculum_subjects")
+}
+
+model CohortTerms {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  cohort_id String @db.Uuid
+  program_id String @db.Uuid
+  session_id String @db.Uuid
+  curriculum_id String @db.Uuid
+  year_no Int 
+  term_no Int 
+  starts_on DateTime @db.Date
+  ends_on DateTime @db.Date
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_cohort_terms_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohort_terms_1")
+  rel_2 Cohorts @relation("rel_cohort_terms_2", fields: [tenant_id, cohort_id, program_id], references: [tenant_id, id, program_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohort_terms_2")
+  rel_3 CurriculumVersions @relation("rel_cohort_terms_3", fields: [tenant_id, curriculum_id, program_id], references: [tenant_id, id, program_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohort_terms_3")
+  rel_4 AcademicSessions @relation("rel_cohort_terms_4", fields: [tenant_id, session_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_cohort_terms_4")
+  back_sections_2 Sections[] @relation("rel_sections_2")
+  back_exam_cycles_2 ExamCycles[] @relation("rel_exam_cycles_2")
+  @@id([id])
+  @@unique([tenant_id, cohort_id, session_id, term_no], map: "uq_cohort_terms_1")
+  @@unique([tenant_id, id, cohort_id], map: "uq_cohort_terms_2")
+  @@unique([tenant_id, id, program_id], map: "uq_cohort_terms_3")
+  @@unique([tenant_id, id], map: "uq_cohort_terms_4")
+  @@index([tenant_id, cohort_id, program_id], map: "ix_cohort_terms_1")
+  @@index([tenant_id, curriculum_id, program_id], map: "ix_cohort_terms_2")
+  @@index([tenant_id, session_id], map: "ix_cohort_terms_3")
+  @@map("cohort_terms")
+}
+
+model Sections {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  cohort_term_id String @db.Uuid
+  cohort_id String @db.Uuid
+  code String 
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_sections_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_sections_1")
+  rel_2 CohortTerms @relation("rel_sections_2", fields: [tenant_id, cohort_term_id, cohort_id], references: [tenant_id, id, cohort_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_sections_2")
+  back_role_grants_9 RoleGrants[] @relation("rel_role_grants_9")
+  back_section_enrollments_3 SectionEnrollments[] @relation("rel_section_enrollments_3")
+  back_mapping_versions_2 MappingVersions[] @relation("rel_mapping_versions_2")
+  @@id([id])
+  @@unique([tenant_id, cohort_term_id, code], map: "uq_sections_1")
+  @@unique([tenant_id, id], map: "uq_sections_2")
+  @@unique([tenant_id, id, cohort_id, cohort_term_id], map: "uq_sections_3")
+  @@index([tenant_id, cohort_term_id, cohort_id], map: "ix_sections_1")
+  @@map("sections")
+}
+
+model Enrollments {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  student_id String @db.Uuid
+  cohort_id String @db.Uuid
+  admitted_on DateTime @db.Date
+  ended_on DateTime? @db.Date
+  state String 
+  previous_enrollment_id String? @db.Uuid
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_enrollments_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_enrollments_1")
+  rel_2 StudentProfiles @relation("rel_enrollments_2", fields: [tenant_id, student_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_enrollments_2")
+  rel_3 Cohorts @relation("rel_enrollments_3", fields: [tenant_id, cohort_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_enrollments_3")
+  rel_4 Enrollments? @relation("rel_enrollments_4", fields: [tenant_id, previous_enrollment_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_enrollments_4")
+  back_enrollments_4 Enrollments[] @relation("rel_enrollments_4")
+  back_section_enrollments_2 SectionEnrollments[] @relation("rel_section_enrollments_2")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_enrollments_1")
+  @@unique([tenant_id, id, cohort_id], map: "uq_enrollments_2")
+  @@index([tenant_id, student_id], map: "ix_enrollments_1")
+  @@index([tenant_id, cohort_id], map: "ix_enrollments_2")
+  @@index([tenant_id, previous_enrollment_id], map: "ix_enrollments_3")
+  @@map("enrollments")
+}
+
+model SectionEnrollments {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  enrollment_id String @db.Uuid
+  section_id String @db.Uuid
+  cohort_id String @db.Uuid
+  cohort_term_id String @db.Uuid
+  starts_on DateTime @db.Date
+  ends_on DateTime? @db.Date
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_section_enrollments_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_section_enrollments_1")
+  rel_2 Enrollments @relation("rel_section_enrollments_2", fields: [tenant_id, enrollment_id, cohort_id], references: [tenant_id, id, cohort_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_section_enrollments_2")
+  rel_3 Sections @relation("rel_section_enrollments_3", fields: [tenant_id, section_id, cohort_id, cohort_term_id], references: [tenant_id, id, cohort_id, cohort_term_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_section_enrollments_3")
+  back_subject_enrollments_3 SubjectEnrollments[] @relation("rel_subject_enrollments_3")
+  back_exam_cases_3 ExamCases[] @relation("rel_exam_cases_3")
+  @@id([id])
+  @@unique([tenant_id, enrollment_id, section_id, starts_on], map: "uq_section_enrollments_1")
+  @@unique([tenant_id, id, section_id], map: "uq_section_enrollments_2")
+  @@unique([tenant_id, id, cohort_term_id], map: "uq_section_enrollments_3")
+  @@unique([tenant_id, id], map: "uq_section_enrollments_4")
+  @@index([tenant_id, enrollment_id, cohort_id], map: "ix_section_enrollments_1")
+  @@index([tenant_id, section_id, cohort_id, cohort_term_id], map: "ix_section_enrollments_2")
+  @@map("section_enrollments")
+}
+
+model MappingVersions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  section_id String @db.Uuid
+  revision Int 
+  state String 
+  created_by String @db.Uuid
+  submitted_at DateTime? @db.Timestamptz(6)
+  reviewed_by String? @db.Uuid
+  reviewed_at DateTime? @db.Timestamptz(6)
+  review_reason String? 
+  published_at DateTime? @db.Timestamptz(6)
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_mapping_versions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_versions_1")
+  rel_2 Sections @relation("rel_mapping_versions_2", fields: [tenant_id, section_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_versions_2")
+  rel_3 Users @relation("rel_mapping_versions_3", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_versions_3")
+  rel_4 Users? @relation("rel_mapping_versions_4", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_versions_4")
+  back_subject_offerings_2 SubjectOfferings[] @relation("rel_subject_offerings_2")
+  back_mapping_subject_proposals_2 MappingSubjectProposals[] @relation("rel_mapping_subject_proposals_2")
+  @@id([id])
+  @@unique([tenant_id, section_id, revision], map: "uq_mapping_versions_1")
+  @@unique([tenant_id, id, section_id], map: "uq_mapping_versions_2")
+  @@unique([tenant_id, id], map: "uq_mapping_versions_3")
+  @@index([created_by], map: "ix_mapping_versions_1")
+  @@index([reviewed_by], map: "ix_mapping_versions_2")
+  @@map("mapping_versions")
+}
+
+model SubjectOfferings {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  section_id String @db.Uuid
+  mapping_id String @db.Uuid
+  curriculum_subject_id String @db.Uuid
+  state String 
+  rel_1 Tenants @relation("rel_subject_offerings_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_offerings_1")
+  rel_2 MappingVersions @relation("rel_subject_offerings_2", fields: [tenant_id, mapping_id, section_id], references: [tenant_id, id, section_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_offerings_2")
+  rel_3 CurriculumSubjects @relation("rel_subject_offerings_3", fields: [tenant_id, curriculum_subject_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_offerings_3")
+  back_teaching_assignments_2 TeachingAssignments[] @relation("rel_teaching_assignments_2")
+  back_subject_enrollments_2 SubjectEnrollments[] @relation("rel_subject_enrollments_2")
+  back_attendance_registers_2 AttendanceRegisters[] @relation("rel_attendance_registers_2")
+  back_assessment_schemes_2 AssessmentSchemes[] @relation("rel_assessment_schemes_2")
+  back_tasks_2 Tasks[] @relation("rel_tasks_2")
+  back_teacher_change_requests_2 TeacherChangeRequests[] @relation("rel_teacher_change_requests_2")
+  @@id([id])
+  @@unique([tenant_id, mapping_id, curriculum_subject_id], map: "uq_subject_offerings_1")
+  @@unique([tenant_id, id], map: "uq_subject_offerings_2")
+  @@unique([tenant_id, id, section_id], map: "uq_subject_offerings_3")
+  @@index([tenant_id, mapping_id, section_id], map: "ix_subject_offerings_1")
+  @@index([tenant_id, curriculum_subject_id], map: "ix_subject_offerings_2")
+  @@map("subject_offerings")
+}
+
+model TeachingAssignments {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  faculty_id String @db.Uuid
+  assignment_kind String 
+  starts_on DateTime @db.Date
+  ends_on DateTime? @db.Date
+  state String 
+  rel_1 Tenants @relation("rel_teaching_assignments_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teaching_assignments_1")
+  rel_2 SubjectOfferings @relation("rel_teaching_assignments_2", fields: [tenant_id, subject_offering_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teaching_assignments_2")
+  rel_3 FacultyProfiles @relation("rel_teaching_assignments_3", fields: [tenant_id, faculty_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teaching_assignments_3")
+  back_teacher_change_requests_4 TeacherChangeRequests[] @relation("rel_teacher_change_requests_4")
+  @@id([id])
+  @@unique([tenant_id, subject_offering_id, faculty_id, starts_on], map: "uq_teaching_assignments_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_teaching_assignments_2")
+  @@unique([tenant_id, id], map: "uq_teaching_assignments_3")
+  @@index([tenant_id, faculty_id], map: "ix_teaching_assignments_1")
+  @@map("teaching_assignments")
+}
+
+model SubjectEnrollments {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  section_enrollment_id String @db.Uuid
+  section_id String @db.Uuid
+  starts_on DateTime @db.Date
+  ends_on DateTime? @db.Date
+  state String 
+  rel_1 Tenants @relation("rel_subject_enrollments_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_enrollments_1")
+  rel_2 SubjectOfferings @relation("rel_subject_enrollments_2", fields: [tenant_id, subject_offering_id, section_id], references: [tenant_id, id, section_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_enrollments_2")
+  rel_3 SectionEnrollments @relation("rel_subject_enrollments_3", fields: [tenant_id, section_enrollment_id, section_id], references: [tenant_id, id, section_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_enrollments_3")
+  back_attendance_entries_3 AttendanceEntries[] @relation("rel_attendance_entries_3")
+  back_mark_entries_3 MarkEntries[] @relation("rel_mark_entries_3")
+  back_task_extensions_3 TaskExtensions[] @relation("rel_task_extensions_3")
+  back_submission_attempts_4 SubmissionAttempts[] @relation("rel_submission_attempts_4")
+  back_case_requirements_3 CaseRequirements[] @relation("rel_case_requirements_3")
+  @@id([id])
+  @@unique([tenant_id, subject_offering_id, section_enrollment_id, starts_on], map: "uq_subject_enrollments_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_subject_enrollments_2")
+  @@unique([tenant_id, id, section_enrollment_id], map: "uq_subject_enrollments_3")
+  @@unique([tenant_id, id], map: "uq_subject_enrollments_4")
+  @@index([tenant_id, subject_offering_id, section_id], map: "ix_subject_enrollments_1")
+  @@index([tenant_id, section_enrollment_id, section_id], map: "ix_subject_enrollments_2")
+  @@map("subject_enrollments")
+}
+
+model AttendancePolicies {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  program_id String @db.Uuid
+  revision Int 
+  threshold_pct Decimal @db.Decimal(5,2)
+  zero_held_rule String 
+  state String 
+  created_by String @db.Uuid
+  approved_by String? @db.Uuid
+  effective_from DateTime @db.Date
+  rel_1 Tenants @relation("rel_attendance_policies_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_policies_1")
+  rel_2 ProgramOfferings @relation("rel_attendance_policies_2", fields: [tenant_id, program_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_policies_2")
+  rel_3 Users @relation("rel_attendance_policies_3", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_policies_3")
+  rel_4 Users? @relation("rel_attendance_policies_4", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_policies_4")
+  back_attendance_registers_3 AttendanceRegisters[] @relation("rel_attendance_registers_3")
+  back_clearance_policies_3 ClearancePolicies[] @relation("rel_clearance_policies_3")
+  @@id([id])
+  @@unique([tenant_id, program_id, revision], map: "uq_attendance_policies_1")
+  @@unique([tenant_id, id], map: "uq_attendance_policies_2")
+  @@unique([tenant_id, id, program_id], map: "uq_attendance_policies_3")
+  @@index([created_by], map: "ix_attendance_policies_1")
+  @@index([approved_by], map: "ix_attendance_policies_2")
+  @@map("attendance_policies")
+}
+
+model AttendanceRegisters {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  policy_id String @db.Uuid
+  mode String 
+  state String 
+  closed_by String? @db.Uuid
+  closed_at DateTime? @db.Timestamptz(6)
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_attendance_registers_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_registers_1")
+  rel_2 SubjectOfferings @relation("rel_attendance_registers_2", fields: [tenant_id, subject_offering_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_registers_2")
+  rel_3 AttendancePolicies @relation("rel_attendance_registers_3", fields: [tenant_id, policy_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_registers_3")
+  rel_4 Users? @relation("rel_attendance_registers_4", fields: [closed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_registers_4")
+  back_attendance_periods_2 AttendancePeriods[] @relation("rel_attendance_periods_2")
+  @@id([id])
+  @@unique([tenant_id, subject_offering_id], map: "uq_attendance_registers_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_attendance_registers_2")
+  @@unique([tenant_id, id], map: "uq_attendance_registers_3")
+  @@index([tenant_id, policy_id], map: "ix_attendance_registers_1")
+  @@index([closed_by], map: "ix_attendance_registers_2")
+  @@map("attendance_registers")
+}
+
+model AttendancePeriods {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  register_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  starts_at DateTime @db.Timestamptz(6)
+  ends_at DateTime @db.Timestamptz(6)
+  planned_held Int 
+  state String 
+  rel_1 Tenants @relation("rel_attendance_periods_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_periods_1")
+  rel_2 AttendanceRegisters @relation("rel_attendance_periods_2", fields: [tenant_id, register_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_periods_2")
+  back_attendance_entries_2 AttendanceEntries[] @relation("rel_attendance_entries_2")
+  @@id([id])
+  @@unique([tenant_id, register_id, starts_at], map: "uq_attendance_periods_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_attendance_periods_2")
+  @@unique([tenant_id, id], map: "uq_attendance_periods_3")
+  @@index([tenant_id, register_id, subject_offering_id], map: "ix_attendance_periods_1")
+  @@map("attendance_periods")
+}
+
+model AttendanceEntries {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  period_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  subject_enrollment_id String @db.Uuid
+  revision Int 
+  attended Int? 
+  held Int? 
+  record_state String 
+  decision String 
+  recorded_by String @db.Uuid
+  reason String? 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  correction_id String? @db.Uuid
+  rel_1 Tenants @relation("rel_attendance_entries_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_entries_1")
+  rel_2 AttendancePeriods @relation("rel_attendance_entries_2", fields: [tenant_id, period_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_entries_2")
+  rel_3 SubjectEnrollments @relation("rel_attendance_entries_3", fields: [tenant_id, subject_enrollment_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_entries_3")
+  rel_4 Users @relation("rel_attendance_entries_4", fields: [recorded_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_entries_4")
+  rel_5 CorrectionRequests? @relation("rel_attendance_entries_5", fields: [tenant_id, correction_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_attendance_entries_5")
+  back_correction_requests_2 CorrectionRequests[] @relation("rel_correction_requests_2")
+  @@id([id])
+  @@unique([tenant_id, period_id, subject_enrollment_id, revision], map: "uq_attendance_entries_1")
+  @@unique([tenant_id, id], map: "uq_attendance_entries_2")
+  @@index([tenant_id, period_id, subject_offering_id], map: "ix_attendance_entries_1")
+  @@index([tenant_id, subject_enrollment_id, subject_offering_id], map: "ix_attendance_entries_2")
+  @@index([recorded_by], map: "ix_attendance_entries_3")
+  @@index([tenant_id, correction_id], map: "ix_attendance_entries_4")
+  @@map("attendance_entries")
+}
+
+model AssessmentSchemes {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  revision Int 
+  state String 
+  created_by String @db.Uuid
+  approved_by String? @db.Uuid
+  published_at DateTime? @db.Timestamptz(6)
+  rel_1 Tenants @relation("rel_assessment_schemes_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_assessment_schemes_1")
+  rel_2 SubjectOfferings @relation("rel_assessment_schemes_2", fields: [tenant_id, subject_offering_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_assessment_schemes_2")
+  rel_3 Users @relation("rel_assessment_schemes_3", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_assessment_schemes_3")
+  rel_4 Users? @relation("rel_assessment_schemes_4", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_assessment_schemes_4")
+  back_assessments_2 Assessments[] @relation("rel_assessments_2")
+  @@id([id])
+  @@unique([tenant_id, subject_offering_id, revision], map: "uq_assessment_schemes_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_assessment_schemes_2")
+  @@unique([tenant_id, id], map: "uq_assessment_schemes_3")
+  @@index([created_by], map: "ix_assessment_schemes_1")
+  @@index([approved_by], map: "ix_assessment_schemes_2")
+  @@map("assessment_schemes")
+}
+
+model Assessments {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  scheme_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  code String 
+  title String 
+  max_score Decimal @db.Decimal(8,2)
+  weight_pct Decimal @db.Decimal(5,2)
+  required Boolean  @default(true)
+  assessment_on DateTime? @db.Date
+  rel_1 Tenants @relation("rel_assessments_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_assessments_1")
+  rel_2 AssessmentSchemes @relation("rel_assessments_2", fields: [tenant_id, scheme_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_assessments_2")
+  back_mark_entries_2 MarkEntries[] @relation("rel_mark_entries_2")
+  @@id([id])
+  @@unique([tenant_id, scheme_id, code], map: "uq_assessments_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_assessments_2")
+  @@unique([tenant_id, id], map: "uq_assessments_3")
+  @@index([tenant_id, scheme_id, subject_offering_id], map: "ix_assessments_1")
+  @@map("assessments")
+}
+
+model MarkEntries {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  assessment_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  subject_enrollment_id String @db.Uuid
+  revision Int 
+  score Decimal? @db.Decimal(8,2)
+  mark_state String 
+  publication_state String 
+  recorded_by String @db.Uuid
+  published_by String? @db.Uuid
+  published_at DateTime? @db.Timestamptz(6)
+  reason String? 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  correction_id String? @db.Uuid
+  rel_1 Tenants @relation("rel_mark_entries_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mark_entries_1")
+  rel_2 Assessments @relation("rel_mark_entries_2", fields: [tenant_id, assessment_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mark_entries_2")
+  rel_3 SubjectEnrollments @relation("rel_mark_entries_3", fields: [tenant_id, subject_enrollment_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mark_entries_3")
+  rel_4 Users @relation("rel_mark_entries_4", fields: [recorded_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mark_entries_4")
+  rel_5 Users? @relation("rel_mark_entries_5", fields: [published_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mark_entries_5")
+  rel_6 CorrectionRequests? @relation("rel_mark_entries_6", fields: [tenant_id, correction_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mark_entries_6")
+  back_correction_requests_3 CorrectionRequests[] @relation("rel_correction_requests_3")
+  @@id([id])
+  @@unique([tenant_id, assessment_id, subject_enrollment_id, revision], map: "uq_mark_entries_1")
+  @@unique([tenant_id, id], map: "uq_mark_entries_2")
+  @@index([tenant_id, assessment_id, subject_offering_id], map: "ix_mark_entries_1")
+  @@index([tenant_id, subject_enrollment_id, subject_offering_id], map: "ix_mark_entries_2")
+  @@index([recorded_by], map: "ix_mark_entries_3")
+  @@index([published_by], map: "ix_mark_entries_4")
+  @@index([tenant_id, correction_id], map: "ix_mark_entries_5")
+  @@map("mark_entries")
+}
+
+model FileAssets {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  object_key String 
+  sha256 String? 
+  original_name String 
+  media_type String? 
+  size_bytes BigInt? 
+  state String 
+  created_by String @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  expires_at DateTime? @db.Timestamptz(6)
+  scanned_at DateTime? @db.Timestamptz(6)
+  intent_type String 
+  intent_resource_id String @db.Uuid
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_file_assets_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_file_assets_1")
+  rel_2 Users @relation("rel_file_assets_2", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_file_assets_2")
+  back_task_files_3 TaskFiles[] @relation("rel_task_files_3")
+  back_submission_files_3 SubmissionFiles[] @relation("rel_submission_files_3")
+  back_case_exceptions_4 CaseExceptions[] @relation("rel_case_exceptions_4")
+  back_forwarding_events_3 ForwardingEvents[] @relation("rel_forwarding_events_3")
+  back_import_jobs_4 ImportJobs[] @relation("rel_import_jobs_4")
+  back_export_jobs_4 ExportJobs[] @relation("rel_export_jobs_4")
+  @@id([id])
+  @@unique([object_key], map: "uq_file_assets_1")
+  @@unique([tenant_id, id], map: "uq_file_assets_2")
+  @@index([created_by], map: "ix_file_assets_1")
+  @@map("file_assets")
+}
+
+model Tasks {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  state String 
+  created_by String @db.Uuid
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_tasks_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tasks_1")
+  rel_2 SubjectOfferings @relation("rel_tasks_2", fields: [tenant_id, subject_offering_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tasks_2")
+  rel_3 Users @relation("rel_tasks_3", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tasks_3")
+  back_task_versions_2 TaskVersions[] @relation("rel_task_versions_2")
+  back_task_extensions_2 TaskExtensions[] @relation("rel_task_extensions_2")
+  back_submission_attempts_2 SubmissionAttempts[] @relation("rel_submission_attempts_2")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_tasks_1")
+  @@unique([tenant_id, id, subject_offering_id], map: "uq_tasks_2")
+  @@index([tenant_id, subject_offering_id], map: "ix_tasks_1")
+  @@index([created_by], map: "ix_tasks_2")
+  @@map("tasks")
+}
+
+model TaskVersions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  task_id String @db.Uuid
+  revision Int 
+  title String 
+  instructions String 
+  required Boolean 
+  kind String 
+  opens_at DateTime @db.Timestamptz(6)
+  due_at DateTime @db.Timestamptz(6)
+  allow_resubmission Boolean 
+  published_at DateTime? @db.Timestamptz(6)
+  created_by String @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_task_versions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_versions_1")
+  rel_2 Tasks @relation("rel_task_versions_2", fields: [tenant_id, task_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_versions_2")
+  rel_3 Users @relation("rel_task_versions_3", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_versions_3")
+  back_task_files_2 TaskFiles[] @relation("rel_task_files_2")
+  back_submission_attempts_3 SubmissionAttempts[] @relation("rel_submission_attempts_3")
+  @@id([id])
+  @@unique([tenant_id, task_id, revision], map: "uq_task_versions_1")
+  @@unique([tenant_id, id], map: "uq_task_versions_2")
+  @@unique([tenant_id, id, task_id], map: "uq_task_versions_3")
+  @@index([created_by], map: "ix_task_versions_1")
+  @@map("task_versions")
+}
+
+model TaskFiles {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  task_version_id String @db.Uuid
+  file_id String @db.Uuid
+  rel_1 Tenants @relation("rel_task_files_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_files_1")
+  rel_2 TaskVersions @relation("rel_task_files_2", fields: [tenant_id, task_version_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_files_2")
+  rel_3 FileAssets @relation("rel_task_files_3", fields: [tenant_id, file_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_files_3")
+  @@id([id])
+  @@unique([tenant_id, task_version_id, file_id], map: "uq_task_files_1")
+  @@unique([tenant_id, id], map: "uq_task_files_2")
+  @@index([tenant_id, file_id], map: "ix_task_files_1")
+  @@map("task_files")
+}
+
+model TaskExtensions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  task_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  subject_enrollment_id String @db.Uuid
+  extended_due_at DateTime @db.Timestamptz(6)
+  reason String 
+  approved_by String @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_task_extensions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_extensions_1")
+  rel_2 Tasks @relation("rel_task_extensions_2", fields: [tenant_id, task_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_extensions_2")
+  rel_3 SubjectEnrollments @relation("rel_task_extensions_3", fields: [tenant_id, subject_enrollment_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_extensions_3")
+  rel_4 Users @relation("rel_task_extensions_4", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_task_extensions_4")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_task_extensions_1")
+  @@index([tenant_id, task_id, subject_offering_id], map: "ix_task_extensions_1")
+  @@index([tenant_id, subject_enrollment_id, subject_offering_id], map: "ix_task_extensions_2")
+  @@index([approved_by], map: "ix_task_extensions_3")
+  @@map("task_extensions")
+}
+
+model SubmissionAttempts {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  task_id String @db.Uuid
+  task_version_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  subject_enrollment_id String @db.Uuid
+  attempt_no Int 
+  submitted_by String @db.Uuid
+  submitted_at DateTime @db.Timestamptz(6) @default(now())
+  kind String 
+  physical_receipt String? 
+  rel_1 Tenants @relation("rel_submission_attempts_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_attempts_1")
+  rel_2 Tasks @relation("rel_submission_attempts_2", fields: [tenant_id, task_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_attempts_2")
+  rel_3 TaskVersions @relation("rel_submission_attempts_3", fields: [tenant_id, task_version_id, task_id], references: [tenant_id, id, task_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_attempts_3")
+  rel_4 SubjectEnrollments @relation("rel_submission_attempts_4", fields: [tenant_id, subject_enrollment_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_attempts_4")
+  rel_5 Users @relation("rel_submission_attempts_5", fields: [submitted_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_attempts_5")
+  back_submission_files_2 SubmissionFiles[] @relation("rel_submission_files_2")
+  back_submission_reviews_2 SubmissionReviews[] @relation("rel_submission_reviews_2")
+  @@id([id])
+  @@unique([tenant_id, task_id, subject_enrollment_id, attempt_no], map: "uq_submission_attempts_1")
+  @@unique([tenant_id, id], map: "uq_submission_attempts_2")
+  @@index([tenant_id, task_id, subject_offering_id], map: "ix_submission_attempts_1")
+  @@index([tenant_id, task_version_id, task_id], map: "ix_submission_attempts_2")
+  @@index([tenant_id, subject_enrollment_id, subject_offering_id], map: "ix_submission_attempts_3")
+  @@index([submitted_by], map: "ix_submission_attempts_4")
+  @@map("submission_attempts")
+}
+
+model SubmissionFiles {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  attempt_id String @db.Uuid
+  file_id String @db.Uuid
+  rel_1 Tenants @relation("rel_submission_files_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_files_1")
+  rel_2 SubmissionAttempts @relation("rel_submission_files_2", fields: [tenant_id, attempt_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_files_2")
+  rel_3 FileAssets @relation("rel_submission_files_3", fields: [tenant_id, file_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_files_3")
+  @@id([id])
+  @@unique([tenant_id, attempt_id, file_id], map: "uq_submission_files_1")
+  @@unique([tenant_id, id], map: "uq_submission_files_2")
+  @@index([tenant_id, file_id], map: "ix_submission_files_1")
+  @@map("submission_files")
+}
+
+model SubmissionReviews {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  attempt_id String @db.Uuid
+  revision Int 
+  reviewed_by String @db.Uuid
+  decision String 
+  feedback String? 
+  reviewed_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_submission_reviews_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_reviews_1")
+  rel_2 SubmissionAttempts @relation("rel_submission_reviews_2", fields: [tenant_id, attempt_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_reviews_2")
+  rel_3 Users @relation("rel_submission_reviews_3", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submission_reviews_3")
+  @@id([id])
+  @@unique([tenant_id, attempt_id, revision], map: "uq_submission_reviews_1")
+  @@unique([tenant_id, id], map: "uq_submission_reviews_2")
+  @@index([reviewed_by], map: "ix_submission_reviews_1")
+  @@map("submission_reviews")
+}
+
+model ClearancePolicies {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  program_id String @db.Uuid
+  attendance_policy_id String @db.Uuid
+  revision Int 
+  requires_marks Boolean 
+  min_marks_pct Decimal? @db.Decimal(5,2)
+  allow_exceptions Boolean 
+  state String 
+  created_by String @db.Uuid
+  approved_by String? @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_clearance_policies_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_policies_1")
+  rel_2 ProgramOfferings @relation("rel_clearance_policies_2", fields: [tenant_id, program_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_policies_2")
+  rel_3 AttendancePolicies @relation("rel_clearance_policies_3", fields: [tenant_id, attendance_policy_id, program_id], references: [tenant_id, id, program_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_policies_3")
+  rel_4 Users @relation("rel_clearance_policies_4", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_policies_4")
+  rel_5 Users? @relation("rel_clearance_policies_5", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_policies_5")
+  back_exam_cycles_3 ExamCycles[] @relation("rel_exam_cycles_3")
+  back_clearance_decisions_3 ClearanceDecisions[] @relation("rel_clearance_decisions_3")
+  @@id([id])
+  @@unique([tenant_id, program_id, revision], map: "uq_clearance_policies_1")
+  @@unique([tenant_id, id, program_id], map: "uq_clearance_policies_2")
+  @@unique([tenant_id, id], map: "uq_clearance_policies_3")
+  @@index([tenant_id, attendance_policy_id, program_id], map: "ix_clearance_policies_1")
+  @@index([created_by], map: "ix_clearance_policies_2")
+  @@index([approved_by], map: "ix_clearance_policies_3")
+  @@map("clearance_policies")
+}
+
+model ExamCycles {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  cohort_term_id String @db.Uuid
+  program_id String @db.Uuid
+  policy_id String @db.Uuid
+  label String 
+  opens_at DateTime @db.Timestamptz(6)
+  closes_at DateTime @db.Timestamptz(6)
+  state String 
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_exam_cycles_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_exam_cycles_1")
+  rel_2 CohortTerms @relation("rel_exam_cycles_2", fields: [tenant_id, cohort_term_id, program_id], references: [tenant_id, id, program_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_exam_cycles_2")
+  rel_3 ClearancePolicies @relation("rel_exam_cycles_3", fields: [tenant_id, policy_id, program_id], references: [tenant_id, id, program_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_exam_cycles_3")
+  back_exam_cases_2 ExamCases[] @relation("rel_exam_cases_2")
+  @@id([id])
+  @@unique([tenant_id, cohort_term_id, label], map: "uq_exam_cycles_1")
+  @@unique([tenant_id, id, cohort_term_id], map: "uq_exam_cycles_2")
+  @@unique([tenant_id, id], map: "uq_exam_cycles_3")
+  @@index([tenant_id, cohort_term_id, program_id], map: "ix_exam_cycles_1")
+  @@index([tenant_id, policy_id, program_id], map: "ix_exam_cycles_2")
+  @@map("exam_cycles")
+}
+
+model ExamCases {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  exam_cycle_id String @db.Uuid
+  cohort_term_id String @db.Uuid
+  section_enrollment_id String @db.Uuid
+  state String 
+  version Int  @default(1)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_exam_cases_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_exam_cases_1")
+  rel_2 ExamCycles @relation("rel_exam_cases_2", fields: [tenant_id, exam_cycle_id, cohort_term_id], references: [tenant_id, id, cohort_term_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_exam_cases_2")
+  rel_3 SectionEnrollments @relation("rel_exam_cases_3", fields: [tenant_id, section_enrollment_id, cohort_term_id], references: [tenant_id, id, cohort_term_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_exam_cases_3")
+  back_case_requirements_2 CaseRequirements[] @relation("rel_case_requirements_2")
+  back_case_exceptions_2 CaseExceptions[] @relation("rel_case_exceptions_2")
+  back_clearance_decisions_2 ClearanceDecisions[] @relation("rel_clearance_decisions_2")
+  back_correction_requests_4 CorrectionRequests[] @relation("rel_correction_requests_4")
+  @@id([id])
+  @@unique([tenant_id, exam_cycle_id, section_enrollment_id], map: "uq_exam_cases_1")
+  @@unique([tenant_id, id, section_enrollment_id], map: "uq_exam_cases_2")
+  @@unique([tenant_id, id], map: "uq_exam_cases_3")
+  @@index([tenant_id, exam_cycle_id, cohort_term_id], map: "ix_exam_cases_1")
+  @@index([tenant_id, section_enrollment_id, cohort_term_id], map: "ix_exam_cases_2")
+  @@map("exam_cases")
+}
+
+model CaseRequirements {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  case_id String @db.Uuid
+  section_enrollment_id String @db.Uuid
+  subject_enrollment_id String @db.Uuid
+  required Boolean 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_case_requirements_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_requirements_1")
+  rel_2 ExamCases @relation("rel_case_requirements_2", fields: [tenant_id, case_id, section_enrollment_id], references: [tenant_id, id, section_enrollment_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_requirements_2")
+  rel_3 SubjectEnrollments @relation("rel_case_requirements_3", fields: [tenant_id, subject_enrollment_id, section_enrollment_id], references: [tenant_id, id, section_enrollment_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_requirements_3")
+  back_subject_signoffs_2 SubjectSignoffs[] @relation("rel_subject_signoffs_2")
+  back_case_exceptions_3 CaseExceptions[] @relation("rel_case_exceptions_3")
+  @@id([id])
+  @@unique([tenant_id, case_id, subject_enrollment_id], map: "uq_case_requirements_1")
+  @@unique([tenant_id, id], map: "uq_case_requirements_2")
+  @@unique([tenant_id, id, case_id], map: "uq_case_requirements_3")
+  @@index([tenant_id, case_id, section_enrollment_id], map: "ix_case_requirements_1")
+  @@index([tenant_id, subject_enrollment_id, section_enrollment_id], map: "ix_case_requirements_2")
+  @@map("case_requirements")
+}
+
+model SubjectSignoffs {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  requirement_id String @db.Uuid
+  revision Int 
+  actor_id String @db.Uuid
+  decision String 
+  reason String? 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_subject_signoffs_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_signoffs_1")
+  rel_2 CaseRequirements @relation("rel_subject_signoffs_2", fields: [tenant_id, requirement_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_signoffs_2")
+  rel_3 Users @relation("rel_subject_signoffs_3", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_subject_signoffs_3")
+  @@id([id])
+  @@unique([tenant_id, requirement_id, revision], map: "uq_subject_signoffs_1")
+  @@unique([tenant_id, id], map: "uq_subject_signoffs_2")
+  @@index([actor_id], map: "ix_subject_signoffs_1")
+  @@map("subject_signoffs")
+}
+
+model CaseExceptions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  case_id String @db.Uuid
+  requirement_id String? @db.Uuid
+  requested_by String @db.Uuid
+  reviewed_by String? @db.Uuid
+  state String 
+  gate String 
+  reason String 
+  evidence_file_id String? @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  reviewed_at DateTime? @db.Timestamptz(6)
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_case_exceptions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_exceptions_1")
+  rel_2 ExamCases @relation("rel_case_exceptions_2", fields: [tenant_id, case_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_exceptions_2")
+  rel_3 CaseRequirements? @relation("rel_case_exceptions_3", fields: [tenant_id, requirement_id, case_id], references: [tenant_id, id, case_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_exceptions_3")
+  rel_4 FileAssets? @relation("rel_case_exceptions_4", fields: [tenant_id, evidence_file_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_exceptions_4")
+  rel_5 Users @relation("rel_case_exceptions_5", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_exceptions_5")
+  rel_6 Users? @relation("rel_case_exceptions_6", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_case_exceptions_6")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_case_exceptions_1")
+  @@index([tenant_id, case_id], map: "ix_case_exceptions_1")
+  @@index([tenant_id, requirement_id, case_id], map: "ix_case_exceptions_2")
+  @@index([tenant_id, evidence_file_id], map: "ix_case_exceptions_3")
+  @@index([requested_by], map: "ix_case_exceptions_4")
+  @@index([reviewed_by], map: "ix_case_exceptions_5")
+  @@map("case_exceptions")
+}
+
+model ClearanceDecisions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  case_id String @db.Uuid
+  revision Int 
+  decision String 
+  actor_id String @db.Uuid
+  policy_id String @db.Uuid
+  snapshot Json @db.JsonB
+  snapshot_hash String 
+  reason String? 
+  document_ref String? 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_clearance_decisions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_decisions_1")
+  rel_2 ExamCases @relation("rel_clearance_decisions_2", fields: [tenant_id, case_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_decisions_2")
+  rel_3 ClearancePolicies @relation("rel_clearance_decisions_3", fields: [tenant_id, policy_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_decisions_3")
+  rel_4 Users @relation("rel_clearance_decisions_4", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_clearance_decisions_4")
+  back_forwarding_events_2 ForwardingEvents[] @relation("rel_forwarding_events_2")
+  @@id([id])
+  @@unique([tenant_id, case_id, revision], map: "uq_clearance_decisions_1")
+  @@unique([tenant_id, document_ref], map: "uq_clearance_decisions_2")
+  @@unique([tenant_id, id, case_id], map: "uq_clearance_decisions_3")
+  @@unique([tenant_id, id], map: "uq_clearance_decisions_4")
+  @@index([tenant_id, policy_id], map: "ix_clearance_decisions_1")
+  @@index([actor_id], map: "ix_clearance_decisions_2")
+  @@map("clearance_decisions")
+}
+
+model ForwardingEvents {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  case_id String @db.Uuid
+  decision_id String @db.Uuid
+  actor_id String @db.Uuid
+  reference String 
+  receipt_file_id String? @db.Uuid
+  forwarded_at DateTime @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_forwarding_events_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_forwarding_events_1")
+  rel_2 ClearanceDecisions @relation("rel_forwarding_events_2", fields: [tenant_id, decision_id, case_id], references: [tenant_id, id, case_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_forwarding_events_2")
+  rel_3 FileAssets? @relation("rel_forwarding_events_3", fields: [tenant_id, receipt_file_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_forwarding_events_3")
+  rel_4 Users @relation("rel_forwarding_events_4", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_forwarding_events_4")
+  @@id([id])
+  @@unique([tenant_id, decision_id], map: "uq_forwarding_events_1")
+  @@unique([tenant_id, id], map: "uq_forwarding_events_2")
+  @@index([tenant_id, decision_id, case_id], map: "ix_forwarding_events_1")
+  @@index([tenant_id, receipt_file_id], map: "ix_forwarding_events_2")
+  @@index([actor_id], map: "ix_forwarding_events_3")
+  @@map("forwarding_events")
+}
+
+model CorrectionRequests {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  attendance_entry_id String? @db.Uuid
+  mark_entry_id String? @db.Uuid
+  case_id String? @db.Uuid
+  member_id String? @db.Uuid
+  requested_by String @db.Uuid
+  reviewed_by String? @db.Uuid
+  reason String 
+  state String 
+  reviewed_at DateTime? @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_correction_requests_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_1")
+  rel_2 AttendanceEntries? @relation("rel_correction_requests_2", fields: [tenant_id, attendance_entry_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_2")
+  rel_3 MarkEntries? @relation("rel_correction_requests_3", fields: [tenant_id, mark_entry_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_3")
+  rel_4 ExamCases? @relation("rel_correction_requests_4", fields: [tenant_id, case_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_4")
+  rel_5 Members? @relation("rel_correction_requests_5", fields: [tenant_id, member_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_5")
+  rel_6 Users @relation("rel_correction_requests_6", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_6")
+  rel_7 Users? @relation("rel_correction_requests_7", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_correction_requests_7")
+  back_attendance_entries_5 AttendanceEntries[] @relation("rel_attendance_entries_5")
+  back_mark_entries_6 MarkEntries[] @relation("rel_mark_entries_6")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_correction_requests_1")
+  @@index([tenant_id, attendance_entry_id], map: "ix_correction_requests_1")
+  @@index([tenant_id, mark_entry_id], map: "ix_correction_requests_2")
+  @@index([tenant_id, case_id], map: "ix_correction_requests_3")
+  @@index([tenant_id, member_id], map: "ix_correction_requests_4")
+  @@index([requested_by], map: "ix_correction_requests_5")
+  @@index([reviewed_by], map: "ix_correction_requests_6")
+  @@map("correction_requests")
+}
+
+model TenantConfigVersions {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  revision Int 
+  state String 
+  config Json @db.JsonB
+  created_by String @db.Uuid
+  approved_by String? @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_tenant_config_versions_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tenant_config_versions_1")
+  rel_2 Users @relation("rel_tenant_config_versions_2", fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tenant_config_versions_2")
+  rel_3 Users? @relation("rel_tenant_config_versions_3", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_tenant_config_versions_3")
+  @@id([id])
+  @@unique([tenant_id, revision], map: "uq_tenant_config_versions_1")
+  @@unique([tenant_id, id], map: "uq_tenant_config_versions_2")
+  @@index([created_by], map: "ix_tenant_config_versions_1")
+  @@index([approved_by], map: "ix_tenant_config_versions_2")
+  @@map("tenant_config_versions")
+}
+
+model ImportJobs {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  requested_by String @db.Uuid
+  state String 
+  source_file_id String @db.Uuid
+  approved_by String? @db.Uuid
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_import_jobs_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_jobs_1")
+  rel_2 Users @relation("rel_import_jobs_2", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_jobs_2")
+  rel_3 Users? @relation("rel_import_jobs_3", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_jobs_3")
+  rel_4 FileAssets @relation("rel_import_jobs_4", fields: [tenant_id, source_file_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_jobs_4")
+  back_import_rows_2 ImportRows[] @relation("rel_import_rows_2")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_import_jobs_1")
+  @@index([requested_by], map: "ix_import_jobs_1")
+  @@index([approved_by], map: "ix_import_jobs_2")
+  @@index([tenant_id, source_file_id], map: "ix_import_jobs_3")
+  @@map("import_jobs")
+}
+
+model ImportRows {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  job_id String @db.Uuid
+  row_number Int 
+  payload Json @db.JsonB
+  validation_errors Json @db.JsonB
+  state String 
+  result_member_id String? @db.Uuid
+  rel_1 Tenants @relation("rel_import_rows_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_rows_1")
+  rel_2 ImportJobs @relation("rel_import_rows_2", fields: [tenant_id, job_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_rows_2")
+  rel_3 Members? @relation("rel_import_rows_3", fields: [tenant_id, result_member_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_import_rows_3")
+  @@id([id])
+  @@unique([tenant_id, job_id, row_number], map: "uq_import_rows_1")
+  @@unique([tenant_id, id], map: "uq_import_rows_2")
+  @@index([tenant_id, result_member_id], map: "ix_import_rows_1")
+  @@map("import_rows")
+}
+
+model AuditEvents {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  actor_id String @db.Uuid
+  grant_id String @db.Uuid
+  action String 
+  resource_type String 
+  resource_id String? @db.Uuid
+  request_id String 
+  before_patch Json? @db.JsonB
+  after_patch Json? @db.JsonB
+  reason String? 
+  result String 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_audit_events_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_audit_events_1")
+  rel_2 Users @relation("rel_audit_events_2", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_audit_events_2")
+  rel_3 RoleGrants @relation("rel_audit_events_3", fields: [grant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_audit_events_3")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_audit_events_1")
+  @@index([tenant_id, created_at, id], map: "ix_audit_events_1")
+  @@index([actor_id], map: "ix_audit_events_2")
+  @@index([grant_id], map: "ix_audit_events_3")
+  @@map("audit_events")
+}
+
+model PlatformAuditEvents {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  actor_id String @db.Uuid
+  action String 
+  resource_ref String 
+  request_id String 
+  details Json @db.JsonB
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Users @relation("rel_platform_audit_events_1", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_platform_audit_events_1")
+  @@id([id])
+  @@index([actor_id], map: "ix_platform_audit_events_1")
+  @@map("platform_audit_events")
+}
+
+model IdempotencyKeys {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  actor_id String @db.Uuid
+  grant_id String @db.Uuid
+  route String 
+  key String 
+  request_hash String 
+  response_status Int 
+  result_ref String 
+  expires_at DateTime @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_idempotency_keys_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_idempotency_keys_1")
+  rel_2 Users @relation("rel_idempotency_keys_2", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_idempotency_keys_2")
+  rel_3 RoleGrants @relation("rel_idempotency_keys_3", fields: [grant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_idempotency_keys_3")
+  @@id([id])
+  @@unique([tenant_id, actor_id, grant_id, route, key], map: "uq_idempotency_keys_1")
+  @@unique([tenant_id, id], map: "uq_idempotency_keys_2")
+  @@index([actor_id], map: "ix_idempotency_keys_1")
+  @@index([grant_id], map: "ix_idempotency_keys_2")
+  @@map("idempotency_keys")
+}
+
+model OutboxEvents {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  event_type String 
+  aggregate_id String @db.Uuid
+  aggregate_version Int 
+  payload Json @db.JsonB
+  state String 
+  attempt_count Int  @default(0)
+  available_at DateTime @db.Timestamptz(6) @default(now())
+  lease_until DateTime? @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_outbox_events_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_outbox_events_1")
+  back_notifications_3 Notifications[] @relation("rel_notifications_3")
+  @@id([id])
+  @@unique([tenant_id, event_type, aggregate_id, aggregate_version], map: "uq_outbox_events_1")
+  @@unique([tenant_id, id], map: "uq_outbox_events_2")
+  @@index([tenant_id, state, available_at, id], map: "ix_outbox_events_1")
+  @@map("outbox_events")
+}
+
+model Notifications {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  recipient_member_id String @db.Uuid
+  event_id String @db.Uuid
+  template_key String 
+  resource_ref String 
+  read_at DateTime? @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_notifications_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notifications_1")
+  rel_2 Members @relation("rel_notifications_2", fields: [tenant_id, recipient_member_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notifications_2")
+  rel_3 OutboxEvents @relation("rel_notifications_3", fields: [tenant_id, event_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notifications_3")
+  back_notification_deliveries_2 NotificationDeliveries[] @relation("rel_notification_deliveries_2")
+  @@id([id])
+  @@unique([tenant_id, recipient_member_id, event_id, template_key], map: "uq_notifications_1")
+  @@unique([tenant_id, id], map: "uq_notifications_2")
+  @@index([tenant_id, event_id], map: "ix_notifications_1")
+  @@map("notifications")
+}
+
+model NotificationPreferences {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  recipient_member_id String @db.Uuid
+  channel String 
+  event_type String 
+  enabled Boolean 
+  rel_1 Tenants @relation("rel_notification_preferences_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notification_preferences_1")
+  rel_2 Members @relation("rel_notification_preferences_2", fields: [tenant_id, recipient_member_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notification_preferences_2")
+  @@id([id])
+  @@unique([tenant_id, recipient_member_id, channel, event_type], map: "uq_notification_preferences_1")
+  @@unique([tenant_id, id], map: "uq_notification_preferences_2")
+  @@map("notification_preferences")
+}
+
+model NotificationDeliveries {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  notification_id String @db.Uuid
+  channel String 
+  attempt_no Int 
+  state String 
+  provider_ref String? 
+  error_code String? 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_notification_deliveries_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notification_deliveries_1")
+  rel_2 Notifications @relation("rel_notification_deliveries_2", fields: [tenant_id, notification_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_notification_deliveries_2")
+  @@id([id])
+  @@unique([tenant_id, notification_id, channel, attempt_no], map: "uq_notification_deliveries_1")
+  @@unique([tenant_id, id], map: "uq_notification_deliveries_2")
+  @@map("notification_deliveries")
+}
+
+model ExportJobs {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  actor_id String @db.Uuid
+  grant_id String @db.Uuid
+  report_kind String 
+  scope_filter Json @db.JsonB
+  state String 
+  file_id String? @db.Uuid
+  expires_at DateTime @db.Timestamptz(6)
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  rel_1 Tenants @relation("rel_export_jobs_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_export_jobs_1")
+  rel_2 Users @relation("rel_export_jobs_2", fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_export_jobs_2")
+  rel_3 RoleGrants @relation("rel_export_jobs_3", fields: [grant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_export_jobs_3")
+  rel_4 FileAssets? @relation("rel_export_jobs_4", fields: [tenant_id, file_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_export_jobs_4")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_export_jobs_1")
+  @@index([actor_id], map: "ix_export_jobs_1")
+  @@index([grant_id], map: "ix_export_jobs_2")
+  @@index([tenant_id, file_id], map: "ix_export_jobs_3")
+  @@map("export_jobs")
+}
+
+model MigrationRuns {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  source_hash String 
+  state String 
+  counts Json @db.JsonB
+  started_at DateTime @db.Timestamptz(6) @default(now())
+  completed_at DateTime? @db.Timestamptz(6)
+  back_migration_crosswalk_1 MigrationCrosswalk[] @relation("rel_migration_crosswalk_1")
+  @@id([id])
+  @@map("migration_runs")
+}
+
+model MigrationCrosswalk {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  run_id String @db.Uuid
+  legacy_table String 
+  legacy_key String 
+  target_table String? 
+  target_id String? @db.Uuid
+  state String 
+  row_hash String 
+  reason String? 
+  rel_1 MigrationRuns @relation("rel_migration_crosswalk_1", fields: [run_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_migration_crosswalk_1")
+  @@id([id])
+  @@unique([run_id, legacy_table, legacy_key], map: "uq_migration_crosswalk_1")
+  @@map("migration_crosswalk")
+}
+
+model GovernanceRequests {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  kind String 
+  requested_by String @db.Uuid
+  reviewed_by String? @db.Uuid
+  target_tenant_id String? @db.Uuid
+  target_university_id String? @db.Uuid
+  proposal Json @db.JsonB
+  state String 
+  reason String 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  reviewed_at DateTime? @db.Timestamptz(6)
+  version Int  @default(1)
+  rel_1 Users @relation("rel_governance_requests_1", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_governance_requests_1")
+  rel_2 Users? @relation("rel_governance_requests_2", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_governance_requests_2")
+  rel_3 Colleges? @relation("rel_governance_requests_3", fields: [target_tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_governance_requests_3")
+  rel_4 Universities? @relation("rel_governance_requests_4", fields: [target_university_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_governance_requests_4")
+  @@id([id])
+  @@index([requested_by], map: "ix_governance_requests_1")
+  @@index([reviewed_by], map: "ix_governance_requests_2")
+  @@index([target_tenant_id], map: "ix_governance_requests_3")
+  @@index([target_university_id], map: "ix_governance_requests_4")
+  @@map("governance_requests")
+}
+
+model MappingSubjectProposals {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  mapping_id String @db.Uuid
+  code String 
+  title String 
+  kind String 
+  requirement String 
+  credits Decimal? @db.Decimal(6,2)
+  confirmed_curriculum_subject_id String? @db.Uuid
+  state String 
+  review_reason String? 
+  rel_1 Tenants @relation("rel_mapping_subject_proposals_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_subject_proposals_1")
+  rel_2 MappingVersions @relation("rel_mapping_subject_proposals_2", fields: [tenant_id, mapping_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_subject_proposals_2")
+  rel_3 CurriculumSubjects? @relation("rel_mapping_subject_proposals_3", fields: [tenant_id, confirmed_curriculum_subject_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_subject_proposals_3")
+  back_mapping_teacher_proposals_2 MappingTeacherProposals[] @relation("rel_mapping_teacher_proposals_2")
+  @@id([id])
+  @@unique([tenant_id, mapping_id, code], map: "uq_mapping_subject_proposals_1")
+  @@unique([tenant_id, id], map: "uq_mapping_subject_proposals_2")
+  @@index([tenant_id, confirmed_curriculum_subject_id], map: "ix_mapping_subject_proposals_1")
+  @@map("mapping_subject_proposals")
+}
+
+model MappingTeacherProposals {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_proposal_id String @db.Uuid
+  faculty_id String @db.Uuid
+  assignment_kind String 
+  starts_on DateTime @db.Date
+  ends_on DateTime? @db.Date
+  rel_1 Tenants @relation("rel_mapping_teacher_proposals_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_teacher_proposals_1")
+  rel_2 MappingSubjectProposals @relation("rel_mapping_teacher_proposals_2", fields: [tenant_id, subject_proposal_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_teacher_proposals_2")
+  rel_3 FacultyProfiles @relation("rel_mapping_teacher_proposals_3", fields: [tenant_id, faculty_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mapping_teacher_proposals_3")
+  @@id([id])
+  @@unique([tenant_id, subject_proposal_id, faculty_id, starts_on], map: "uq_mapping_teacher_proposals_1")
+  @@unique([tenant_id, id], map: "uq_mapping_teacher_proposals_2")
+  @@index([tenant_id, faculty_id], map: "ix_mapping_teacher_proposals_1")
+  @@map("mapping_teacher_proposals")
+}
+
+model TeacherChangeRequests {
+  id String @db.Uuid @default(dbgenerated("gen_random_uuid()"))
+  tenant_id String @db.Uuid
+  subject_offering_id String @db.Uuid
+  faculty_id String @db.Uuid
+  replaces_assignment_id String? @db.Uuid
+  assignment_kind String 
+  starts_on DateTime @db.Date
+  ends_on DateTime? @db.Date
+  requested_by String @db.Uuid
+  reviewed_by String? @db.Uuid
+  reason String 
+  state String 
+  created_at DateTime @db.Timestamptz(6) @default(now())
+  version Int  @default(1)
+  rel_1 Tenants @relation("rel_teacher_change_requests_1", fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teacher_change_requests_1")
+  rel_2 SubjectOfferings @relation("rel_teacher_change_requests_2", fields: [tenant_id, subject_offering_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teacher_change_requests_2")
+  rel_3 FacultyProfiles @relation("rel_teacher_change_requests_3", fields: [tenant_id, faculty_id], references: [tenant_id, id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teacher_change_requests_3")
+  rel_4 TeachingAssignments? @relation("rel_teacher_change_requests_4", fields: [tenant_id, replaces_assignment_id, subject_offering_id], references: [tenant_id, id, subject_offering_id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teacher_change_requests_4")
+  rel_5 Users @relation("rel_teacher_change_requests_5", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teacher_change_requests_5")
+  rel_6 Users? @relation("rel_teacher_change_requests_6", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_teacher_change_requests_6")
+  @@id([id])
+  @@unique([tenant_id, id], map: "uq_teacher_change_requests_1")
+  @@index([tenant_id, subject_offering_id], map: "ix_teacher_change_requests_1")
+  @@index([tenant_id, faculty_id], map: "ix_teacher_change_requests_2")
+  @@index([tenant_id, replaces_assignment_id, subject_offering_id], map: "ix_teacher_change_requests_3")
+  @@index([requested_by], map: "ix_teacher_change_requests_4")
+  @@index([reviewed_by], map: "ix_teacher_change_requests_5")
+  @@map("teacher_change_requests")
 }

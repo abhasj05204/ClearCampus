@@ -1,0 +1,403 @@
+{
+  "status": "PASS",
+  "engine": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "checks": 78,
+  "passed": 78,
+  "results": [
+    {
+      "id": "migrations_applied",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "table_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "foreign_key_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "check_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "RLS_table_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_courses",
+      "pass": true,
+      "detail": 20
+    },
+    {
+      "id": "seed_data_sources",
+      "pass": true,
+      "detail": 65
+    },
+    {
+      "id": "seed_specializations",
+      "pass": true,
+      "detail": 96
+    },
+    {
+      "id": "seed_states",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "seed_college_groups",
+      "pass": true,
+      "detail": 13
+    },
+    {
+      "id": "seed_districts",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "id": "seed_colleges",
+      "pass": true,
+      "detail": 27
+    },
+    {
+      "id": "seed_universities",
+      "pass": true,
+      "detail": 8
+    },
+    {
+      "id": "seed_college_affiliations",
+      "pass": true,
+      "detail": 14
+    },
+    {
+      "id": "seed_departments",
+      "pass": true,
+      "detail": 27
+    },
+    {
+      "id": "seed_institution_relationships",
+      "pass": true,
+      "detail": 16
+    },
+    {
+      "id": "seed_college_programs",
+      "pass": true,
+      "detail": 215
+    },
+    {
+      "id": "seed_source_rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "only_synthetic_review",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_does_not_activate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_unknown_department_preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "seed_unknown_term_preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "multiple_real_catalog_authorities",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "strict_seed_field_parity",
+      "pass": true,
+      "detail": "mismatched fields 0"
+    },
+    {
+      "id": "seven_roles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "permission_ceiling_rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "same_college_two_authorities",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "cross_tenant_department_fk",
+      "pass": true,
+      "detail": "SQLSTATE 23503 expected 23503"
+    },
+    {
+      "id": "foreign_catalog_program",
+      "pass": true,
+      "detail": "SQLSTATE 23503 expected 23503"
+    },
+    {
+      "id": "semester_and_yearly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "invalid_year_term",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "coordinator_grant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "coordinator_no_platform_privilege",
+      "pass": true,
+      "detail": "SQLSTATE 23503 expected 23503"
+    },
+    {
+      "id": "self_approved_grant",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "cross_tenant_enrollment",
+      "pass": true,
+      "detail": "SQLSTATE 23503 expected 23503"
+    },
+    {
+      "id": "wrong_cohort_section",
+      "pass": true,
+      "detail": "SQLSTATE 23503 expected 23503"
+    },
+    {
+      "id": "coordinator_no_self_publish",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "manual_five_subjects",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "one_published_mapping",
+      "pass": true,
+      "detail": "SQLSTATE 23505 expected 23505"
+    },
+    {
+      "id": "promotion_preserves_batch_history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "attendance_excess",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "attendance_wrong_subject",
+      "pass": true,
+      "detail": "SQLSTATE 23503 expected 23503"
+    },
+    {
+      "id": "marks_over_max",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "marks_draft_history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "dirty_file_attach",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "submission_attempt_history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "weighted_exact_75_ready",
+      "pass": true,
+      "detail": "{\"attended\":15,\"held\":20,\"periods\":5,\"signed\":5,\"accepted\":true,\"ready\":true}"
+    },
+    {
+      "id": "below_threshold_blocked",
+      "pass": true,
+      "detail": "{\"attended\":10,\"held\":20,\"periods\":5,\"signed\":5,\"accepted\":false,\"ready\":false}"
+    },
+    {
+      "id": "blocked_cannot_forward",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "approved_manual_forward",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "duplicate_forward",
+      "pass": true,
+      "detail": "SQLSTATE 23505 expected 23505"
+    },
+    {
+      "id": "rls_default_deny",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "rls_tenant_a",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "rls_cross_tenant_read",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "rls_cross_tenant_write",
+      "pass": true,
+      "detail": "SQLSTATE 42501 expected 42501"
+    },
+    {
+      "id": "rls_quarantine_inaccessible",
+      "pass": true,
+      "detail": "SQLSTATE 42501 expected 42501"
+    },
+    {
+      "id": "rls_global_users_inaccessible",
+      "pass": true,
+      "detail": "SQLSTATE 42501 expected 42501"
+    },
+    {
+      "id": "append_only_runtime",
+      "pass": true,
+      "detail": "SQLSTATE 42501 expected 42501"
+    },
+    {
+      "id": "rls_tenant_b",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "version_stale_guard",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "duplicate_idempotency_key",
+      "pass": true,
+      "detail": "SQLSTATE 23505 expected 23505"
+    },
+    {
+      "id": "transaction_scope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "scope_reset_deny",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "column_count",
+      "pass": true,
+      "detail": "758"
+    },
+    {
+      "id": "unique_count",
+      "pass": true,
+      "detail": "145"
+    },
+    {
+      "id": "index_count",
+      "pass": true,
+      "detail": "165"
+    },
+    {
+      "id": "concurrent_stale_write",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "atomic_rollback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "immutable_owner_update",
+      "pass": true,
+      "detail": "SQLSTATE 23514 expected 23514"
+    },
+    {
+      "id": "failed_migration_transaction",
+      "pass": true,
+      "detail": "SQLSTATE 22012 expected 22012"
+    },
+    {
+      "id": "failed_ddl_rolled_back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "prisma_real_login_isolation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "prisma_scope_reuse",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "runtime_login_no_scope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "runtime_login_cannot_escalate",
+      "pass": true,
+      "detail": "SQLSTATE 42501 expected 42501"
+    },
+    {
+      "id": "crosswalk_reconciled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "migration_role_cannot_read_users",
+      "pass": true,
+      "detail": "SQLSTATE 42501 expected 42501"
+    },
+    {
+      "id": "query_plan",
+      "pass": true,
+      "detail": "{\"QUERY PLAN\":[{\"Plan\":{\"Node Type\":\"Index Scan\",\"Parallel Aware\":false,\"Async Capable\":false,\"Scan Direction\":\"Forward\",\"Index Name\":\"ix_subject_enrollments_2\",\"Relation Name\":\"subject_enrollments\",\"Alias\":\"subject_enrollments\",\"Startup Cost\":0.15,\"Total Cost\":8.17,\"Plan Rows\":1,\"Plan Width\":120,\"Actual Startup Time\":0.006,\"Actual Total Time\":0.008,\"Actual Rows\":5,\"Actual Loops\":1,\"Index Cond\":\"((tenant_id = 'e06146f8-7171-4e3b-97e8-b4e87195438e'::uuid) AND (section_enrollment_id = 'd572795a-6795-476d-90d9-0870db40c462'::uuid))\",\"Rows Removed by Index Recheck\":0,\"Shared Hit Blocks\":2,\"Shared Read Blocks\":0,\"Shared Dirtied Blocks\":0,\"Shared Written Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Dirtied Blocks\":0,\"Local Written Blocks\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0},\"Planning\":{\"Shared Hit Blocks\":0,\"Shared Read Blocks\":0,\"Shared Dirtied Blocks\":0,\"Shared Written Blocks\":0,\"Local Hit Blocks\":0,\"Local Read Blocks\":0,\"Local Dirtied Blocks\":0,\"Local Written Blocks\":0,\"Temp Read Blocks\":0,\"Temp Written Blocks\":0},\"Planning Time\":0.074,\"Triggers\":[],\"Execution Time\":0.014}]}"
+    }
+  ],
+  "limitations": [
+    "Native network PostgreSQL disposable database. Published strict seed is only a temporary test fixture; quarantine never imported.",
+    "Synthetic evaluator is not production clearance or F07 resource authorization.",
+    "RLS tenant boundary assumes trusted gateway context; no arbitrary SQL from end users."
+  ]
+}
