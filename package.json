@@ -30,7 +30,8 @@
     "test:http": "node scripts/http-smoke.mjs",
     "test:database": "node scripts/test-database.mjs",
     "catalog:seed": "node scripts/catalog-seed.mjs",
-    "test:catalog": "node scripts/test-catalog.mjs"
+    "test:catalog": "node scripts/test-catalog.mjs",
+    "test:auth": "node scripts/test-auth.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

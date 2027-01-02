@@ -1,0 +1,57 @@
+import pg from 'pg';
+import { randomBytes } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import assert from 'node:assert/strict';
+const base = process.env.DATABASE_URL;
+assert(base, 'Disposable PostgreSQL required');
+const url = new URL(base);
+assert(['127.0.0.1', 'localhost'].includes(url.hostname), 'Local/CI only');
+const suffix = randomBytes(6).toString('hex'),
+  name = 'cc_f07_test_' + suffix,
+  login = 'cc_f07_id_' + suffix,
+  pw = randomBytes(24).toString('hex');
+const admin = new pg.Client({ connectionString: base });
+await admin.connect();
+let created = false,
+  role = false;
+const run = (cmd, args, env) => {
+  const r = spawnSync(cmd, args, { env: { ...process.env, ...env }, stdio: 'inherit' });
+  assert.equal(r.status, 0, cmd + ' failed');
+};
+try {
+  await admin.query('CREATE DATABASE ' + name);
+  created = true;
+  url.pathname = '/' + name;
+  const env = { DATABASE_URL: url.href, NODE_ENV: 'test' };
+  run('npm', ['run', 'migrate:deploy', '--workspace', '@clearcampus/database'], env);
+  await admin.query(
+    'CREATE ROLE ' +
+      login +
+      " LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '" +
+      pw +
+      "'",
+  );
+  role = true;
+  await admin.query('GRANT cc_identity_runtime TO ' + login);
+  const identity = new URL(url);
+  identity.username = login;
+  identity.password = pw;
+  const password = randomBytes(24).toString('base64url');
+  run('node', ['scripts/auth-bootstrap.mjs'], {
+    ...env,
+    BOOTSTRAP_CONFIRM: 'two-operators-verified',
+    BOOTSTRAP_ADMIN_EMAIL: 'first@example.invalid',
+    BOOTSTRAP_REVIEWER_EMAIL: 'second@example.invalid',
+    BOOTSTRAP_ADMIN_PASSWORD: password,
+    BOOTSTRAP_REVIEWER_PASSWORD: randomBytes(24).toString('base64url'),
+  });
+  run('node', ['tests/auth/postgres.mjs'], {
+    ...env,
+    IDENTITY_DATABASE_URL: identity.href,
+    F07_TEST_PASSWORD: password,
+  });
+} finally {
+  if (created) await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
+  if (role) await admin.query('DROP ROLE ' + login);
+  await admin.end();
+}
