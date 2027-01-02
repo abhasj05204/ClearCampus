@@ -166,3 +166,14 @@ export const catalogReviewSchema = z.strictObject({
   evidence: z.string().trim().min(1).max(2000),
   reason: z.string().trim().min(10).max(500),
 });
+export const membershipStateSchema = z.strictObject({
+  userId: z.uuid(),
+  tenantId: z.uuid(),
+  status: z.enum(['ACTIVE', 'SUSPENDED', 'LEFT']),
+});
+export const accountStateSchema = z.strictObject({ userId: z.uuid(), disabled: z.boolean() });
+export const userSearchSchema = z.strictObject({
+  q: z.string().trim().min(2).max(100),
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+  after: z.uuid().optional(),
+});

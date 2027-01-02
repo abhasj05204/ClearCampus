@@ -5,12 +5,16 @@ import {
   grantReviewSchema,
   catalogPublishSchema,
   catalogReviewSchema,
+  membershipStateSchema,
+  accountStateSchema,
+  userSearchSchema,
   type ApiEnv,
 } from '@clearcampus/validation';
 import { HttpError } from '../errors.js';
 import type { AuthService } from './service.js';
 import { GovernanceService } from './governance.js';
 import { digest } from './crypto.js';
+import { LifecycleService } from './lifecycle.js';
 
 function parse<T>(
   schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
@@ -204,6 +208,45 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
       return tx.$queryRaw`SELECT auth_private.review_catalog(${digest(t)},${g}::uuid,${b.id}::uuid,${b.version}::integer,${b.state},${b.evidence},${b.reason}) AS version`;
     });
     res.json({ result });
+  });
+  router.post('/grants/revoke', async (req, res) => {
+    const b = parse(authSchemas.revoke, req.body);
+    await new LifecycleService(auth()).revokeGrant(
+      await secure(req),
+      grant(req),
+      b.id,
+      requestId(res),
+    );
+    res.json({ ok: true });
+  });
+  router.post('/memberships/state', async (req, res) => {
+    const b = parse(membershipStateSchema, req.body);
+    await new LifecycleService(auth()).membership(
+      await secure(req),
+      grant(req),
+      b.userId,
+      b.tenantId,
+      b.status,
+      requestId(res),
+    );
+    res.json({ ok: true });
+  });
+  router.post('/accounts/state', async (req, res) => {
+    const b = parse(accountStateSchema, req.body);
+    await new LifecycleService(auth()).account(
+      await secure(req),
+      grant(req),
+      b.userId,
+      b.disabled,
+      requestId(res),
+    );
+    res.json({ ok: true });
+  });
+  router.get('/users', async (req, res) => {
+    const b = parse(userSearchSchema, req.query);
+    res.json({
+      items: await new LifecycleService(auth()).search(raw(req), grant(req), b.q, b.limit, b.after),
+    });
   });
   return router;
 }

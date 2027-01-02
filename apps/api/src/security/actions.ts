@@ -25,8 +25,9 @@ export async function event(
   action: string,
   outcome: string,
   requestId: string,
+  scope?: { target: string; tenant?: string; grant?: string },
 ) {
-  await tx.$executeRaw`INSERT INTO auth_private.security_events(actor_id,action,outcome,request_id) VALUES(${actor}::uuid,${action},${outcome},${requestId})`;
+  await tx.$executeRaw`INSERT INTO auth_private.security_events(actor_id,action,outcome,request_id,target_ref,tenant_id,acting_grant_id) VALUES(${actor}::uuid,${action},${outcome},${requestId},${scope?.target ?? null},${scope?.tenant ?? null}::uuid,${scope?.grant ?? null}::uuid)`;
 }
 export async function throttle(tx: IdentityTx, key: string, limit: number, seconds: number) {
   const [r] = await tx.$queryRaw<

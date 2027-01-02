@@ -64,7 +64,11 @@ export class GovernanceService {
       const [r] = await tx.$queryRaw<
         Array<{ id: string }>
       >`INSERT INTO governance_requests(kind,requested_by,target_tenant_id,target_university_id,proposal,state,reason) VALUES('GRANT',${actor.userId}::uuid,${p.tenantId}::uuid,${p.authorityId}::uuid,${JSON.stringify({ ...p, proposerGrant: actor.grantId })}::jsonb,'PENDING',${p.reason}) RETURNING id`;
-      await event(tx, actor.userId, 'GRANT_PROPOSE', 'SUCCESS', requestId);
+      await event(tx, actor.userId, 'GRANT_PROPOSE', 'SUCCESS', requestId, {
+        target: p.userId,
+        tenant: p.tenantId ?? undefined,
+        grant: actor.grantId,
+      });
       return r;
     });
   }
@@ -124,7 +128,11 @@ export class GovernanceService {
         await revokeAll(tx, p.userId);
       }
       await tx.$executeRaw`UPDATE governance_requests SET state=${approve ? 'APPROVED' : 'REJECTED'},reviewed_by=${actor.userId}::uuid,reviewed_at=now(),version=version+1,proposal=proposal||jsonb_build_object('reviewReason',${reason}::text) WHERE id=${id}::uuid`;
-      await event(tx, actor.userId, 'GRANT_REVIEW', approve ? 'APPROVED' : 'REJECTED', requestId);
+      await event(tx, actor.userId, 'GRANT_REVIEW', approve ? 'APPROVED' : 'REJECTED', requestId, {
+        target: p.userId,
+        tenant: p.tenantId ?? undefined,
+        grant: actor.grantId,
+      });
     });
   }
 }
