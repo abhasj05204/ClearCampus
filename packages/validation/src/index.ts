@@ -124,7 +124,16 @@ export const authSchemas = {
   change: z.strictObject({ oldPassword: z.string().min(1).max(256), password: authPassword }),
   mfa: z.strictObject({ challenge: authToken, code: authCode }),
   mfaBegin: z.strictObject({ password: z.string().min(1).max(256) }),
-  invite: z.strictObject({ email: authEmail, tenantId: z.uuid() }),
+  invite: z.strictObject({
+    email: authEmail,
+    tenantId: z.uuid(),
+    role: z.enum(['HOD', 'COORDINATOR', 'FACULTY', 'STUDENT']).default('STUDENT'),
+    ttlMinutes: z.number().int().min(15).max(10080).default(1440),
+  }),
+  invitationList: z.strictObject({
+    limit: z.coerce.number().int().min(1).max(100).default(30),
+    after: z.uuid().optional(),
+  }),
   claim: z.strictObject({
     token: authToken,
     name: z.string().trim().min(2).max(120),

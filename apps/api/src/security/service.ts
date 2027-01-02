@@ -274,37 +274,130 @@ export class AuthService {
       return { ...(await newSession(tx, s.user_id, true)), recoveryCodes: codes };
     });
   }
-  async invite(raw: string, grant: string, tenant: string, email: string, requestId: string) {
+  private async insertInvitation(
+    tx: IdentityTx,
+    actor: VerifiedActor,
+    tenant: string,
+    email: string,
+    role: string,
+    ttl: number,
+    requestId: string,
+  ) {
+    const token = await issueAction(tx, null, 'INVITE', ttl, {
+      email,
+      tenant,
+      issuer: actor.userId,
+    });
+    const [inv] = await tx.$queryRaw<
+      Array<{ id: string }>
+    >`INSERT INTO invitations(tenant_id,email,token_hash,requested_role,issued_by,expires_at) VALUES(${tenant}::uuid,${email},${digest(token)},${role},${actor.userId}::uuid,now()+${ttl}*interval '1 minute') RETURNING id`;
+    await event(tx, actor.userId, 'INVITE_CREATE', 'SUCCESS', requestId, {
+      target: inv!.id,
+      tenant,
+      grant: actor.grantId,
+    });
+    return { id: inv!.id, token, to: email, purpose: 'INVITE' as const };
+  }
+  async invite(
+    raw: string,
+    grant: string,
+    tenant: string,
+    email: string,
+    role: string,
+    ttl: number,
+    requestId: string,
+  ) {
+    await this.limit('invite:' + grant, 20, 3600);
     const invitation = await this.db.transaction(async (tx) => {
       const { actor } = await this.requireActor(tx, raw, grant, 'identity.grant');
       if (actor.role !== 'COLLEGE_ADMIN' || actor.scope.tenantId !== tenant) throw forbidden();
-      const id = await issueAction(tx, null, 'INVITE', 1440, {
-        email,
-        tenant,
-        issuer: actor.userId,
-      });
-      await tx.$executeRaw`INSERT INTO invitations(tenant_id,email,token_hash,requested_role,issued_by,expires_at) VALUES(${tenant}::uuid,${email},${digest(id)},'STUDENT',${actor.userId}::uuid,now()+interval '1 day')`;
-      await event(tx, actor.userId, 'INVITE_CREATE', 'SUCCESS', requestId);
-      return id;
+      return this.insertInvitation(tx, actor, tenant, email, role, ttl, requestId);
     });
-    await this.mail.send({ to: email, purpose: 'INVITE', token: invitation });
+    await this.mail.send(invitation);
+    return { id: invitation.id };
+  }
+  async listInvitations(raw: string, grant: string, limit: number, after?: string) {
+    return this.db.transaction(async (tx) => {
+      const { actor } = await this.requireActor(tx, raw, grant, 'identity.grant');
+      if (actor.role !== 'COLLEGE_ADMIN' || !actor.scope.tenantId) throw forbidden();
+      return tx.$queryRaw`SELECT id,email,requested_role,expires_at,claimed_at,revoked_at FROM invitations WHERE tenant_id=${actor.scope.tenantId}::uuid AND (${after ?? null}::uuid IS NULL OR id>${after ?? null}::uuid) ORDER BY id LIMIT ${limit}`;
+    });
+  }
+  async cancelInvitation(
+    raw: string,
+    grant: string,
+    id: string,
+    renew: boolean,
+    requestId: string,
+  ) {
+    await this.limit('invite-change:' + grant, 20, 3600);
+    const message = await this.db.transaction(async (tx) => {
+      const { actor } = await this.requireActor(tx, raw, grant, 'identity.grant');
+      if (actor.role !== 'COLLEGE_ADMIN' || !actor.scope.tenantId) throw forbidden();
+      const [inv] = await tx.$queryRaw<
+        Array<{ email: string; requested_role: string; revoked_at: Date | null }>
+      >`SELECT email,requested_role,revoked_at FROM invitations WHERE id=${id}::uuid AND tenant_id=${actor.scope.tenantId}::uuid AND claimed_at IS NULL FOR UPDATE`;
+      if (!inv || inv.revoked_at) throw new HttpError(404, 'NOT_FOUND', 'Invitation unavailable');
+      await tx.$executeRaw`UPDATE invitations SET revoked_at=now() WHERE id=${id}::uuid`;
+      await event(tx, actor.userId, 'INVITE_CANCEL', 'SUCCESS', requestId, {
+        target: id,
+        tenant: actor.scope.tenantId,
+        grant: actor.grantId,
+      });
+      return renew
+        ? this.insertInvitation(
+            tx,
+            actor,
+            actor.scope.tenantId,
+            inv.email,
+            inv.requested_role,
+            1440,
+            requestId,
+          )
+        : null;
+    });
+    if (message) await this.mail.send(message);
+    return { ok: true, ...(message ? { id: message.id } : {}) };
+  }
+  private async claimInvitation(tx: IdentityTx, raw: string) {
+    const a = await consumeAction(tx, raw, 'INVITE');
+    if (!a || typeof a.payload.email !== 'string' || typeof a.payload.tenant !== 'string')
+      throw denied();
+    const [inv] = await tx.$queryRaw<
+      Array<{ id: string; email: string; tenant_id: string }>
+    >`SELECT i.id,i.email,i.tenant_id FROM invitations i JOIN tenants t ON t.id=i.tenant_id AND t.state='ACTIVE' WHERE i.token_hash=${digest(raw)} AND i.claimed_at IS NULL AND i.revoked_at IS NULL AND i.expires_at>now() FOR UPDATE OF i`;
+    if (!inv || inv.email !== a.payload.email || inv.tenant_id !== a.payload.tenant) throw denied();
+    return inv;
   }
   async claim(raw: string, name: string, password: string, requestId: string) {
     const hash = await passwordHash(password);
     await this.db.transaction(async (tx) => {
-      const a = await consumeAction(tx, raw, 'INVITE');
-      if (!a || typeof a.payload.email !== 'string' || typeof a.payload.tenant !== 'string')
-        throw denied();
-      const [inv] = await tx.$queryRaw<
-        Array<{ id: string; email: string }>
-      >`SELECT i.id,i.email FROM invitations i JOIN tenants t ON t.id=i.tenant_id AND t.state='ACTIVE' WHERE i.token_hash=${digest(raw)} AND i.claimed_at IS NULL AND i.revoked_at IS NULL AND i.expires_at>now() FOR UPDATE OF i`;
-      if (!inv || inv.email !== a.payload.email) throw denied();
+      const inv = await this.claimInvitation(tx, raw);
+      const [existing] = await tx.$queryRaw<
+        Array<{ id: string }>
+      >`SELECT user_id AS id FROM auth_private.credentials WHERE email=${inv.email}`;
+      if (existing) throw new HttpError(409, 'STATE_CONFLICT', 'Sign in to accept this invitation');
       const id = randomUUID();
       await tx.$executeRaw`INSERT INTO users(id,display_name,email) VALUES(${id}::uuid,${name},${inv.email})`;
       await tx.$executeRaw`INSERT INTO auth_private.credentials(user_id,email,password_hash,verified_at) VALUES(${id}::uuid,${inv.email},${hash},now())`;
       await tx.$executeRaw`INSERT INTO identities(user_id,issuer,subject,email_verified_at) VALUES(${id}::uuid,'clearcampus-local',${id},now())`;
       await tx.$executeRaw`UPDATE invitations SET claimed_by=${id}::uuid,claimed_at=now() WHERE id=${inv.id}::uuid`;
-      await event(tx, id, 'INVITE_CLAIM', 'SUCCESS', requestId);
+      await event(tx, id, 'INVITE_CLAIM', 'SUCCESS', requestId, {
+        target: inv.id,
+        tenant: inv.tenant_id,
+      });
+    });
+  }
+  async claimExisting(sessionToken: string, raw: string, requestId: string) {
+    await this.db.transaction(async (tx) => {
+      const s = await this.session(tx, sessionToken);
+      const inv = await this.claimInvitation(tx, raw);
+      if (inv.email !== s.email) throw denied();
+      await tx.$executeRaw`UPDATE invitations SET claimed_by=${s.user_id}::uuid,claimed_at=now() WHERE id=${inv.id}::uuid`;
+      await event(tx, s.user_id, 'INVITE_CLAIM', 'SUCCESS', requestId, {
+        target: inv.id,
+        tenant: inv.tenant_id,
+      });
     });
   }
   async verifyCsrf(raw: string, provided: string) {

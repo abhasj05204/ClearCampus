@@ -156,8 +156,35 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
   });
   router.post('/invitations', async (req, res) => {
     const b = parse(authSchemas.invite, req.body);
-    await auth().invite(await secure(req), grant(req), b.tenantId, b.email, requestId(res));
-    res.status(202).json({ ok: true });
+    const result = await auth().invite(
+      await secure(req),
+      grant(req),
+      b.tenantId,
+      b.email,
+      b.role,
+      b.ttlMinutes,
+      requestId(res),
+    );
+    res.status(202).json({ ok: true, ...result });
+  });
+  router.get('/invitations', async (req, res) => {
+    const b = parse(authSchemas.invitationList, req.query);
+    res.json({ items: await auth().listInvitations(raw(req), grant(req), b.limit, b.after) });
+  });
+  for (const [path, renew] of [
+    ['/invitations/cancel', false],
+    ['/invitations/reissue', true],
+  ] as const)
+    router.post(path, async (req, res) => {
+      const b = parse(authSchemas.revoke, req.body);
+      res.json(
+        await auth().cancelInvitation(await secure(req), grant(req), b.id, renew, requestId(res)),
+      );
+    });
+  router.post('/invitations/accept', async (req, res) => {
+    const b = parse(authSchemas.token, req.body);
+    await auth().claimExisting(await secure(req), b.token, requestId(res));
+    res.json({ ok: true });
   });
   router.post('/invitations/claim', async (req, res) => {
     const b = parse(authSchemas.claim, req.body);
