@@ -19,6 +19,7 @@ export function loadBundle({
   checksumFile,
   checksumSha,
   archiveSha,
+  archiveFile,
 } = {}) {
   const frozen = !checksumFile;
   const checks = frozen ? pins : JSON.parse(read(checksumFile, checksumSha));
@@ -61,6 +62,7 @@ export function loadBundle({
     ? baseline.research_and_seed_sha256['ClearCampus_Phase1_Research_Package_v1.5.zip']
     : archiveSha;
   if (!/^[a-f0-9]{64}$/.test(archive ?? '')) throw new Error('Explicit archive checksum required');
+  if (!frozen && (!archiveFile || sha256(readFileSync(archiveFile)) !== archive)) throw new Error('Incremental research archive checksum mismatch');
   if (frozen) {
     const zip = resolve(root, 'datasets/v1.5/ClearCampus_Verified_Seed_v1.5.zip');
     if (

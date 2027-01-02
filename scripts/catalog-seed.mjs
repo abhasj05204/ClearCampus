@@ -12,6 +12,7 @@ const {
     'checksum-file': { type: 'string' },
     'checksum-sha': { type: 'string' },
     'archive-sha': { type: 'string' },
+    'archive-file': { type: 'string' },
     actor: { type: 'string' },
     item: { type: 'string' },
     version: { type: 'string' },
@@ -52,6 +53,7 @@ try {
       checksumFile: args['checksum-file'],
       checksumSha: args['checksum-sha'],
       archiveSha: args['archive-sha'],
+      archiveFile: args['archive-file'],
     });
     const report =
       command === 'stage'
