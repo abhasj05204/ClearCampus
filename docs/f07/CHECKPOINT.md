@@ -11,6 +11,16 @@ Baseline: F06 merged main 082e419d3b1aca7bfc159763aa11ce5c163e50f290af90761cc520
 - Auth screens and protected account page, same-origin API proxy and nonce CSP.
 - CI runs F07 native PG test suite and browser integration.
 
+## Latest resumed checkpoint (2027-01-02)
+Remote PR #4: 42 substantive commits at 5ea9791939c50c284569f6f9eadadb7926153cfd327e55551c26a9128c06393a, exact local/remote source tree matched. Draft/unmerged; exact-head CI 53294355902 was in progress at inspection.
+- Added configurable invitation expiry, reissue/cancel/list and existing-account acceptance; encrypted transactional mail outbox with bounded retry and cleanup; session and action account-lock serialization.
+- Verified subject-specific offering read using dedicated tenant-runtime login, including 22 native scope assertions across seven roles, assigned/unassigned subjects, different department, different tenant, multi-role no-union, membership state and missing permission.
+- Added MFA disable with fresh TOTP/password, recent MFA, all privileged grants checked, session/recovery invalidation; published authority delegation gate and sanitized SQLSTATE handling.
+- Latest actual native run: **114 checks passed** (includes 22 scope checks). Browser smoke passed. Full local CI command after web administration and scoped audit changes passed (39 Vitest, production build, typecheck, lint/format). Native post-audit run and expanded verification/password/concurrency/catalog tests pending.
+- Added real API-backed security/admin screens, scoped audit read and authorization-denial events. New UI interactions still need expanded browser coverage.
+- Temporary executor disconnected after final push; recovered local workspace, verified exact remote tree and repaired local remote checkpoint mapping. Temporary logs disappeared, but recorded command outputs and committed tests preserve evidence. The expanded native run is being re-executed from the verified checkpoint.
+- Do not treat this checkpoint as completion. Final contract, test and deployment documentation pending.
+
 ## Actual evidence so far
 - F07 native PostgreSQL test suite: 69 checks PASS (after fixing bootstrap UUID/text PostgreSQL cast). Includes independent role delegation, denied self approval, cross-college invitation rejection, invitation claim/replay, secure session, CSRF, MFA, recovery, reset and audit protections. Includes real authenticated catalog staging/publication (506 rows), independent institutional onboarding, and audit access.
 - F05 regression: 78 checks PASS; migration replay, Prisma schema diff no difference. F06 regression: 46 checks PASS, 506 verified rows unchanged and quarantined data isolated.
