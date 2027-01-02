@@ -1,0 +1,147 @@
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+
+The database cluster will be initialized with this locale configuration:
+  locale provider:   libc
+  LC_COLLATE:  C.UTF-8
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: en_US.utf8
+  LC_MONETARY: C.UTF-8
+  LC_NUMERIC:  C.UTF-8
+  LC_TIME:     C.UTF-8
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/cc-f04-pg-U6rhQO/cluster ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ...
+100
+selecting default "shared_buffers" ...
+128MB
+selecting default time zone ...
+Asia/Kolkata
+creating configuration files ...
+ok
+running bootstrap script ...
+ok
+
+performing post-bootstrap initialization ...
+ok
+syncing data to disk ...
+ok
+
+Success. You can now start the database server using:
+
+    '<validation-workspace>/pg-runtime/node_modules/@embedded-postgres/linux-x64/native/bin/pg_ctl' -D /tmp/cc-f04-pg-U6rhQO/cluster -l logfile start
+
+
+2027-01-01 21:27:08.145 IST [34] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+
+2027-01-01 21:27:08.145 IST [34] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+
+2027-01-01 21:27:08.151 IST [37] LOG:  database system was shut down at 2027-01-01 21:27:08 IST
+
+2027-01-01 21:27:08.196 IST [34] LOG:  database system is ready to accept connections
+
+TCP_POSTGRES_EVIDENCE {"version":"PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit","user_tables":0}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 test:db
+> npm run build:packages && node scripts/db-smoke.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 build:packages
+> node scripts/run-tool.mjs turbo run build --filter=./packages/*
+
+
+   • turbo 2.11.19
+   • Packages in scope: @clearcampus/config, @clearcampus/database, @clearcampus/types, @clearcampus/ui, @clearcampus/validation
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@clearcampus/ui:build: cache miss, executing 08737dd33f03d3e4
+@clearcampus/database:build: cache bypass, force executing 3d070c26c5306ff1
+@clearcampus/types:build: cache miss, executing edf8fed072f18e74
+@clearcampus/types:build:
+@clearcampus/types:build: > @clearcampus/types@0.4.0 build
+@clearcampus/types:build: > tsc -p tsconfig.json
+@clearcampus/types:build:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 build
+@clearcampus/database:build: > npm run generate && tsc -p tsconfig.json
+@clearcampus/database:build:
+@clearcampus/ui:build:
+@clearcampus/ui:build: > @clearcampus/ui@0.4.0 build
+@clearcampus/ui:build: > tsc -p tsconfig.json
+@clearcampus/ui:build:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 generate
+@clearcampus/database:build: > node ../../scripts/run-tool.mjs prisma generate --no-hints --schema prisma/schema.prisma
+@clearcampus/database:build:
+@clearcampus/database:build: Loaded Prisma config from prisma.config.ts.
+@clearcampus/database:build:
+@clearcampus/validation:build: cache miss, executing 9e7d3e8e2e1fbe5a
+@clearcampus/database:build: Prisma schema loaded from prisma/schema.prisma.
+@clearcampus/database:build:
+@clearcampus/database:build: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 38ms
+@clearcampus/database:build:
+@clearcampus/validation:build:
+@clearcampus/validation:build: > @clearcampus/validation@0.4.0 build
+@clearcampus/validation:build: > tsc -p tsconfig.json
+@clearcampus/validation:build:
+
+ Tasks:    4 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    6.714s
+
+PASS: real PostgreSQL TCP connection and Prisma SELECT 1
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 test:http
+> node scripts/http-smoke.mjs
+
+PASS: built Next.js frontend served HTML and same-origin status proxy reached real Express API; database=connected
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 test:e2e
+> playwright test
+
+[WebServer] (node:332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:354) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/foundation.spec.ts:2:1 › web renders real API readiness through same-origin route (1.3s)
+  ✓  2 tests/e2e/foundation.spec.ts:16:1 › theme toggle persists and mobile navigation works (2.1s)
+
+  2 passed (10.8s)
+POST_TEST_TABLES {"user_tables":0}
+2027-01-01 21:27:35.250 IST [34] LOG:  received fast shutdown request
+2027-01-01 21:27:35.250 IST [34] LOG:  aborting any active transactions
+
+2027-01-01 21:27:35.252 IST [34] LOG:  background worker "logical replication launcher" (PID 40) exited with exit code 1
+
+2027-01-01 21:27:35.254 IST [35] LOG:  shutting down
+
+2027-01-01 21:27:35.254 IST [35] LOG:  checkpoint starting: shutdown immediate
+
+2027-01-01 21:27:35.254 IST [35] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1508E88, redo lsn=0/1508E88
+
+2027-01-01 21:27:35.259 IST [34] LOG:  database system is shut down

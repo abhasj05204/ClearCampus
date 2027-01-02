@@ -1,0 +1,182 @@
+[
+  {
+    "id": "edfd2de3-5860-564b-8de2-585116269a1a",
+    "code": "BTech",
+    "name": "Bachelor of Technology",
+    "degree_level": "UG",
+    "typical_years": 4,
+    "typical_term_system": "SEMESTER",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "d50d20a2-a054-5b08-a7d9-46ff49b6b8a9",
+    "code": "MTech",
+    "name": "Master of Technology",
+    "degree_level": "PG",
+    "typical_years": 2,
+    "typical_term_system": "SEMESTER",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "614d134c-4337-57a2-a1d0-cca000688d97",
+    "code": "Diploma",
+    "name": "Diploma",
+    "degree_level": "DIPLOMA",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "88e1e550-0b2a-552e-b9fc-f501bf89a56a",
+    "code": "MBA",
+    "name": "Master of Business Administration",
+    "degree_level": "PG",
+    "typical_years": 2,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "d9920c28-5994-524d-a9e2-dcf52dbc5f3e",
+    "code": "BBA",
+    "name": "Bachelor of Business Administration",
+    "degree_level": "UG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "aa1e6eda-6d70-508d-a6d1-8ef2096865a4",
+    "code": "BCA",
+    "name": "Bachelor of Computer Applications",
+    "degree_level": "UG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "92802192-6cc5-5fa3-97bd-34356abf98c8",
+    "code": "MCA",
+    "name": "Master of Computer Applications",
+    "degree_level": "PG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "e6931b13-b306-5532-a2b9-0de17c2992c9",
+    "code": "BSc",
+    "name": "Bachelor of Science",
+    "degree_level": "UG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "d01b45b2-0015-5040-b8de-e7aa1efed3e3",
+    "code": "MSc",
+    "name": "Master of Science",
+    "degree_level": "PG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "695717ab-775f-5179-a892-0230f7cbd031",
+    "code": "BCom",
+    "name": "Bachelor of Commerce",
+    "degree_level": "UG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "1f35756b-41a6-5782-8e0e-098c1e3ecaf0",
+    "code": "BS",
+    "name": "Bachelor of Science (BS)",
+    "degree_level": "UG",
+    "typical_years": 4,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "b1477451-452c-5f34-88a9-12794a31a9a7",
+    "code": "BDes",
+    "name": "Bachelor of Design",
+    "degree_level": "UG",
+    "typical_years": 4,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "4634ea9f-f06b-5a7c-950f-776e090fec7a",
+    "code": "MS Research",
+    "name": "Master of Science (Research)",
+    "degree_level": "PG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "74bb3562-2a51-5262-960b-9d3b61322327",
+    "code": "BTech+MTech",
+    "name": "Integrated BTech and MTech",
+    "degree_level": "DUAL",
+    "typical_years": 5,
+    "typical_term_system": "SEMESTER",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "2985f2ca-13ed-5497-bb25-087a7bda4513",
+    "code": "MBA Tech",
+    "name": "Integrated MBA Tech",
+    "degree_level": "DUAL",
+    "typical_years": 5,
+    "typical_term_system": "SEMESTER",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "0acc8f3a-7698-5e7e-8683-d2631250afb8",
+    "code": "Integrated MCA",
+    "name": "Integrated MCA",
+    "degree_level": "DUAL",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "3cb4dd44-53ac-525a-a68f-1b8cd302d4ea",
+    "code": "PG Diploma",
+    "name": "Postgraduate Diploma",
+    "degree_level": "PG",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "dc8704d6-bc0f-5fc0-b680-a2e968035322",
+    "code": "BSc+MSc",
+    "name": "Integrated BSc and MSc",
+    "degree_level": "DUAL",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "8eb57dee-22e3-5780-af43-79bfdc1cbf71",
+    "code": "BCA+MCA",
+    "name": "Integrated BCA and MCA",
+    "degree_level": "DUAL",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  },
+  {
+    "id": "41c19524-fc17-59cc-ba47-f54c94e5bc26",
+    "code": "BBA+MBA",
+    "name": "Integrated BBA and MBA",
+    "degree_level": "DUAL",
+    "typical_years": null,
+    "typical_term_system": "UNSPECIFIED",
+    "remarks": "Taxonomy/default only; actual duration and cohort regulations require institution confirmation."
+  }
+]

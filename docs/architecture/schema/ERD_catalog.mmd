@@ -1,0 +1,91 @@
+erDiagram
+  COURSES {
+    uuid id PK
+  }
+  DATA_SOURCES {
+    uuid id PK
+  }
+  SPECIALIZATIONS {
+    uuid id PK
+  }
+  STATES {
+    uuid id PK
+  }
+  COLLEGE_GROUPS {
+    uuid id PK
+    uuid source_id FK
+  }
+  DISTRICTS {
+    uuid id PK
+    uuid state_id FK
+  }
+  COLLEGES {
+    uuid id PK
+    uuid group_id FK
+    uuid district_id FK
+    uuid source_id FK
+    uuid establishment_address_source_id FK
+    uuid dte_identity_source_id FK
+  }
+  UNIVERSITIES {
+    uuid id PK
+    uuid district_id FK
+    uuid source_id FK
+    uuid recognition_source_id FK
+  }
+  COLLEGE_AFFILIATIONS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    uuid source_id FK
+  }
+  DEPARTMENTS {
+    uuid id PK
+    uuid college_id FK
+    uuid source_id FK
+  }
+  INSTITUTION_RELATIONSHIPS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    uuid parent_college_id FK
+    uuid source_id FK
+  }
+  COLLEGE_PROGRAMS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    uuid affiliation_id FK
+    uuid course_id FK
+    uuid department_id FK
+    uuid specialization_id FK
+    uuid source_id FK
+  }
+  DATA_SOURCES ||--o{ COLLEGE_GROUPS : "source_id"
+  STATES ||--o{ DISTRICTS : "state_id"
+  COLLEGE_GROUPS o|--o{ COLLEGES : "group_id"
+  DISTRICTS ||--o{ COLLEGES : "district_id"
+  DATA_SOURCES ||--o{ COLLEGES : "source_id"
+  DATA_SOURCES o|--o{ COLLEGES : "establishment_address_source_id"
+  DATA_SOURCES o|--o{ COLLEGES : "dte_identity_source_id"
+  DISTRICTS ||--o{ UNIVERSITIES : "district_id"
+  DATA_SOURCES ||--o{ UNIVERSITIES : "source_id"
+  DATA_SOURCES ||--o{ UNIVERSITIES : "recognition_source_id"
+  COLLEGES ||--o{ COLLEGE_AFFILIATIONS : "college_id"
+  UNIVERSITIES ||--o{ COLLEGE_AFFILIATIONS : "university_id"
+  DATA_SOURCES ||--o{ COLLEGE_AFFILIATIONS : "source_id"
+  COLLEGES ||--o{ DEPARTMENTS : "college_id"
+  DATA_SOURCES ||--o{ DEPARTMENTS : "source_id"
+  COLLEGES ||--o{ INSTITUTION_RELATIONSHIPS : "college_id"
+  UNIVERSITIES ||--o{ INSTITUTION_RELATIONSHIPS : "university_id"
+  COLLEGES o|--o{ INSTITUTION_RELATIONSHIPS : "parent_college_id"
+  DATA_SOURCES ||--o{ INSTITUTION_RELATIONSHIPS : "source_id"
+  COLLEGES ||--o{ COLLEGE_PROGRAMS : "college_id"
+  UNIVERSITIES o|--o{ COLLEGE_PROGRAMS : "university_id"
+  COLLEGE_AFFILIATIONS o|--o{ COLLEGE_PROGRAMS : "affiliation_id"
+  COURSES ||--o{ COLLEGE_PROGRAMS : "course_id"
+  DEPARTMENTS o|--o{ COLLEGE_PROGRAMS : "department_id"
+  SPECIALIZATIONS o|--o{ COLLEGE_PROGRAMS : "specialization_id"
+  DATA_SOURCES ||--o{ COLLEGE_PROGRAMS : "source_id"
+  COLLEGE_AFFILIATIONS o|--o{ COLLEGE_PROGRAMS : "affiliation_id/college_id/university_id"
+  DEPARTMENTS o|--o{ COLLEGE_PROGRAMS : "department_id/college_id"

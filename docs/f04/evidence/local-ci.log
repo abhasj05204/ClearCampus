@@ -1,0 +1,237 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 ci
+> npm run test:baseline && npm run build && npm run typecheck && npm run lint && npm run format:check && npm run test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 test:baseline
+> node scripts/verify-baseline.mjs
+
+PASS: 3 frozen archive hashes; 506 strict rows / 12 tables; review partitions; 133 original V2 files byte-identical.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 build
+> node scripts/run-tool.mjs turbo run build
+
+
+   • turbo 2.11.19
+   • Packages in scope: @clearcampus/api, @clearcampus/config, @clearcampus/database, @clearcampus/types, @clearcampus/ui, @clearcampus/validation, @clearcampus/web
+   • Running build in 7 packages
+   • Remote caching disabled
+
+@clearcampus/database:build: cache bypass, force executing 05360d4d7e2a577e
+@clearcampus/types:build: cache hit, replaying logs 59ac1ce0e65e9352
+@clearcampus/types:build:
+@clearcampus/types:build: > @clearcampus/types@0.4.0 build
+@clearcampus/types:build: > tsc -p tsconfig.json
+@clearcampus/types:build:
+@clearcampus/ui:build: cache hit, replaying logs 71f95f7a9204d7b2
+@clearcampus/ui:build:
+@clearcampus/ui:build: > @clearcampus/ui@0.4.0 build
+@clearcampus/ui:build: > tsc -p tsconfig.json
+@clearcampus/ui:build:
+@clearcampus/validation:build: cache miss, executing 3074382b1d65934a
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 build
+@clearcampus/database:build: > npm run generate && tsc -p tsconfig.json
+@clearcampus/database:build:
+@clearcampus/validation:build:
+@clearcampus/validation:build: > @clearcampus/validation@0.4.0 build
+@clearcampus/validation:build: > tsc -p tsconfig.json
+@clearcampus/validation:build:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 generate
+@clearcampus/database:build: > node ../../scripts/run-tool.mjs prisma generate --no-hints --schema prisma/schema.prisma
+@clearcampus/database:build:
+@clearcampus/database:build: Loaded Prisma config from prisma.config.ts.
+@clearcampus/database:build:
+@clearcampus/database:build: Prisma schema loaded from prisma/schema.prisma.
+@clearcampus/database:build:
+@clearcampus/database:build: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 76ms
+@clearcampus/database:build:
+@clearcampus/web:build: cache miss, executing 399681e2c6295a0d
+@clearcampus/web:build:
+@clearcampus/web:build: > @clearcampus/web@0.4.0 build
+@clearcampus/web:build: > node ../../scripts/run-tool.mjs next build
+@clearcampus/web:build:
+@clearcampus/web:build: ▲ Next.js 16.5.3 (Turbopack)
+@clearcampus/web:build: ✓ Running next.config.ts took 332ms
+@clearcampus/web:build:
+@clearcampus/web:build:   Creating an optimized production build ...
+@clearcampus/api:build: cache miss, executing 59ffda9d85ce7b43
+@clearcampus/api:build:
+@clearcampus/api:build: > @clearcampus/api@0.4.0 build
+@clearcampus/api:build: > tsc -p tsconfig.json
+@clearcampus/api:build:
+@clearcampus/web:build: ✓ Compiled successfully in 1234ms
+@clearcampus/web:build:   Running TypeScript ...
+@clearcampus/web:build:   Finished TypeScript in 4.0s ...
+@clearcampus/web:build:   Collecting page data using 5 workers ...
+@clearcampus/web:build:   Generating static pages using 5 workers (0/3) ...
+@clearcampus/web:build: ✓ Generating static pages using 5 workers (3/3) in 260ms
+@clearcampus/web:build:   Finalizing page optimization ...
+@clearcampus/web:build:
+@clearcampus/web:build: Route (app)
+@clearcampus/web:build: ┌ ○ /
+@clearcampus/web:build: ├ ○ /_not-found
+@clearcampus/web:build: └ ƒ /api/status
+@clearcampus/web:build:
+@clearcampus/web:build:
+@clearcampus/web:build: ○  (Static)   prerendered as static content
+@clearcampus/web:build: ƒ  (Dynamic)  server-rendered on demand
+@clearcampus/web:build:
+
+ Tasks:    6 successful, 6 total
+Cached:    2 cached, 6 total
+  Time:    12.921s
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 typecheck
+> node scripts/run-tool.mjs turbo run typecheck
+
+
+   • turbo 2.11.19
+   • Packages in scope: @clearcampus/api, @clearcampus/config, @clearcampus/database, @clearcampus/types, @clearcampus/ui, @clearcampus/validation, @clearcampus/web
+   • Running typecheck in 7 packages
+   • Remote caching disabled
+
+@clearcampus/database:build: cache bypass, force executing 05360d4d7e2a577e
+@clearcampus/ui:typecheck: cache hit, replaying logs b86426d8df1ca488
+@clearcampus/types:build: cache hit, replaying logs 59ac1ce0e65e9352
+@clearcampus/types:build:
+@clearcampus/types:build: > @clearcampus/types@0.4.0 build
+@clearcampus/types:build: > tsc -p tsconfig.json
+@clearcampus/types:build:
+@clearcampus/ui:typecheck:
+@clearcampus/ui:typecheck: > @clearcampus/ui@0.4.0 typecheck
+@clearcampus/ui:typecheck: > tsc -p tsconfig.json --noEmit
+@clearcampus/ui:typecheck:
+@clearcampus/ui:build: cache hit, replaying logs 71f95f7a9204d7b2
+@clearcampus/ui:build:
+@clearcampus/ui:build: > @clearcampus/ui@0.4.0 build
+@clearcampus/ui:build: > tsc -p tsconfig.json
+@clearcampus/ui:build:
+@clearcampus/database:typecheck: cache miss, executing 355d73133706808f
+@clearcampus/validation:typecheck: cache miss, executing ed4843499625adcf
+@clearcampus/types:typecheck: cache hit, replaying logs 293e23ed1e544908
+@clearcampus/validation:build: cache hit, replaying logs 3074382b1d65934a
+@clearcampus/validation:build:
+@clearcampus/validation:build: > @clearcampus/validation@0.4.0 build
+@clearcampus/validation:build: > tsc -p tsconfig.json
+@clearcampus/validation:build:
+@clearcampus/types:typecheck:
+@clearcampus/types:typecheck: > @clearcampus/types@0.4.0 typecheck
+@clearcampus/types:typecheck: > tsc -p tsconfig.json --noEmit
+@clearcampus/types:typecheck:
+@clearcampus/web:typecheck: cache miss, executing 3aa9be0947ae005f
+@clearcampus/validation:typecheck:
+@clearcampus/validation:typecheck: > @clearcampus/validation@0.4.0 typecheck
+@clearcampus/validation:typecheck: > tsc -p tsconfig.json --noEmit
+@clearcampus/validation:typecheck:
+@clearcampus/web:typecheck:
+@clearcampus/web:typecheck: > @clearcampus/web@0.4.0 typecheck
+@clearcampus/web:typecheck: > node ../../scripts/run-tool.mjs next typegen && tsc --noEmit
+@clearcampus/web:typecheck:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 build
+@clearcampus/database:build: > npm run generate && tsc -p tsconfig.json
+@clearcampus/database:build:
+@clearcampus/database:typecheck:
+@clearcampus/database:typecheck: > @clearcampus/database@0.4.0 typecheck
+@clearcampus/database:typecheck: > tsc -p tsconfig.json --noEmit
+@clearcampus/database:typecheck:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 generate
+@clearcampus/database:build: > node ../../scripts/run-tool.mjs prisma generate --no-hints --schema prisma/schema.prisma
+@clearcampus/database:build:
+@clearcampus/web:typecheck: Generating route types...
+@clearcampus/web:typecheck: ✓ Types generated successfully
+@clearcampus/database:build: Loaded Prisma config from prisma.config.ts.
+@clearcampus/database:build:
+@clearcampus/database:build: Prisma schema loaded from prisma/schema.prisma.
+@clearcampus/database:build:
+@clearcampus/database:build: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 50ms
+@clearcampus/database:build:
+@clearcampus/api:typecheck: cache miss, executing 30e4e6e3e8d2abaf
+@clearcampus/api:typecheck:
+@clearcampus/api:typecheck: > @clearcampus/api@0.4.0 typecheck
+@clearcampus/api:typecheck: > tsc -p tsconfig.json --noEmit
+@clearcampus/api:typecheck:
+
+ Tasks:    10 successful, 10 total
+Cached:    5 cached, 10 total
+  Time:    9.248s
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 lint
+> eslint apps packages scripts tests --max-warnings 0
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 format:check
+> prettier --check apps packages scripts tests .github/workflows package.json turbo.json compose.yaml eslint.config.mjs vitest.config.ts playwright.config.ts
+
+Checking formatting...
+All matched files use Prettier code style!
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 test
+> npm run build:packages && vitest run
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clearcampus@0.4.0 build:packages
+> node scripts/run-tool.mjs turbo run build --filter=./packages/*
+
+
+   • turbo 2.11.19
+   • Packages in scope: @clearcampus/config, @clearcampus/database, @clearcampus/types, @clearcampus/ui, @clearcampus/validation
+   • Running build in 5 packages
+   • Remote caching disabled
+
+@clearcampus/ui:build: cache hit, replaying logs 71f95f7a9204d7b2
+@clearcampus/types:build: cache hit, replaying logs 59ac1ce0e65e9352
+@clearcampus/ui:build:
+@clearcampus/ui:build: > @clearcampus/ui@0.4.0 build
+@clearcampus/ui:build: > tsc -p tsconfig.json
+@clearcampus/ui:build:
+@clearcampus/types:build:
+@clearcampus/types:build: > @clearcampus/types@0.4.0 build
+@clearcampus/types:build: > tsc -p tsconfig.json
+@clearcampus/types:build:
+@clearcampus/database:build: cache bypass, force executing 05360d4d7e2a577e
+@clearcampus/validation:build: cache hit, replaying logs 3074382b1d65934a
+@clearcampus/validation:build:
+@clearcampus/validation:build: > @clearcampus/validation@0.4.0 build
+@clearcampus/validation:build: > tsc -p tsconfig.json
+@clearcampus/validation:build:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 build
+@clearcampus/database:build: > npm run generate && tsc -p tsconfig.json
+@clearcampus/database:build:
+@clearcampus/database:build:
+@clearcampus/database:build: > @clearcampus/database@0.4.0 generate
+@clearcampus/database:build: > node ../../scripts/run-tool.mjs prisma generate --no-hints --schema prisma/schema.prisma
+@clearcampus/database:build:
+@clearcampus/database:build: Loaded Prisma config from prisma.config.ts.
+@clearcampus/database:build:
+@clearcampus/database:build: Prisma schema loaded from prisma/schema.prisma.
+@clearcampus/database:build:
+@clearcampus/database:build: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 57ms
+@clearcampus/database:build:
+
+ Tasks:    4 successful, 4 total
+Cached:    3 cached, 4 total
+  Time:    5.603s
+
+
+ RUN  v5.1.2 <repository>
+
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  21:23:58
+   Duration  1.35s (import 47%, transform 32%, tests 19%, worker 2%)

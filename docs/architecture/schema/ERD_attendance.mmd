@@ -1,0 +1,93 @@
+erDiagram
+  ATTENDANCE_POLICIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    uuid created_by FK
+    uuid approved_by FK
+  }
+  ATTENDANCE_REGISTERS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid policy_id FK
+    uuid closed_by FK
+  }
+  ATTENDANCE_PERIODS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid register_id FK
+    uuid subject_offering_id FK
+  }
+  ATTENDANCE_ENTRIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid period_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    uuid recorded_by FK
+    uuid correction_id FK
+  }
+  CORRECTION_REQUESTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attendance_entry_id FK
+    uuid mark_entry_id FK
+    uuid case_id FK
+    uuid member_id FK
+    uuid requested_by FK
+    uuid reviewed_by FK
+  }
+  PROGRAM_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid catalog_program_id FK
+    uuid department_id FK
+    uuid confirmed_by FK
+  }
+  SUBJECT_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid section_enrollment_id FK
+    uuid section_id FK
+  }
+  SUBJECT_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    uuid mapping_id FK
+    uuid curriculum_subject_id FK
+  }
+  TENANTS {
+    uuid id PK
+    uuid activated_by FK
+  }
+  USERS {
+    uuid id PK
+  }
+  TENANTS ||--o{ ATTENDANCE_POLICIES : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ ATTENDANCE_POLICIES : "tenant_id/program_id"
+  USERS ||--o{ ATTENDANCE_POLICIES : "created_by"
+  USERS o|--o{ ATTENDANCE_POLICIES : "approved_by"
+  TENANTS ||--o{ ATTENDANCE_REGISTERS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o| ATTENDANCE_REGISTERS : "tenant_id/subject_offering_id"
+  ATTENDANCE_POLICIES ||--o{ ATTENDANCE_REGISTERS : "tenant_id/policy_id"
+  USERS o|--o{ ATTENDANCE_REGISTERS : "closed_by"
+  TENANTS ||--o{ ATTENDANCE_PERIODS : "tenant_id"
+  ATTENDANCE_REGISTERS ||--o{ ATTENDANCE_PERIODS : "tenant_id/register_id/subject_offering_id"
+  TENANTS ||--o{ ATTENDANCE_ENTRIES : "tenant_id"
+  ATTENDANCE_PERIODS ||--o{ ATTENDANCE_ENTRIES : "tenant_id/period_id/subject_offering_id"
+  SUBJECT_ENROLLMENTS ||--o{ ATTENDANCE_ENTRIES : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ ATTENDANCE_ENTRIES : "recorded_by"
+  CORRECTION_REQUESTS o|--o{ ATTENDANCE_ENTRIES : "tenant_id/correction_id"
+  TENANTS ||--o{ CORRECTION_REQUESTS : "tenant_id"
+  ATTENDANCE_ENTRIES o|--o{ CORRECTION_REQUESTS : "tenant_id/attendance_entry_id"
+  USERS ||--o{ CORRECTION_REQUESTS : "requested_by"
+  USERS o|--o{ CORRECTION_REQUESTS : "reviewed_by"
+  TENANTS ||--o{ PROGRAM_OFFERINGS : "tenant_id"
+  USERS ||--o{ PROGRAM_OFFERINGS : "confirmed_by"
+  TENANTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/subject_offering_id/section_id"
+  TENANTS ||--o{ SUBJECT_OFFERINGS : "tenant_id"
+  USERS o|--o{ TENANTS : "activated_by"

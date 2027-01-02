@@ -1,0 +1,22 @@
+{
+  "tables": 86,
+  "columns": 758,
+  "foreign_keys": 246,
+  "unique_constraints": 145,
+  "checks": 169,
+  "indexes_nonunique": 165,
+  "partial_unique_indexes": 4,
+  "tenant_rls_tables": 55,
+  "groups": {
+    "catalog": 12,
+    "governance": 4,
+    "identity": 14,
+    "academic": 20,
+    "attendance": 4,
+    "marks": 3,
+    "coursework": 8,
+    "clearance": 9,
+    "operations": 10,
+    "migration": 2
+  }
+}

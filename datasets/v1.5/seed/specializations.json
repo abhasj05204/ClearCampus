@@ -1,0 +1,578 @@
+[
+  {
+    "id": "b631d019-f33f-5fbb-b5bc-d43ee97361d3",
+    "name": "Computer Science and Engineering",
+    "normalized_name": "computer science and engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "0d058303-ba16-5d73-a14d-0aa934f34b92",
+    "name": "Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+    "normalized_name": "computer science and engineering (artificial intelligence and machine learning)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "24db73c0-b99c-54f0-9cc7-28ea24e3e773",
+    "name": "Computer Science and Engineering (Data Science)",
+    "normalized_name": "computer science and engineering (data science)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "5e4b9a64-5369-56a2-a9ec-48ebaffdbca7",
+    "name": "Information Technology",
+    "normalized_name": "information technology",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "4ced934f-568b-55ec-a38f-3b2a95403aa5",
+    "name": "Computer Science and Information Technology",
+    "normalized_name": "computer science and information technology",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "efc864f4-78e7-56ca-af64-992a8158afc3",
+    "name": "Computer Science and Engineering (Cyber Security)",
+    "normalized_name": "computer science and engineering (cyber security)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "c84c7e1e-da4c-51bb-a2d1-3861da00dbad",
+    "name": "Computer Science and Engineering (Indian Language)",
+    "normalized_name": "computer science and engineering (indian language)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "0df6e040-c3c0-5069-af40-d3c1e6f18108",
+    "name": "Electronics and Communication Engineering",
+    "normalized_name": "electronics and communication engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "e2c70446-e90d-5235-a079-5814cb233e11",
+    "name": "Electronics Engineering (VLSI Design and Technology)",
+    "normalized_name": "electronics engineering (vlsi design and technology)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "4fe2220f-72be-5e4a-9dea-812a759e4738",
+    "name": "Electronics and Communication Engineering (Advanced Communication Technology)",
+    "normalized_name": "electronics and communication engineering (advanced communication technology)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "57069c6b-72df-55a8-a5e1-560770f9e735",
+    "name": "Civil Engineering",
+    "normalized_name": "civil engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "657ae2a6-a457-520b-9c0b-2c8c064b08f9",
+    "name": "Mechanical Engineering",
+    "normalized_name": "mechanical engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "6aca035f-dd80-5759-a9ac-c909e1ecf5f9",
+    "name": "Artificial Intelligence and Data Science",
+    "normalized_name": "artificial intelligence and data science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "8aae8941-5bca-555b-adb0-0255f0c070a6",
+    "name": "Internet of Things",
+    "normalized_name": "internet of things",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "5e8db157-18d4-5d5a-92ed-d7362aa87c12",
+    "name": "Computer Science",
+    "normalized_name": "computer science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "ead3bbf6-0b37-5142-b39e-5712ae0ac3c7",
+    "name": "Computer Applications",
+    "normalized_name": "computer applications",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "eec00e0e-b057-55fe-8292-e99bee09a044",
+    "name": "Biotechnology",
+    "normalized_name": "biotechnology",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "a97605c8-fd34-5b01-8400-b0244b1317db",
+    "name": "Biomedical Engineering",
+    "normalized_name": "biomedical engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "4dfee739-dba4-5962-8391-788b5ce18537",
+    "name": "Electrical Engineering",
+    "normalized_name": "electrical engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "4c9e449c-40e3-53b4-ad3a-d563f16f36d6",
+    "name": "Electronics and Telecommunication Engineering",
+    "normalized_name": "electronics and telecommunication engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "83f57593-74b2-5697-9ccd-2742ad230d3f",
+    "name": "Industrial and Production Engineering",
+    "normalized_name": "industrial and production engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "8ee26fa6-6655-5a52-b2ed-42a9fe6de896",
+    "name": "Computer Engineering",
+    "normalized_name": "computer engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "5f822dac-83d4-5722-bd76-55a3574eb134",
+    "name": "Structural Engineering",
+    "normalized_name": "structural engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "e47ccb9f-2951-58b7-ba27-4c8faa8f120c",
+    "name": "Electrical and Electronics Engineering",
+    "normalized_name": "electrical and electronics engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "9f86ff76-8bcb-5682-9c39-6503a0621dc1",
+    "name": "Electronics (IoT and Automation)",
+    "normalized_name": "electronics (iot and automation)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "2ae281c4-667b-5342-b1b2-3b223a66435a",
+    "name": "Computer Engineering (Software Engineering)",
+    "normalized_name": "computer engineering (software engineering)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "d518267c-e8bd-50f8-b262-e10e53682a63",
+    "name": "Computer Science and Engineering (IoT and Cyber Security including Blockchain)",
+    "normalized_name": "computer science and engineering (iot and cyber security including blockchain)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "c16cf32f-1f4e-5491-942b-b6d5eb2dc5e3",
+    "name": "Fire Technology and Safety Engineering",
+    "normalized_name": "fire technology and safety engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "7119476a-0379-5a7a-9b89-d005f0b164a3",
+    "name": "Chemical Engineering",
+    "normalized_name": "chemical engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "0baa4c4b-a78c-55c2-9463-ff0f7293ba57",
+    "name": "Civil Engineering (Working professional)",
+    "normalized_name": "civil engineering (working professional)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "04750eda-a127-5155-945d-f49e37a0a9c3",
+    "name": "Mechanical Engineering (Working professional)",
+    "normalized_name": "mechanical engineering (working professional)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "aa85a6ba-0c19-53b6-8e3a-43dfd23f4de5",
+    "name": "Artificial Intelligence and Machine Learning",
+    "normalized_name": "artificial intelligence and machine learning",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "00b468a5-8b6a-5baa-8cab-e0393770e444",
+    "name": "Data Science",
+    "normalized_name": "data science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "5640005c-4bb6-5b62-b743-b1ff8d301ec5",
+    "name": "Metallurgical Engineering and Materials Science",
+    "normalized_name": "metallurgical engineering and materials science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "4a212b1d-3eb0-57e9-99ae-e22f29ea430b",
+    "name": "Mathematics and Computing",
+    "normalized_name": "mathematics and computing",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "edf56d40-4d0e-5778-abca-fca7dd0f1c8a",
+    "name": "Engineering Physics",
+    "normalized_name": "engineering physics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "8776d607-887b-5bf0-98d6-26293a0909f6",
+    "name": "Space Science and Engineering",
+    "normalized_name": "space science and engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "9d113fc2-9069-5be1-9eba-98c3a329cf42",
+    "name": "Biomedical Engineering and Data Science",
+    "normalized_name": "biomedical engineering and data science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "43eafd2f-93b6-5a7a-9552-0de41b8eee8f",
+    "name": "Environmental Economics and Sustainable Engineering",
+    "normalized_name": "environmental economics and sustainable engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "6cf3afba-2938-574a-af90-2adbb217cdfa",
+    "name": "Communication and Signal Processing",
+    "normalized_name": "communication and signal processing",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "e5d2ae2f-8cd3-5d1b-a7cb-ae033dad0bf8",
+    "name": "VLSI Design and Nanoelectronics",
+    "normalized_name": "vlsi design and nanoelectronics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "6be41760-a7b8-59b3-83ce-485b7877dcd8",
+    "name": "Advanced Manufacturing",
+    "normalized_name": "advanced manufacturing",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "d5a3c39e-4673-5a25-acd3-e0ae92f36e63",
+    "name": "Thermal Energy Systems",
+    "normalized_name": "thermal energy systems",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "64ce9a07-6694-50ca-ac3c-17d44b26b8f9",
+    "name": "Mechanical Systems Design",
+    "normalized_name": "mechanical systems design",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "c4cee2cc-33b3-5025-83e7-5edd26dd1c49",
+    "name": "Materials Science and Engineering",
+    "normalized_name": "materials science and engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "5f0abb8b-ca43-5e31-99b5-fb47a89fc86e",
+    "name": "Metallurgical Engineering",
+    "normalized_name": "metallurgical engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "54112412-02be-5d0b-91fe-f544ea3421ee",
+    "name": "Electric Vehicle Technology",
+    "normalized_name": "electric vehicle technology",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "34c219ec-69a7-5356-aa09-c63d0f9679b4",
+    "name": "Space Engineering",
+    "normalized_name": "space engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "053b112f-9e32-53f9-a2cb-4777186df9d7",
+    "name": "Water Climate and Sustainability",
+    "normalized_name": "water climate and sustainability",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "9bc4e60e-f4c9-5f57-8687-9ad473f84fb4",
+    "name": "Applied Optics and Laser Technology",
+    "normalized_name": "applied optics and laser technology",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "101b3752-f4bf-5b93-9e9d-bcabfce21245",
+    "name": "Defence Technology",
+    "normalized_name": "defence technology",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "bea76863-356d-5743-804f-a247d4216665",
+    "name": "Power Systems and Power Electronics",
+    "normalized_name": "power systems and power electronics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "96a95b80-b50a-572c-a611-4adc36f3c7f6",
+    "name": "Biomedical Devices",
+    "normalized_name": "biomedical devices",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "8baa144e-eb26-5d23-a666-318c77012b35",
+    "name": "Geotechnical Engineering",
+    "normalized_name": "geotechnical engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "97b5c3cc-7b02-5325-ba6e-7d3e50c0be58",
+    "name": "Transportation Systems Engineering",
+    "normalized_name": "transportation systems engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "afb31fd4-d653-5fb2-825c-10a8c6f5d91e",
+    "name": "Chemical Processes Design and Intelligence",
+    "normalized_name": "chemical processes design and intelligence",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "d9906771-8321-575f-9289-66e3d81e3d0b",
+    "name": "Chemistry",
+    "normalized_name": "chemistry",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "63191f02-f07e-59d6-98c5-7b63991cf327",
+    "name": "Physics",
+    "normalized_name": "physics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "55d3c3c7-9789-5992-916f-7a5e9595c1d2",
+    "name": "Mathematics",
+    "normalized_name": "mathematics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "9c0c39e5-3079-554e-8cd1-6e2d52a66dec",
+    "name": "Astronomy",
+    "normalized_name": "astronomy",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "10b42491-81ad-5267-89c5-078e1d81f77f",
+    "name": "Applied and Industrial Chemistry",
+    "normalized_name": "applied and industrial chemistry",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "98f7573d-ed78-5ef6-9f30-e413993ca6a8",
+    "name": "Design",
+    "normalized_name": "design",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "bec9756c-bad9-54c4-a5f4-7e38423d8624",
+    "name": "Humanities and Social Sciences",
+    "normalized_name": "humanities and social sciences",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "fa1f9223-30a6-58b7-ac63-bd5cbdea8233",
+    "name": "EE and Communication and Signal Processing",
+    "normalized_name": "ee and communication and signal processing",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "54ba2da4-5102-5ddd-a32a-e1fef8cd5504",
+    "name": "EE and VLSI Design and Nanoelectronics",
+    "normalized_name": "ee and vlsi design and nanoelectronics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "7d34f1c0-6614-5a13-8b49-b993d28df1ec",
+    "name": "ME and Production and Industrial Engineering",
+    "normalized_name": "me and production and industrial engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "0a2fcf86-21df-5173-b4dc-b572d3225fb1",
+    "name": "ME and Mechanical Systems Design",
+    "normalized_name": "me and mechanical systems design",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "877db798-d869-564d-8697-68e7d866d181",
+    "name": "Automobile Engineering",
+    "normalized_name": "automobile engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "52ebe1e1-8fd6-541d-ad83-064cc813a64d",
+    "name": "Mechatronics",
+    "normalized_name": "mechatronics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "4440eb92-69bd-535b-bf4e-9988c33525ee",
+    "name": "Electronics",
+    "normalized_name": "electronics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "9714f6b2-3fa8-5f92-8b19-0671c40209ad",
+    "name": "Electrical and Electronics Engineering (Working professional)",
+    "normalized_name": "electrical and electronics engineering (working professional)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "322baf1e-ec2c-5fd7-a455-a7f62c135f65",
+    "name": "Marketing Management",
+    "normalized_name": "marketing management",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "806cdb98-b9f9-5c0a-9cdf-15c67617e86a",
+    "name": "Embedded Systems",
+    "normalized_name": "embedded systems",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "e8c682ce-8d84-56f1-9576-3a9e24db1f52",
+    "name": "Computer Science and Engineering (Artificial Intelligence and Data Science)",
+    "normalized_name": "computer science and engineering (artificial intelligence and data science)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "224495c3-d6c0-543e-9fb7-59c1c2d1a470",
+    "name": "Cloud Computing",
+    "normalized_name": "cloud computing",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "8c6fe2fc-1c4f-504f-bcb1-1adacacb13c3",
+    "name": "Tool and Die Making",
+    "normalized_name": "tool and die making",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "bb563cc1-a14b-5b94-94ba-a677b339c5f7",
+    "name": "Hospital Administration",
+    "normalized_name": "hospital administration",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "3393f19e-11c4-584f-8901-5f769de843a2",
+    "name": "Data Science and Analytics",
+    "normalized_name": "data science and analytics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "c2ae3a1a-6a27-585a-9eac-8bc3cab1b6fe",
+    "name": "Business Analytics",
+    "normalized_name": "business analytics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "60f3c202-0115-5778-a07c-26b5ef87faa7",
+    "name": "Executive Data Science",
+    "normalized_name": "executive data science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "ce145135-d399-5010-bde8-55bb9e310566",
+    "name": "Network Management and Information Security",
+    "normalized_name": "network management and information security",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "ed62accc-86c5-561e-bd5d-5f6a2d4aa01c",
+    "name": "Information Architecture and Software Engineering",
+    "normalized_name": "information architecture and software engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "e66df8e5-73c6-5b14-90b1-c726ec703054",
+    "name": "Executive Computer Science",
+    "normalized_name": "executive computer science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "db9b5105-5e48-54ac-8b00-857069a94aab",
+    "name": "Computer Science and Cyber Security",
+    "normalized_name": "computer science and cyber security",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "ccaff27b-eb12-5523-918d-0ae0976f00e9",
+    "name": "Computer Management",
+    "normalized_name": "computer management",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "b24cbbf6-0ef4-586b-9845-082a87c9e614",
+    "name": "Electronics (Embedded Systems)",
+    "normalized_name": "electronics (embedded systems)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "2328bb8f-c27e-51b3-b2fe-ada25c006e1a",
+    "name": "Computer Science major, Electronics minor",
+    "normalized_name": "computer science major, electronics minor",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "13e74475-8a7c-5a4d-b10a-ef40d14862d7",
+    "name": "Energy and Environmental Engineering",
+    "normalized_name": "energy and environmental engineering",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "370c67bc-1acb-50ad-a2a1-efe0bdee1019",
+    "name": "Energy Management (Executive)",
+    "normalized_name": "energy management (executive)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "f85decf5-0519-5311-ba1b-04f822344206",
+    "name": "Climate Action and Sustainability",
+    "normalized_name": "climate action and sustainability",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "3adc0c9d-4b57-54f8-9536-741873aac6e8",
+    "name": "Executive Instrumentation",
+    "normalized_name": "executive instrumentation",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "a059aafd-1bbd-5190-866e-23bbdceaedcf",
+    "name": "Management Science",
+    "normalized_name": "management science",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "45b89775-895f-53dd-93cb-847f6599b6a2",
+    "name": "Advertising and Public Relations",
+    "normalized_name": "advertising and public relations",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "c970ba2b-a83f-5495-b63e-d2956cf27ac2",
+    "name": "Entrepreneurship",
+    "normalized_name": "entrepreneurship",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "c6744e0f-db74-5494-83cc-081b5e97554b",
+    "name": "Mechanical Engineering (Part-time)",
+    "normalized_name": "mechanical engineering (part-time)",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  },
+  {
+    "id": "8ec17c21-0759-5d1a-8599-58a765d73680",
+    "name": "Applied Mathematics with Computing and Informatics",
+    "normalized_name": "applied mathematics with computing and informatics",
+    "scope": "PROGRAM_BRANCH_OR_SPECIALIZATION"
+  }
+]

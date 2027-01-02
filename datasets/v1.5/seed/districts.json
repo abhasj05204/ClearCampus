@@ -1,0 +1,17 @@
+[
+  {
+    "id": "4701bcb4-27b4-5894-8053-d1aee7732ada",
+    "name": "Indore",
+    "state_id": "0570ea2e-20ba-55a5-bafb-2c8b84551677"
+  },
+  {
+    "id": "c5d665db-b459-5b94-8023-2e67056dedc0",
+    "name": "Bhopal",
+    "state_id": "0570ea2e-20ba-55a5-bafb-2c8b84551677"
+  },
+  {
+    "id": "d6f87029-5e18-5174-8dbe-86db227c0e2f",
+    "name": "Mumbai",
+    "state_id": "a14ea8e1-57a0-5a66-964a-3cd2dcb73c79"
+  }
+]

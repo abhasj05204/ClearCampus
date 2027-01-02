@@ -1,0 +1,878 @@
+{
+  "release": "1.5",
+  "target_session": "2026-27",
+  "counts": {
+    "data_sources": 65,
+    "states": 2,
+    "districts": 3,
+    "universities": 8,
+    "college_groups": 13,
+    "colleges": 27,
+    "college_affiliations": 14,
+    "institution_relationships": 16,
+    "courses": 20,
+    "specializations": 96,
+    "departments": 27,
+    "college_programs": 215
+  },
+  "import_order": [
+    "courses",
+    "data_sources",
+    "specializations",
+    "states",
+    "college_groups",
+    "districts",
+    "colleges",
+    "universities",
+    "college_affiliations",
+    "departments",
+    "institution_relationships",
+    "college_programs"
+  ],
+  "schema": {
+    "data_sources": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "url",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_type",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "publication_date",
+        "type": "date",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "document_session",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "retrieved_on",
+        "type": "date",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official",
+        "type": "boolean",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "states": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "country",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "state_code",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "districts": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "state_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "states",
+        "primary_key": false
+      }
+    ],
+    "universities": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official_name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "abbreviation",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "authority_type",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "degree_awarding_authority",
+        "type": "boolean",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "district_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "districts",
+        "primary_key": false
+      },
+      {
+        "name": "city",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "established_year",
+        "type": "integer",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official_website",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official_address",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "ugc_recognition",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official_code",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "verification_date",
+        "type": "date",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "remarks",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "recognition_source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "recognition_notes",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "college_groups": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "colleges": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official_name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "short_name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "group_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "college_groups",
+        "primary_key": false
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "ownership",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "autonomous_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "district_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "districts",
+        "primary_key": false
+      },
+      {
+        "name": "locality",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "address",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "established_year",
+        "type": "integer",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "official_identifier",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "website_or_source",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "verification_date",
+        "type": "date",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "remarks",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "establishment_address_source_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "dte_identity_source_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "dte_reported_established_year",
+        "type": "integer",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "dte_reported_institution_type",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "college_affiliations": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "college_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "colleges",
+        "primary_key": false
+      },
+      {
+        "name": "university_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "universities",
+        "primary_key": false
+      },
+      {
+        "name": "relationship_type",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "scope",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "valid_from",
+        "type": "date",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "valid_to",
+        "type": "date",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "document_session",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "remarks",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "institution_relationships": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "college_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "colleges",
+        "primary_key": false
+      },
+      {
+        "name": "university_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "universities",
+        "primary_key": false
+      },
+      {
+        "name": "relationship_type",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "parent_college_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "colleges",
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "courses": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "code",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "degree_level",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "typical_years",
+        "type": "integer",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "typical_term_system",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "remarks",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "specializations": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "normalized_name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "scope",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "departments": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "college_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "colleges",
+        "primary_key": false
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "department_code",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "mapping_type",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "remarks",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ],
+    "college_programs": [
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": true
+      },
+      {
+        "name": "college_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "colleges",
+        "primary_key": false
+      },
+      {
+        "name": "university_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "universities",
+        "primary_key": false
+      },
+      {
+        "name": "affiliation_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "college_affiliations",
+        "primary_key": false
+      },
+      {
+        "name": "course_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "courses",
+        "primary_key": false
+      },
+      {
+        "name": "department_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "departments",
+        "primary_key": false
+      },
+      {
+        "name": "specialization_id",
+        "type": "uuid",
+        "nullable": true,
+        "foreign_key": "specializations",
+        "primary_key": false
+      },
+      {
+        "name": "source_program_name",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "academic_session",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "duration_years",
+        "type": "integer",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "term_system",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "published_intake",
+        "type": "integer",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "intake_basis",
+        "type": "text",
+        "nullable": true,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "program_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "verification_status",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "source_id",
+        "type": "uuid",
+        "nullable": false,
+        "foreign_key": "data_sources",
+        "primary_key": false
+      },
+      {
+        "name": "verification_date",
+        "type": "date",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      },
+      {
+        "name": "remarks",
+        "type": "text",
+        "nullable": false,
+        "foreign_key": null,
+        "primary_key": false
+      }
+    ]
+  },
+  "notes": "Verified public catalog seed only. No registration, cohort, faculty, section, subject assignment, attendance, or operational intake activated. Institution must confirm before onboarding."
+}

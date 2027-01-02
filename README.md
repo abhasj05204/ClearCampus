@@ -1,31 +1,66 @@
-# ClearCampus
+# ClearCampus — F04 development foundation
 
-A college examination clearance portal for semester and yearly courses. It replaces a paper signature sheet with a sequence of subject approvals and a coordinator decision.
+ClearCampus digitizes academic operations and examination clearance. F04 establishes a runnable Turborepo foundation; it does **not** implement live student records, academic selection, authentication, clearance or the 86-table production database. V2 is preserved separately.
 
-## First run
+## Quick start
 
-1. Open the private site as its sole owner before inviting anyone. The first authenticated identity becomes the super admin. Keep the audience private during setup. The separate student demo at /demo uses a fictional clearance record shared only by the owner.
-2. In Academics add the college group and institution, then create a class with an inclusive date range. Choose the current class in the dropdown. Each section and term has its own subjects and approvals.
-3. In People register the sign-in emails of students, faculty and a coordinator. Provisioning a record does not grant site access. Before a pilot, review site access separately and grant only the intended users access. One sign-in email corresponds to one college account. A coordinator can also teach subjects. A college admin needs explicit module permissions.
-4. In Academics add subjects and assign teachers. To promote a student, select the next class and use the enrollment action in People. The old class remains available for history.
-5. Faculty publish all requirements before issuing any clearance. Students submit DOC, DOCX or PDF files up to 10 MiB. For physical work, faculty verify receipt. Returned work may be resubmitted after the original due date. Deadlines use the end of the Indian calendar day.
-6. Enter class counts per subject and month. For months with no teaching enter 0 of 0. A missing record blocks attendance closure. The weighted overall percentage must be at least 75%. A student with no classes held cannot qualify. Signing off a subject locks its requirements.
-7. An attendance administrator closes attendance. The coordinator or a permitted forms administrator approves ready students. Print the forms or use the browser PDF destination. Submit separately to the university and only then mark the form forwarded.
+Prerequisites: Node 24 LTS (tested 24.24.0), npm 11.21.3, Docker Engine + Compose v2 or a local PostgreSQL 17 server, and Git. No paid cloud resources needed.
 
-## Engineering
+1. Clone the F04 branch, then run npm ci in the repository root.
+2. Copy .env.example to .env; choose a unique local PostgreSQL password. Start the local development database:
 
-Vinext / React and TypeScript run on a Cloudflare Worker. D1 stores academic records and R2 holds files. The server uses hosted sign-in, filters records, verifies mutations and records the actor, timestamp and action. The owner-only sample route uses separate storage keys and its original snapshot history.
+       docker compose up -d db
+       docker compose ps
 
-See [system design](DESIGN.md) for the data model, processes and test plan. [Development](DEVELOPMENT.md) covers the starter tooling, local database migrations and build commands. The production API requires hosted identity. A local browser without hosted identity cannot access records.
+   Alternatively create an empty database using your existing PostgreSQL installation. Compose defaults to host port 5433; for your pgAdmin server on 5432 update the API URL. Never use production data.
+3. Copy apps/api/.env.example to apps/api/.env and update DATABASE_URL (URL-encode password special characters); copy apps/web/.env.example to apps/web/.env.local. On PowerShell use Copy-Item, on Bash use cp. Then run:
 
-Run from the project root after dependency installation on Node 24.
+       npm run dev
 
-~~~sh
-node tests/clearance.mjs
-node --import tsx tests/workflow.mjs
-npx tsc --noEmit
-~~~
+   Web: http://127.0.0.1:3000. API: http://127.0.0.1:4000/api/v1/health and /api/v1/ready. The foundation workspace calls a same-origin proxy and reports actual status. Liveness can work with DB down; readiness must report unavailable. Stop via Ctrl+C; docker compose down retains volume.
+4. Production build and checks:
 
-## Pilot limits
+       npm run ci
+       npm run test:legacy
+       npm run build
+       npm run start --workspace @clearcampus/api
+       # In a separate terminal:
+       npm run start --workspace @clearcampus/web
 
-Use fictional records until role permissions, identity linking, retention and college policies are approved. Course structure is stored per class. No university API, automatic external messaging, exception pathway, digital certificate signature or malware scanner is configured. The roster import accepts plain comma-separated values without quoted commas. Class-level data is loaded together and concurrent changes use a global revision check. Benchmark and paginate before an institution-wide rollout. Protect stored files and review the retention of replaced uploads before accepting sensitive documents.
+   For DB and browser smoke, export DATABASE_URL in your shell using the same empty local database, then:
+
+       npm run test:db
+       npm exec -- playwright install chromium
+       npm run test:e2e
+
+   Playwright can use an existing Chromium executable via PLAYWRIGHT_CHROMIUM_EXECUTABLE. Stop pre-existing apps before e2e; tests start independent production build servers on ports 3000 and 4000.
+
+## Structure
+
+| Directory | Scope |
+|---|---|
+| apps/web | Next.js App Router, Tailwind, reusable shadcn-style UI, live foundation |
+| apps/api | Express TypeScript, health/readiness, safe errors/logging/validation/security, fail-closed interfaces |
+| packages/database | model-free Prisma connectivity; no migration or seed |
+| packages/types, validation | role, actor, scope, API DTO and Zod contracts |
+| packages/ui, config | reusable UI primitives/tokens and strict TS |
+| datasets/v1.5/seed | verified 506 rows / 12 catalog tables, not loaded |
+| datasets/quarantine | review-only; never operational imports |
+| docs/architecture, docs/f02 | frozen baseline archives and proposals |
+| legacy/v2 | exact original V2 source/lockfile; excluded from new workspace |
+| tests, scripts, .github/workflows | unit, integration, browser, DB/preservation tests and CI |
+
+No ORM db push, production deployment, registration or external portal integration. Actual live D1/R2 exports were not provided or migrated. Original revision and all 133 tracked files remain recoverable. See docs/f04/SETUP.md, MIGRATION_PRESERVATION.md, SECURITY.md, COMPLETION.md.
+
+## Commands
+
+- npm run test:baseline — archive/seed/legacy integrity.
+- npm run build / typecheck / lint / format:check — quality.
+- npm test — unit and real local Express HTTP tests (injected DB probe).
+- npm run test:db — actual Prisma SELECT 1, no writes.
+- npm run test:e2e — built Next.js + Express + real database when configured.
+- npm run test:legacy — original V2 regression checks via TSX.
+- npm audit / npm audit --omit=dev — vulnerability snapshot.
+- docker compose config --quiet — Compose validation, with local password set.
+
+F05 full database implementation, F06 seed release, F07 authentication/RBAC require separate approval. See docs/f04/ARCHITECTURE_DECISIONS.md for scope reconciliation.

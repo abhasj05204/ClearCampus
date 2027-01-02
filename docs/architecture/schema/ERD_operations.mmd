@@ -1,0 +1,125 @@
+erDiagram
+  TENANT_CONFIG_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid created_by FK
+    uuid approved_by FK
+  }
+  IMPORT_JOBS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid requested_by FK
+    uuid source_file_id FK
+    uuid approved_by FK
+  }
+  IMPORT_ROWS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid job_id FK
+    uuid result_member_id FK
+  }
+  AUDIT_EVENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid actor_id FK
+    uuid grant_id FK
+  }
+  IDEMPOTENCY_KEYS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid actor_id FK
+    uuid grant_id FK
+  }
+  OUTBOX_EVENTS {
+    uuid id PK
+    uuid tenant_id FK
+  }
+  NOTIFICATIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid recipient_member_id FK
+    uuid event_id FK
+  }
+  NOTIFICATION_PREFERENCES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid recipient_member_id FK
+  }
+  NOTIFICATION_DELIVERIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid notification_id FK
+  }
+  EXPORT_JOBS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid actor_id FK
+    uuid grant_id FK
+    uuid file_id FK
+  }
+  FILE_ASSETS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid created_by FK
+  }
+  MEMBERS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid user_id FK
+  }
+  ROLE_GRANTS {
+    uuid id PK
+    uuid user_id FK
+    text role_code FK
+    uuid tenant_id FK
+    uuid university_id FK
+    uuid department_id FK
+    uuid section_id FK
+    uuid granted_by FK
+    uuid approved_by FK
+  }
+  TENANTS {
+    uuid id PK
+    uuid activated_by FK
+  }
+  USERS {
+    uuid id PK
+  }
+  TENANTS ||--o{ TENANT_CONFIG_VERSIONS : "tenant_id"
+  USERS ||--o{ TENANT_CONFIG_VERSIONS : "created_by"
+  USERS o|--o{ TENANT_CONFIG_VERSIONS : "approved_by"
+  TENANTS ||--o{ IMPORT_JOBS : "tenant_id"
+  USERS ||--o{ IMPORT_JOBS : "requested_by"
+  USERS o|--o{ IMPORT_JOBS : "approved_by"
+  FILE_ASSETS ||--o{ IMPORT_JOBS : "tenant_id/source_file_id"
+  TENANTS ||--o{ IMPORT_ROWS : "tenant_id"
+  IMPORT_JOBS ||--o{ IMPORT_ROWS : "tenant_id/job_id"
+  MEMBERS o|--o{ IMPORT_ROWS : "tenant_id/result_member_id"
+  TENANTS ||--o{ AUDIT_EVENTS : "tenant_id"
+  USERS ||--o{ AUDIT_EVENTS : "actor_id"
+  ROLE_GRANTS ||--o{ AUDIT_EVENTS : "grant_id"
+  TENANTS ||--o{ IDEMPOTENCY_KEYS : "tenant_id"
+  USERS ||--o{ IDEMPOTENCY_KEYS : "actor_id"
+  ROLE_GRANTS ||--o{ IDEMPOTENCY_KEYS : "grant_id"
+  TENANTS ||--o{ OUTBOX_EVENTS : "tenant_id"
+  TENANTS ||--o{ NOTIFICATIONS : "tenant_id"
+  MEMBERS ||--o{ NOTIFICATIONS : "tenant_id/recipient_member_id"
+  OUTBOX_EVENTS ||--o{ NOTIFICATIONS : "tenant_id/event_id"
+  TENANTS ||--o{ NOTIFICATION_PREFERENCES : "tenant_id"
+  MEMBERS ||--o{ NOTIFICATION_PREFERENCES : "tenant_id/recipient_member_id"
+  TENANTS ||--o{ NOTIFICATION_DELIVERIES : "tenant_id"
+  NOTIFICATIONS ||--o{ NOTIFICATION_DELIVERIES : "tenant_id/notification_id"
+  TENANTS ||--o{ EXPORT_JOBS : "tenant_id"
+  USERS ||--o{ EXPORT_JOBS : "actor_id"
+  ROLE_GRANTS ||--o{ EXPORT_JOBS : "grant_id"
+  FILE_ASSETS o|--o{ EXPORT_JOBS : "tenant_id/file_id"
+  TENANTS ||--o{ FILE_ASSETS : "tenant_id"
+  USERS ||--o{ FILE_ASSETS : "created_by"
+  TENANTS ||--o{ MEMBERS : "tenant_id"
+  USERS ||--o{ MEMBERS : "user_id"
+  USERS ||--o{ ROLE_GRANTS : "user_id"
+  USERS ||--o{ ROLE_GRANTS : "granted_by"
+  USERS ||--o{ ROLE_GRANTS : "approved_by"
+  TENANTS o|--o{ ROLE_GRANTS : "tenant_id"
+  MEMBERS o|--o{ ROLE_GRANTS : "tenant_id/user_id"
+  USERS o|--o{ TENANTS : "activated_by"

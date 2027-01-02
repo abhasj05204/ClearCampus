@@ -1,0 +1,75 @@
+erDiagram
+  ASSESSMENT_SCHEMES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid created_by FK
+    uuid approved_by FK
+  }
+  ASSESSMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid scheme_id FK
+    uuid subject_offering_id FK
+  }
+  MARK_ENTRIES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid assessment_id FK
+    uuid subject_offering_id FK
+    uuid subject_enrollment_id FK
+    uuid recorded_by FK
+    uuid published_by FK
+    uuid correction_id FK
+  }
+  CORRECTION_REQUESTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid attendance_entry_id FK
+    uuid mark_entry_id FK
+    uuid case_id FK
+    uuid member_id FK
+    uuid requested_by FK
+    uuid reviewed_by FK
+  }
+  SUBJECT_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid section_enrollment_id FK
+    uuid section_id FK
+  }
+  SUBJECT_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    uuid mapping_id FK
+    uuid curriculum_subject_id FK
+  }
+  TENANTS {
+    uuid id PK
+    uuid activated_by FK
+  }
+  USERS {
+    uuid id PK
+  }
+  TENANTS ||--o{ ASSESSMENT_SCHEMES : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ ASSESSMENT_SCHEMES : "tenant_id/subject_offering_id"
+  USERS ||--o{ ASSESSMENT_SCHEMES : "created_by"
+  USERS o|--o{ ASSESSMENT_SCHEMES : "approved_by"
+  TENANTS ||--o{ ASSESSMENTS : "tenant_id"
+  ASSESSMENT_SCHEMES ||--o{ ASSESSMENTS : "tenant_id/scheme_id/subject_offering_id"
+  TENANTS ||--o{ MARK_ENTRIES : "tenant_id"
+  ASSESSMENTS ||--o{ MARK_ENTRIES : "tenant_id/assessment_id/subject_offering_id"
+  SUBJECT_ENROLLMENTS ||--o{ MARK_ENTRIES : "tenant_id/subject_enrollment_id/subject_offering_id"
+  USERS ||--o{ MARK_ENTRIES : "recorded_by"
+  USERS o|--o{ MARK_ENTRIES : "published_by"
+  CORRECTION_REQUESTS o|--o{ MARK_ENTRIES : "tenant_id/correction_id"
+  TENANTS ||--o{ CORRECTION_REQUESTS : "tenant_id"
+  MARK_ENTRIES o|--o{ CORRECTION_REQUESTS : "tenant_id/mark_entry_id"
+  USERS ||--o{ CORRECTION_REQUESTS : "requested_by"
+  USERS o|--o{ CORRECTION_REQUESTS : "reviewed_by"
+  TENANTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/subject_offering_id/section_id"
+  TENANTS ||--o{ SUBJECT_OFFERINGS : "tenant_id"
+  USERS o|--o{ TENANTS : "activated_by"

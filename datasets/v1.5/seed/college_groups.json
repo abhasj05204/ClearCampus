@@ -1,0 +1,80 @@
+[
+  {
+    "id": "f1811de9-c3d8-540f-9bca-95b637eae851",
+    "name": "Acropolis",
+    "source_id": "f43d2024-fe81-5ed7-bfa5-8488a9633e09",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "a9b1f154-be91-51bf-b94c-c86797bf185b",
+    "name": "DAVV",
+    "source_id": "306d080e-3cd0-5bb9-b55b-4d1295c416d5",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "74b1fd31-52b6-5019-b469-d11960c064c8",
+    "name": "IPS Academy",
+    "source_id": "a8fa7bbb-4040-567f-bbe9-16ea2d55cb10",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "4aadc0f2-8031-5e8f-83ec-f7525f00d85c",
+    "name": "Malwa Institute of Technology",
+    "source_id": "d9741f9f-c877-5895-a808-1d64f09ed461",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "52bea67a-3e47-5e1b-ade4-dacf2753f889",
+    "name": "Malwa Group",
+    "source_id": "1913ea27-cc18-5ebf-a122-67b3039182e2",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "7c8ae22c-79e3-5e19-8635-4f69805e6112",
+    "name": "Bansal Group",
+    "source_id": "b3d4faee-f704-52d0-a197-59d89c3c9803",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "10052460-d855-5d15-9e50-e8974aacd749",
+    "name": "Sri Aurobindo",
+    "source_id": "614f7de5-2a9c-5c43-a4f2-6e52a2dc7196",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "e9227bd8-04a7-5063-b435-ca691108bde0",
+    "name": "LNCT Group",
+    "source_id": "ff12fada-7f84-507a-8961-be0c43946c75",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "84edff91-6406-57ed-b6d6-7f07a0cbc2e9",
+    "name": "Oriental",
+    "source_id": "daad3a06-f659-50f3-84fd-4632c13d359d",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "5ada8ffa-699f-5c50-ade4-c25cc4ae9da3",
+    "name": "SAGE",
+    "source_id": "cf1ce2cf-2b96-52fc-b1ff-d6bc78794361",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "363fc531-c7d5-5cc4-82e3-31a390feb917",
+    "name": "AKU",
+    "source_id": "e2890a87-fffd-5a01-ba08-56da85eea3b8",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "c18c8e66-600b-5428-accb-bcce60be9979",
+    "name": "SVKM NMIMS",
+    "source_id": "b4d77a78-a8c9-5ae9-8022-cef0922e6d51",
+    "verification_status": "PARTIALLY_VERIFIED"
+  },
+  {
+    "id": "a6a30afd-967a-5472-8a04-184666165acb",
+    "name": "Renaissance",
+    "source_id": "46dba141-0b54-5cff-b90e-4c3c3ef66786",
+    "verification_status": "PARTIALLY_VERIFIED"
+  }
+]

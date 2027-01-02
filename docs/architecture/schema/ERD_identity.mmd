@@ -1,0 +1,129 @@
+erDiagram
+  USERS {
+    uuid id PK
+  }
+  IDENTITIES {
+    uuid id PK
+    uuid user_id FK
+  }
+  SESSIONS {
+    uuid id PK
+    uuid user_id FK
+  }
+  TENANTS {
+    uuid id PK
+    uuid activated_by FK
+  }
+  MEMBERS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid user_id FK
+  }
+  ROLES {
+    text code PK
+  }
+  PERMISSIONS {
+    text code PK
+  }
+  ROLE_PERMISSIONS {
+    text role_code PK
+    text permission_code PK
+  }
+  ROLE_GRANTS {
+    uuid id PK
+    uuid user_id FK
+    text role_code FK
+    uuid tenant_id FK
+    uuid university_id FK
+    uuid department_id FK
+    uuid section_id FK
+    uuid granted_by FK
+    uuid approved_by FK
+  }
+  GRANT_PERMISSIONS {
+    uuid grant_id PK
+    text role_code FK
+    text permission_code PK
+  }
+  INVITATIONS {
+    uuid id PK
+    uuid tenant_id FK
+    text requested_role FK
+    uuid issued_by FK
+    uuid claimed_by FK
+  }
+  BREAK_GLASS_REQUESTS {
+    uuid id PK
+    uuid requester_id FK
+    uuid reviewer_id FK
+    uuid tenant_id FK
+  }
+  PLATFORM_AUDIT_EVENTS {
+    uuid id PK
+    uuid actor_id FK
+  }
+  GOVERNANCE_REQUESTS {
+    uuid id PK
+    uuid requested_by FK
+    uuid reviewed_by FK
+    uuid target_tenant_id FK
+    uuid target_university_id FK
+  }
+  ACADEMIC_DEPARTMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid catalog_department_id FK
+  }
+  COLLEGES {
+    uuid id PK
+    uuid group_id FK
+    uuid district_id FK
+    uuid source_id FK
+    uuid establishment_address_source_id FK
+    uuid dte_identity_source_id FK
+  }
+  SECTIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid cohort_term_id FK
+    uuid cohort_id FK
+  }
+  UNIVERSITIES {
+    uuid id PK
+    uuid district_id FK
+    uuid source_id FK
+    uuid recognition_source_id FK
+  }
+  USERS ||--o{ IDENTITIES : "user_id"
+  USERS ||--o{ SESSIONS : "user_id"
+  COLLEGES ||--o| TENANTS : "id"
+  USERS o|--o{ TENANTS : "activated_by"
+  TENANTS ||--o{ MEMBERS : "tenant_id"
+  USERS ||--o{ MEMBERS : "user_id"
+  ROLES ||--o{ ROLE_PERMISSIONS : "role_code"
+  PERMISSIONS ||--o{ ROLE_PERMISSIONS : "permission_code"
+  USERS ||--o{ ROLE_GRANTS : "user_id"
+  USERS ||--o{ ROLE_GRANTS : "granted_by"
+  USERS ||--o{ ROLE_GRANTS : "approved_by"
+  ROLES ||--o{ ROLE_GRANTS : "role_code"
+  TENANTS o|--o{ ROLE_GRANTS : "tenant_id"
+  UNIVERSITIES o|--o{ ROLE_GRANTS : "university_id"
+  MEMBERS o|--o{ ROLE_GRANTS : "tenant_id/user_id"
+  ACADEMIC_DEPARTMENTS o|--o{ ROLE_GRANTS : "tenant_id/department_id"
+  SECTIONS o|--o{ ROLE_GRANTS : "tenant_id/section_id"
+  ROLE_GRANTS ||--o{ GRANT_PERMISSIONS : "grant_id/role_code"
+  ROLE_PERMISSIONS ||--o{ GRANT_PERMISSIONS : "role_code/permission_code"
+  TENANTS ||--o{ INVITATIONS : "tenant_id"
+  ROLES ||--o{ INVITATIONS : "requested_role"
+  USERS ||--o{ INVITATIONS : "issued_by"
+  USERS o|--o{ INVITATIONS : "claimed_by"
+  USERS ||--o{ BREAK_GLASS_REQUESTS : "requester_id"
+  USERS o|--o{ BREAK_GLASS_REQUESTS : "reviewer_id"
+  TENANTS ||--o{ BREAK_GLASS_REQUESTS : "tenant_id"
+  USERS ||--o{ PLATFORM_AUDIT_EVENTS : "actor_id"
+  USERS ||--o{ GOVERNANCE_REQUESTS : "requested_by"
+  USERS o|--o{ GOVERNANCE_REQUESTS : "reviewed_by"
+  COLLEGES o|--o{ GOVERNANCE_REQUESTS : "target_tenant_id"
+  UNIVERSITIES o|--o{ GOVERNANCE_REQUESTS : "target_university_id"
+  TENANTS ||--o{ ACADEMIC_DEPARTMENTS : "tenant_id"
+  TENANTS ||--o{ SECTIONS : "tenant_id"

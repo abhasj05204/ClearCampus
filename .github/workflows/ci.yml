@@ -1,0 +1,84 @@
+name: ClearCampus F04 CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'phase/f04-foundation']
+permissions:
+  contents: read
+concurrency:
+  group: f04-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_DB: clearcampus_ci
+          POSTGRES_USER: clearcampus_ci
+          POSTGRES_PASSWORD: ci-ephemeral-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clearcampus_ci -d clearcampus_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://clearcampus_ci:ci-ephemeral-only@127.0.0.1:5432/clearcampus_ci?connect_timeout=3
+      NEXT_TELEMETRY_DISABLED: '1'
+      TURBO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout and verify exact source commit
+        shell: bash
+        env:
+          CHECKOUT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CHECKOUT_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          CHECKOUT_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          CHECKOUT_TOKEN: ${{ github.token }}
+        run: |
+          # The repository uses SHA-256 Git objects. Native Git supports both formats.
+          # Validate PR head explicitly (the mirrored server may lack synthetic merge refs).
+          case "${#CHECKOUT_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Invalid commit hash length"; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "${GITHUB_SERVER_URL}/${CHECKOUT_REPOSITORY}"
+          basic=$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)
+          echo "::add-mask::$basic"
+          if ! git -c "http.extraheader=AUTHORIZATION: basic $basic" fetch --no-tags --no-recurse-submodules origin "$CHECKOUT_SHA"; then
+            git -c "http.extraheader=AUTHORIZATION: basic $basic" fetch --no-tags --no-recurse-submodules origin "refs/heads/$CHECKOUT_REF"
+          fi
+          unset basic CHECKOUT_TOKEN
+          git checkout --detach "$CHECKOUT_SHA"
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_SHA"
+          test "$(git rev-parse --show-object-format)" = "$format"
+          echo "Verified source commit $(git rev-parse HEAD)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@11.21.3
+      - run: npm ci --no-fund
+      - run: npm run ci
+      - run: npm run test:db
+      - run: npm run test:http
+      - run: npm run test:legacy
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=high
+      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Validate and run disposable development Compose database
+        env:
+          POSTGRES_PASSWORD: ci-ephemeral-only
+          POSTGRES_DB: clearcampus_dev
+          POSTGRES_USER: clearcampus_dev
+          POSTGRES_PORT: '5433'
+          DATABASE_URL: postgresql://clearcampus_dev:ci-ephemeral-only@127.0.0.1:5433/clearcampus_dev?connect_timeout=3
+        run: |
+          trap 'docker compose down -v' EXIT
+          docker compose config --quiet
+          docker compose up -d --wait --wait-timeout 60 db
+          npm run test:db

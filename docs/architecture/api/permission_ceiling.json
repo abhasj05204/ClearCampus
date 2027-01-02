@@ -1,0 +1,2224 @@
+{
+  "roles": [
+    {
+      "code": "SUPER_ADMIN",
+      "label": "Super Admin"
+    },
+    {
+      "code": "UNIVERSITY_ADMIN",
+      "label": "University Admin"
+    },
+    {
+      "code": "COLLEGE_ADMIN",
+      "label": "College Admin"
+    },
+    {
+      "code": "HOD",
+      "label": "Hod"
+    },
+    {
+      "code": "COORDINATOR",
+      "label": "Coordinator"
+    },
+    {
+      "code": "FACULTY",
+      "label": "Faculty"
+    },
+    {
+      "code": "STUDENT",
+      "label": "Student"
+    }
+  ],
+  "permissions": [
+    {
+      "code": "catalog.reviewList",
+      "description": "Restricted evidence: SA review admin; UA own authority; CA own institution; no operational selection"
+    },
+    {
+      "code": "catalog.reviewDecision",
+      "description": "Separate reviewer, evidence and release proposal; does not directly activate"
+    },
+    {
+      "code": "catalog.releaseApprove",
+      "description": "Separate reviewer, immutable manifest hash and validation; projection update by trusted importer"
+    },
+    {
+      "code": "tenant.activate",
+      "description": "Verified catalog institution; registrar proof and two-person approval"
+    },
+    {
+      "code": "identity.grant",
+      "description": "Explicit target role scope; SA platform/college/university; UA delegated own college; CA only subordinate roles; forbid self escalation; independent approval"
+    },
+    {
+      "code": "identity.grantApprove",
+      "description": "Second distinct authorized actor; privilege ceiling and same scope; pending request, grant created on commit"
+    },
+    {
+      "code": "identity.grantRevoke",
+      "description": "Grant scope/owner verified; sessions epoch invalidation; cannot remove last platform admins without reviewed replacement"
+    },
+    {
+      "code": "identity.grantList",
+      "description": "Only scoped grants and minimal membership identifiers, no secrets"
+    },
+    {
+      "code": "identity.breakGlass",
+      "description": "Read-only target-specific reason and expiry, independent reviewer"
+    },
+    {
+      "code": "identity.breakGlassApprove",
+      "description": "Separate authorized platform reviewer; audit and time box"
+    },
+    {
+      "code": "membership.list",
+      "description": "CA permission; H department, C assigned roster, F applicable published subject roster; minimal fields"
+    },
+    {
+      "code": "membership.get",
+      "description": "Same scope; S own only; no contacts unless separately authorized"
+    },
+    {
+      "code": "membership.invite",
+      "description": "College-confirmed invitation, least privilege; no auto-link by email"
+    },
+    {
+      "code": "membership.state",
+      "description": "Scoped revoke/suspend, effect on grants; retain academics"
+    },
+    {
+      "code": "membership.import",
+      "description": "Clean CSV file, preview only, no grants"
+    },
+    {
+      "code": "membership.importPreview",
+      "description": "Scoped owner or reviewer, quote-aware validation"
+    },
+    {
+      "code": "membership.importCommit",
+      "description": "Independent reviewer, transactional approved valid rows; no implicit role privilege"
+    },
+    {
+      "code": "academic.departmentList",
+      "description": "Institution-confirmed department, catalog evidence optional; HOD reads own; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.departmentGet",
+      "description": "Institution-confirmed department, catalog evidence optional; HOD reads own; same authorized context"
+    },
+    {
+      "code": "academic.departmentCreate",
+      "description": "Institution-confirmed department, catalog evidence optional; HOD reads own"
+    },
+    {
+      "code": "academic.departmentPublish",
+      "description": "Institution-confirmed department, catalog evidence optional; HOD reads own; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.programList",
+      "description": "Same institution, exact authority observation, current evidence; confirm unknown department/system; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.programGet",
+      "description": "Same institution, exact authority observation, current evidence; confirm unknown department/system; same authorized context"
+    },
+    {
+      "code": "academic.programCreate",
+      "description": "Same institution, exact authority observation, current evidence; confirm unknown department/system"
+    },
+    {
+      "code": "academic.programPublish",
+      "description": "Same institution, exact authority observation, current evidence; confirm unknown department/system; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.academicSessionList",
+      "description": "Calendar within same institution; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.academicSessionGet",
+      "description": "Calendar within same institution; same authorized context"
+    },
+    {
+      "code": "academic.academicSessionCreate",
+      "description": "Calendar within same institution"
+    },
+    {
+      "code": "academic.academicSessionPublish",
+      "description": "Calendar within same institution; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.cohortList",
+      "description": "CA institution/H department; draft then approve as required; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.cohortGet",
+      "description": "CA institution/H department; draft then approve as required; same authorized context"
+    },
+    {
+      "code": "academic.cohortCreate",
+      "description": "CA institution/H department; draft then approve as required"
+    },
+    {
+      "code": "academic.cohortPublish",
+      "description": "CA institution/H department; draft then approve as required; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.curriculumList",
+      "description": "Draft institution-confirmed plan; no inferred curriculum; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.curriculumGet",
+      "description": "Draft institution-confirmed plan; no inferred curriculum; same authorized context"
+    },
+    {
+      "code": "academic.curriculumCreate",
+      "description": "Draft institution-confirmed plan; no inferred curriculum"
+    },
+    {
+      "code": "academic.curriculumPublish",
+      "description": "Draft institution-confirmed plan; no inferred curriculum; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.subjectList",
+      "description": "Confirmed local subject definition; H own department; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.subjectGet",
+      "description": "Confirmed local subject definition; H own department; same authorized context"
+    },
+    {
+      "code": "academic.subjectCreate",
+      "description": "Confirmed local subject definition; H own department"
+    },
+    {
+      "code": "academic.subjectPublish",
+      "description": "Confirmed local subject definition; H own department; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.termList",
+      "description": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.termGet",
+      "description": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum; same authorized context"
+    },
+    {
+      "code": "academic.termCreate",
+      "description": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum"
+    },
+    {
+      "code": "academic.termPublish",
+      "description": "Check cohort/program, semester/year ordinal, calendar dates and published curriculum; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.sectionList",
+      "description": "Same tenant/cohort term H dept or CA institution; CA/H scoped; C assigned, F assigned subject contexts, S own published enrollment"
+    },
+    {
+      "code": "academic.sectionGet",
+      "description": "Same tenant/cohort term H dept or CA institution; same authorized context"
+    },
+    {
+      "code": "academic.sectionCreate",
+      "description": "Same tenant/cohort term H dept or CA institution"
+    },
+    {
+      "code": "academic.sectionPublish",
+      "description": "Same tenant/cohort term H dept or CA institution; separate reviewer for material approvals, no silent modification of history"
+    },
+    {
+      "code": "academic.curriculumSubjectCreate",
+      "description": "Same program/department, draft only, valid confirmed subject code"
+    },
+    {
+      "code": "academic.curriculumSubjects",
+      "description": "Authorized plan; published for S/F"
+    },
+    {
+      "code": "enrollment.create",
+      "description": "Student profile active; verified offering active and actual eligibility"
+    },
+    {
+      "code": "enrollment.list",
+      "description": "CA/H scoped; C/F assigned roster; S own; no cross scope"
+    },
+    {
+      "code": "enrollment.transition",
+      "description": "Promote/repeat/transfer/withdraw, reviewer and effective dates, preview hash (not in-place rewriting)"
+    },
+    {
+      "code": "enrollment.preview",
+      "description": "CA/H own, coordinator assigned section proposal; no mutation"
+    },
+    {
+      "code": "enrollment.sectionAssign",
+      "description": "CA or coordinator delegated roster permission; exact enrollment cohort and section term"
+    },
+    {
+      "code": "enrollment.sectionRoster",
+      "description": "CA/H own; C assigned section, F assigned offering roster only, S own"
+    },
+    {
+      "code": "mapping.draft",
+      "description": "Coordinator assigned section and term; manual subject + faculty input; draft only"
+    },
+    {
+      "code": "mapping.list",
+      "description": "CA/H scoped; coordinator own; F/S published own contexts only"
+    },
+    {
+      "code": "mapping.submit",
+      "description": "Own scoped draft; valid curriculum, teacher membership/date and subject list"
+    },
+    {
+      "code": "mapping.review",
+      "description": "Independent reviewer, approve/publish or reject; lock section and compare version"
+    },
+    {
+      "code": "mapping.teacherChange",
+      "description": "Coordinator proposes; CA/H separate approval on submitted amendment; existing records keep actor history"
+    },
+    {
+      "code": "mapping.subjectEnroll",
+      "description": "Authorized section roster + published offering; elective applicability"
+    },
+    {
+      "code": "mapping.subjectRoster",
+      "description": "Assigned subject, coordinator/class scope or own student"
+    },
+    {
+      "code": "attendance.policyCreate",
+      "description": "Propose versioned confirmed institutional threshold"
+    },
+    {
+      "code": "attendance.policyPublish",
+      "description": "Independent review and immutable published policy"
+    },
+    {
+      "code": "attendance.policyList",
+      "description": "Scope applicable program and published policies for students"
+    },
+    {
+      "code": "attendance.register",
+      "description": "Same offering + compatible program approved policy; F assigned and delegated"
+    },
+    {
+      "code": "attendance.registerList",
+      "description": "Scoped registers, applicable enrollment, no cross-tenant data"
+    },
+    {
+      "code": "attendance.periodCreate",
+      "description": "Assigned valid offering, mode and dates, not closed"
+    },
+    {
+      "code": "attendance.periodList",
+      "description": "Applicable register only; student sees own applicable periods"
+    },
+    {
+      "code": "attendance.record",
+      "description": "Assigned faculty or CA explicitly delegated correction; active as-of roster, counts checked; preserve revision"
+    },
+    {
+      "code": "attendance.entries",
+      "description": "Own roster/subject/section/department; student own accepted revision only"
+    },
+    {
+      "code": "attendance.close",
+      "description": "Delegated attendance reviewer, completeness and snapshot; coordinator proposes not close"
+    },
+    {
+      "code": "attendance.reopen",
+      "description": "Independent documented correction; invalidate affected case readiness; version"
+    },
+    {
+      "code": "marks.schemeCreate",
+      "description": "Own department/program or CA draft"
+    },
+    {
+      "code": "marks.assessmentCreate",
+      "description": "Draft scheme, max, term applicability; total weights at publish"
+    },
+    {
+      "code": "marks.schemePublish",
+      "description": "Independent approval, total weights/valid components"
+    },
+    {
+      "code": "marks.schemeList",
+      "description": "Own scope published policy; staff authorized drafts"
+    },
+    {
+      "code": "marks.componentList",
+      "description": "Same scheme permissions"
+    },
+    {
+      "code": "marks.record",
+      "description": "Assigned faculty draft, eligible roster and max, revision"
+    },
+    {
+      "code": "marks.publish",
+      "description": "Independent authorized reviewer; append published versions; expected draft revision list"
+    },
+    {
+      "code": "marks.list",
+      "description": "S own published only; C published in assigned class; F own assigned draft; H/CA permitted scoped"
+    },
+    {
+      "code": "file.stage",
+      "description": "Upload intent tied to authorized existing offering/task/case or tenant import context; 10MiB pilot max; presigned private staging"
+    },
+    {
+      "code": "file.finalize",
+      "description": "Uploader and context bind; verify actual size/hash, scan async"
+    },
+    {
+      "code": "file.state",
+      "description": "Uploader or permitted resource actor; no object key"
+    },
+    {
+      "code": "file.download",
+      "description": "Clean file; resolve parent task/attempt/evidence and exact file rights; coordinator statuses only unless separately permitted"
+    },
+    {
+      "code": "task.create",
+      "description": "Assigned faculty, valid due dates and requirement kind"
+    },
+    {
+      "code": "task.revise",
+      "description": "Assigned faculty, immutable version, after signoff requires controlled reopen"
+    },
+    {
+      "code": "task.publish",
+      "description": "Assigned faculty, immutable next version and dates"
+    },
+    {
+      "code": "task.list",
+      "description": "S own enrolled published; staff scoped progress; H/CA no arbitrary files"
+    },
+    {
+      "code": "task.extend",
+      "description": "Assigned subject student and reason; policy exception scope"
+    },
+    {
+      "code": "submission.create",
+      "description": "S own active applicable enrollment upload; F physical record only, no impersonation; current version and deadline"
+    },
+    {
+      "code": "submission.list",
+      "description": "Student own; faculty assigned; coordinator/H/CA status only no attachment/feedback unless delegated"
+    },
+    {
+      "code": "submission.review",
+      "description": "Assigned faculty, exact attempt, clean file or physical receipt, revision and reason"
+    },
+    {
+      "code": "clearance.policyCreate",
+      "description": "Versioned program policy, attendance policy same, optional marks, exceptions"
+    },
+    {
+      "code": "clearance.policyPublish",
+      "description": "Independent approval, policy completeness"
+    },
+    {
+      "code": "clearance.policyList",
+      "description": "Applicable policy only, staff drafts permitted"
+    },
+    {
+      "code": "clearance.cycleCreate",
+      "description": "Scoped term and matching published clearance policy"
+    },
+    {
+      "code": "clearance.cycleOpen",
+      "description": "Scoped authorized reviewer; instantiate cases/requirements atomically from applicable roster"
+    },
+    {
+      "code": "clearance.cycleList",
+      "description": "Authorized cohort term, student own"
+    },
+    {
+      "code": "clearance.caseList",
+      "description": "CA/H scope, C assigned, F own subject projection, S own"
+    },
+    {
+      "code": "clearance.caseGet",
+      "description": "Exact object checks; faculty limited own subject reason projection"
+    },
+    {
+      "code": "clearance.requirements",
+      "description": "Individual applicable subject requirements; F only assigned"
+    },
+    {
+      "code": "clearance.signoff",
+      "description": "Assigned faculty, task gates and applicable subject; immutable signature evidence"
+    },
+    {
+      "code": "clearance.evaluate",
+      "description": "Authorized assigned section, compute inside versioned transaction no manual ready override"
+    },
+    {
+      "code": "clearance.approve",
+      "description": "C assigned class or delegated forms CA/H; all gates, lock and reevaluate, immutable snapshot and document reference"
+    },
+    {
+      "code": "clearance.bulkApprove",
+      "description": "Each assigned case independently lock/version, atomic all-or-none maximum 100; snapshot each"
+    },
+    {
+      "code": "clearance.forward",
+      "description": "Delegated forms admin/assigned coordinator; actual manual receipt and current approved decision"
+    },
+    {
+      "code": "clearance.document",
+      "description": "Current or explicitly selected approved version; S own; render from immutable snapshot"
+    },
+    {
+      "code": "clearance.exceptionRequest",
+      "description": "Scoped requester, published policy allows; never automatic bypass"
+    },
+    {
+      "code": "clearance.exceptionList",
+      "description": "Own scoped case with minimized evidence"
+    },
+    {
+      "code": "clearance.exceptionReview",
+      "description": "Independent policy-authorized reviewer, exact gate; audit, recompute"
+    },
+    {
+      "code": "correction.request",
+      "description": "Own or permitted target; typed attendance/mark/case/profile; no direct grade changes"
+    },
+    {
+      "code": "correction.list",
+      "description": "Own/proper department/class/subject; no PII leaks"
+    },
+    {
+      "code": "correction.review",
+      "description": "Independent delegated reviewer; approved correction triggers new revision, superseding case when needed"
+    },
+    {
+      "code": "notification.list",
+      "description": "Own recipient only"
+    },
+    {
+      "code": "notification.read",
+      "description": "Own recipient only"
+    },
+    {
+      "code": "notification.preference",
+      "description": "Own preferences, critical security events cannot all be disabled"
+    },
+    {
+      "code": "report.scoped",
+      "description": "Enforce role scope and minimum population; S own personal progress only; no other students"
+    },
+    {
+      "code": "report.authority",
+      "description": "UA only verified authority program edges and masked aggregates; SA platform non-PII counts, dedicated aggregation service"
+    },
+    {
+      "code": "report.export",
+      "description": "Own allowed projection, cap, recheck at delivery, audit, CSV formula escaping"
+    },
+    {
+      "code": "report.exportStatus",
+      "description": "Requestor only or explicitly authorized reviewer; expire and revoke"
+    },
+    {
+      "code": "audit.scoped",
+      "description": "Scoped minimal activity data; student own case history only; no raw before/after payload"
+    },
+    {
+      "code": "audit.platform",
+      "description": "Platform/authority metadata only; UA own authority; no unrestricted personal data"
+    },
+    {
+      "code": "config.create",
+      "description": "Propose typed config version with retention and limits; no permission policy"
+    },
+    {
+      "code": "config.approve",
+      "description": "Independent reviewer; explicit config version"
+    },
+    {
+      "code": "membership.profileCreate",
+      "description": "Scoped member, explicitly student/faculty, not automatically granted role"
+    },
+    {
+      "code": "mapping.revise",
+      "description": "Draft only; whole validated subject list, optimistic concurrency"
+    },
+    {
+      "code": "tenant.activationRequest",
+      "description": "Create registrar verification proposal targeting catalog college; no operational activation"
+    },
+    {
+      "code": "mapping.manualSubject",
+      "description": "Coordinator of exact section manually enters subject code/title, credits if confirmed, kind, required; draft only; HOD confirms before mapping publish"
+    },
+    {
+      "code": "mapping.manualTeacher",
+      "description": "Same draft coordinator/department, select active faculty by stable ID, dated assignment"
+    },
+    {
+      "code": "mapping.confirmManual",
+      "description": "Independent reviewer matches confirmed curriculum subject or first creates/approves curriculum amendment; no guessed syllabus"
+    },
+    {
+      "code": "mapping.teacherChangeReview",
+      "description": "Separate reviewer, row lock, non-overlap, end previous and append prospective teacher, audit"
+    }
+  ],
+  "rolePermissions": [
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "catalog.reviewList"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "catalog.reviewList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "catalog.reviewList"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "catalog.reviewDecision"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "catalog.releaseApprove"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "tenant.activate"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "identity.grant"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "identity.grant"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "identity.grant"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "identity.grantApprove"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "identity.grantApprove"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "identity.grantApprove"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "identity.grantRevoke"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "identity.grantRevoke"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "identity.grantRevoke"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "identity.grantList"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "identity.grantList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "identity.grantList"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "identity.breakGlass"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "identity.breakGlassApprove"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "membership.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "membership.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "membership.list"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.get"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "membership.get"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "membership.get"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "membership.get"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "membership.get"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.invite"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.state"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.import"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.importPreview"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.importCommit"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.departmentList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.departmentList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.departmentList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.departmentList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.departmentList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.departmentGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.departmentGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.departmentGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.departmentGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.departmentGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.departmentCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.departmentPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.programList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.programList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.programList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.programList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.programList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.programGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.programGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.programGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.programGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.programGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.programCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.programPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.academicSessionList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.academicSessionList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.academicSessionList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.academicSessionList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.academicSessionList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.academicSessionGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.academicSessionGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.academicSessionGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.academicSessionGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.academicSessionGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.academicSessionCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.academicSessionPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.cohortList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.cohortList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.cohortList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.cohortList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.cohortList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.cohortGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.cohortGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.cohortGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.cohortGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.cohortGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.cohortCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.cohortCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.cohortPublish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.cohortPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.curriculumList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.curriculumList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.curriculumList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.curriculumList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.curriculumList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.curriculumGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.curriculumGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.curriculumGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.curriculumGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.curriculumGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.curriculumCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.curriculumCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.curriculumPublish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.curriculumPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.subjectList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.subjectList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.subjectList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.subjectList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.subjectList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.subjectGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.subjectGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.subjectGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.subjectGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.subjectGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.subjectCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.subjectCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.subjectPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.termList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.termList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.termList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.termList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.termList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.termGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.termGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.termGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.termGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.termGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.termCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.termCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.termPublish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.termPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.sectionList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.sectionList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.sectionList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.sectionList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.sectionList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.sectionGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.sectionGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.sectionGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.sectionGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.sectionGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.sectionCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.sectionCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.sectionPublish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.sectionPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.curriculumSubjectCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.curriculumSubjectCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "academic.curriculumSubjects"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "academic.curriculumSubjects"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "academic.curriculumSubjects"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "academic.curriculumSubjects"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "academic.curriculumSubjects"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "enrollment.create"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "enrollment.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "enrollment.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "enrollment.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "enrollment.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "enrollment.list"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "enrollment.transition"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "enrollment.preview"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "enrollment.preview"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "enrollment.preview"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "enrollment.sectionAssign"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "enrollment.sectionAssign"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "enrollment.sectionRoster"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "enrollment.sectionRoster"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "enrollment.sectionRoster"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "enrollment.sectionRoster"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "enrollment.sectionRoster"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.draft"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.draft"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.draft"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "mapping.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "mapping.list"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.submit"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.submit"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.submit"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.review"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.review"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.teacherChange"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.teacherChange"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.teacherChange"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.subjectEnroll"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.subjectEnroll"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.subjectEnroll"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.subjectRoster"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.subjectRoster"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.subjectRoster"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "mapping.subjectRoster"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "mapping.subjectRoster"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.policyCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.policyCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.policyPublish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.policyPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.policyList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.policyList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "attendance.policyList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.policyList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "attendance.policyList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.register"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.register"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.register"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.registerList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.registerList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "attendance.registerList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.registerList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "attendance.registerList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.periodCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.periodList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.periodList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "attendance.periodList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.periodList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "attendance.periodList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.record"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.record"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.entries"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.entries"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "attendance.entries"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "attendance.entries"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "attendance.entries"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.close"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.close"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "attendance.reopen"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "attendance.reopen"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.schemeCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.schemeCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.assessmentCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.assessmentCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.schemePublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.schemePublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.schemeList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.schemeList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "marks.schemeList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "marks.schemeList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "marks.schemeList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.componentList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.componentList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "marks.componentList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "marks.componentList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "marks.componentList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "marks.record"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.publish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.publish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "marks.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "marks.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "marks.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "marks.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "marks.list"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "file.stage"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "file.stage"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "file.stage"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "file.stage"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "file.stage"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "file.finalize"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "file.finalize"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "file.finalize"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "file.finalize"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "file.finalize"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "file.state"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "file.state"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "file.state"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "file.state"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "file.state"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "file.download"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "file.download"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "file.download"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "file.download"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "file.download"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "task.create"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "task.revise"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "task.publish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "task.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "task.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "task.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "task.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "task.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "task.extend"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "submission.create"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "submission.create"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "submission.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "submission.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "submission.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "submission.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "submission.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "submission.review"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.policyCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.policyCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.policyPublish"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.policyPublish"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.policyList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.policyList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.policyList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.policyList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.policyList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.cycleCreate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.cycleCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.cycleOpen"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.cycleOpen"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.cycleList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.cycleList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.cycleList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.cycleList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.cycleList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.caseList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.caseList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.caseList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.caseList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.caseList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.caseGet"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.caseGet"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.caseGet"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.caseGet"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.caseGet"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.requirements"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.requirements"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.requirements"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.requirements"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.requirements"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.signoff"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.evaluate"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.evaluate"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.evaluate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.approve"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.approve"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.approve"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.bulkApprove"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.bulkApprove"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.bulkApprove"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.forward"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.forward"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.document"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.document"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.document"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.document"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.exceptionRequest"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.exceptionRequest"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.exceptionRequest"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.exceptionRequest"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.exceptionRequest"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.exceptionList"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.exceptionList"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "clearance.exceptionList"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "clearance.exceptionList"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "clearance.exceptionList"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "clearance.exceptionReview"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "clearance.exceptionReview"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "correction.request"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "correction.request"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "correction.request"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "correction.request"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "correction.request"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "correction.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "correction.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "correction.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "correction.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "correction.list"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "correction.review"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "correction.review"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "notification.list"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "notification.list"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "notification.list"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "notification.list"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "notification.list"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "notification.read"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "notification.read"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "notification.read"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "notification.read"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "notification.read"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "notification.preference"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "notification.preference"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "notification.preference"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "notification.preference"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "notification.preference"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "report.scoped"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "report.scoped"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "report.scoped"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "report.scoped"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "report.scoped"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "report.authority"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "report.authority"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "report.export"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "report.export"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "report.export"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "report.export"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "report.export"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "report.exportStatus"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "report.exportStatus"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "report.exportStatus"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "report.exportStatus"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "report.exportStatus"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "audit.scoped"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "audit.scoped"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "audit.scoped"
+    },
+    {
+      "role_code": "FACULTY",
+      "permission_code": "audit.scoped"
+    },
+    {
+      "role_code": "STUDENT",
+      "permission_code": "audit.scoped"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "audit.platform"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "audit.platform"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "config.create"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "config.approve"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "membership.profileCreate"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.revise"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.revise"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.revise"
+    },
+    {
+      "role_code": "SUPER_ADMIN",
+      "permission_code": "tenant.activationRequest"
+    },
+    {
+      "role_code": "UNIVERSITY_ADMIN",
+      "permission_code": "tenant.activationRequest"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "tenant.activationRequest"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.manualSubject"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.manualSubject"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.manualSubject"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.manualTeacher"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.manualTeacher"
+    },
+    {
+      "role_code": "COORDINATOR",
+      "permission_code": "mapping.manualTeacher"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.confirmManual"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.confirmManual"
+    },
+    {
+      "role_code": "COLLEGE_ADMIN",
+      "permission_code": "mapping.teacherChangeReview"
+    },
+    {
+      "role_code": "HOD",
+      "permission_code": "mapping.teacherChangeReview"
+    }
+  ]
+}

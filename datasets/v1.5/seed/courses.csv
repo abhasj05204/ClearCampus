@@ -1,0 +1,21 @@
+id,code,name,degree_level,typical_years,typical_term_system,remarks
+edfd2de3-5860-564b-8de2-585116269a1a,BTech,Bachelor of Technology,UG,4,SEMESTER,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+d50d20a2-a054-5b08-a7d9-46ff49b6b8a9,MTech,Master of Technology,PG,2,SEMESTER,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+614d134c-4337-57a2-a1d0-cca000688d97,Diploma,Diploma,DIPLOMA,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+88e1e550-0b2a-552e-b9fc-f501bf89a56a,MBA,Master of Business Administration,PG,2,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+d9920c28-5994-524d-a9e2-dcf52dbc5f3e,BBA,Bachelor of Business Administration,UG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+aa1e6eda-6d70-508d-a6d1-8ef2096865a4,BCA,Bachelor of Computer Applications,UG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+92802192-6cc5-5fa3-97bd-34356abf98c8,MCA,Master of Computer Applications,PG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+e6931b13-b306-5532-a2b9-0de17c2992c9,BSc,Bachelor of Science,UG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+d01b45b2-0015-5040-b8de-e7aa1efed3e3,MSc,Master of Science,PG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+695717ab-775f-5179-a892-0230f7cbd031,BCom,Bachelor of Commerce,UG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+1f35756b-41a6-5782-8e0e-098c1e3ecaf0,BS,Bachelor of Science (BS),UG,4,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+b1477451-452c-5f34-88a9-12794a31a9a7,BDes,Bachelor of Design,UG,4,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+4634ea9f-f06b-5a7c-950f-776e090fec7a,MS Research,Master of Science (Research),PG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+74bb3562-2a51-5262-960b-9d3b61322327,BTech+MTech,Integrated BTech and MTech,DUAL,5,SEMESTER,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+2985f2ca-13ed-5497-bb25-087a7bda4513,MBA Tech,Integrated MBA Tech,DUAL,5,SEMESTER,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+0acc8f3a-7698-5e7e-8683-d2631250afb8,Integrated MCA,Integrated MCA,DUAL,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+3cb4dd44-53ac-525a-a68f-1b8cd302d4ea,PG Diploma,Postgraduate Diploma,PG,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+dc8704d6-bc0f-5fc0-b680-a2e968035322,BSc+MSc,Integrated BSc and MSc,DUAL,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+8eb57dee-22e3-5780-af43-79bfdc1cbf71,BCA+MCA,Integrated BCA and MCA,DUAL,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.
+41c19524-fc17-59cc-ba47-f54c94e5bc26,BBA+MBA,Integrated BBA and MBA,DUAL,,UNSPECIFIED,Taxonomy/default only; actual duration and cohort regulations require institution confirmation.

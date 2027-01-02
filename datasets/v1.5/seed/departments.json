@@ -1,0 +1,272 @@
+[
+  {
+    "id": "37ddfaa8-28d3-5ca2-92e2-38798b66ccd0",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "name": "Computer Science and Engineering (Data Science)",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "96e58c13-3ee6-583a-b349-ebff7baddcb7",
+    "remarks": "Official individual department page."
+  },
+  {
+    "id": "978d8bb6-cdce-54fd-bdf9-c9606a586de9",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "name": "Computer Science and Engineering (Cyber Security)",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "6c4edfce-6a49-5b81-b9bc-aa6454b357e5",
+    "remarks": "Official individual department page."
+  },
+  {
+    "id": "af27a03d-60a7-5014-bb8e-4c69c5a52f7a",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "name": "Electronics and Communication Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "3c0246d3-5b06-5b4b-829b-e8f864d0ff1b",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "8d903ccd-67e1-513d-8bae-7c1a8a306f87",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "name": "Civil Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "0841fb8a-7315-5e2f-bfe5-e88f53af2b80",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "c0f14150-3dc6-5edc-9f5a-0a8a3acae93e",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Electrical Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "d1d9ab39-bd31-5d7d-8716-87f13e15ea24",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "4eb92d76-8b6a-5149-9b07-bdc225eec32e",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Civil Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "2c32ea98-f0d2-5038-9651-14ce9ce367e5",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Chemical Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "9af7fe5a-5089-58d4-8f2a-dc8cecd37cb8",
+    "college_id": "1e8db30f-1ba2-5753-93ae-fcae48eee87f",
+    "name": "Computer Science and Information Technology",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "0ea839a1-0463-5f40-9707-38c88841d67b",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "93e8e119-5ecc-5287-b79d-be002ee1dda7",
+    "college_id": "08627ce9-2e9e-5ab7-be34-60027fb7cfa0",
+    "name": "Computer Science and Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "0b14446f-941a-5d1d-a25a-486fc32739ee",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "325cab51-20af-5887-ac7a-93d241b90328",
+    "college_id": "08627ce9-2e9e-5ab7-be34-60027fb7cfa0",
+    "name": "Electronics and Instrumentation Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "0b14446f-941a-5d1d-a25a-486fc32739ee",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "13b644f1-f283-50ef-8a18-c1e7ad7b39b3",
+    "college_id": "29496872-e77f-5b36-b5f8-a33e7ee94df6",
+    "name": "Computer Science and Information Technology",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "89ccd53b-b1b5-5421-80f0-e0be33bc6bb2",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "38be77b1-cf75-579b-a2ce-ce565beebe2c",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Computer Science and Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "3b4c268f-365e-5466-869c-12bd4de4854f",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Mechanical Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "fdff14eb-5b2e-57fa-b05e-39a26ac313d1",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Metallurgical Engineering and Materials Science",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "040119be-cd39-513f-a4cb-14bb3572a435",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Mathematics and Computing",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "53428762-28e4-5bea-a1d2-8e8e6a42e1f6",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Engineering Physics",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "aa8a767c-7af7-5133-9a3d-cd0c1beeb447",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Space Science and Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "bdc03865-fb74-56d5-8825-cdf24b908866",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Biomedical Engineering and Data Science",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "f3329f6f-9e4e-50a2-b277-cc71c36238ce",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Environmental Economics and Sustainable Engineering",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "d479405d-1aff-59e7-ba28-2c00d753644c",
+    "college_id": "c6180221-bd41-56e0-9d66-8731bf987acd",
+    "name": "Applied and Industrial Chemistry",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "bfa80910-9ba1-57f8-bd91-d520ef1f95fc",
+    "remarks": "Published department or departmental curriculum label; confirm operational mapping."
+  },
+  {
+    "id": "aac61cde-b477-546c-9c99-a05d4d25620a",
+    "college_id": "61a58aa5-5324-5bc5-ac08-f8747245011f",
+    "name": "School Of Physics",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  },
+  {
+    "id": "10d237de-ea51-55e9-9f51-bdae520a9922",
+    "college_id": "56802b70-c55e-59fa-9981-6aac8c5b27fb",
+    "name": "School Of Data Science And Forecasting",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  },
+  {
+    "id": "9cb60d99-7b40-5fe5-aaf9-2c8646113163",
+    "college_id": "0f46dccd-ae4c-5a95-8406-6ba514dbb188",
+    "name": "School Of Energy & Environmental Studies, Devi Ahilya Vishwavidayala",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  },
+  {
+    "id": "16a6c015-e471-585e-8a7d-e38375d7e160",
+    "college_id": "f4dab093-1951-5485-8ce5-2e901b986736",
+    "name": "School Of Computer Science & It",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  },
+  {
+    "id": "a4948f21-d488-501d-bc8f-833ce2d7748d",
+    "college_id": "61b78a63-812f-5800-a467-fe34f4f093a3",
+    "name": "School Of Electronics, Devi Ahilya University, Indore",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  },
+  {
+    "id": "aa51a00b-1df6-509e-80e2-0c17fd8883a8",
+    "college_id": "bace76df-233f-5765-9390-24dac9f2e168",
+    "name": "School Of Instrumentation, Devi Ahilya Vishwavidyalaya",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  },
+  {
+    "id": "8a34034f-8946-55bb-8916-93818201691b",
+    "college_id": "7b0d97b7-b538-5456-9898-419fa825ba87",
+    "name": "International Institute of Professional Studies, DAVV",
+    "department_code": null,
+    "mapping_type": "OFFICIAL_DEPARTMENT",
+    "verification_status": "VERIFIED",
+    "source_id": "327922d9-323b-5981-ab20-2a68b731b9bc",
+    "remarks": "Official university teaching unit at school level; sub-department structure not established."
+  }
+]

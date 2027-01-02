@@ -1,0 +1,26 @@
+{
+  "name": "@clearcampus/database",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "npm run generate && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "generate": "node ../../scripts/run-tool.mjs prisma generate --no-hints --schema prisma/schema.prisma",
+    "validate": "node ../../scripts/run-tool.mjs prisma validate --schema prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1"
+  },
+  "devDependencies": {
+    "@clearcampus/config": "0.4.0",
+    "prisma": "7.10.1"
+  }
+}

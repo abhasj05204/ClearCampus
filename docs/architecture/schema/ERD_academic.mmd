@@ -1,0 +1,223 @@
+erDiagram
+  ACADEMIC_DEPARTMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid catalog_department_id FK
+  }
+  FACULTY_PROFILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid member_id FK
+    uuid department_id FK
+  }
+  STUDENT_PROFILES {
+    uuid id PK
+    uuid tenant_id FK
+    uuid member_id FK
+  }
+  PROGRAM_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid catalog_program_id FK
+    uuid department_id FK
+    uuid confirmed_by FK
+  }
+  ACADEMIC_SESSIONS {
+    uuid id PK
+    uuid tenant_id FK
+  }
+  COHORTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    uuid admission_session_id FK
+  }
+  CURRICULUM_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid program_id FK
+    uuid created_by FK
+    uuid approved_by FK
+  }
+  SUBJECTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid department_id FK
+  }
+  CURRICULUM_SUBJECTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid curriculum_id FK
+    uuid subject_id FK
+  }
+  COHORT_TERMS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid cohort_id FK
+    uuid program_id FK
+    uuid session_id FK
+    uuid curriculum_id FK
+  }
+  SECTIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid cohort_term_id FK
+    uuid cohort_id FK
+  }
+  ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid student_id FK
+    uuid cohort_id FK
+    uuid previous_enrollment_id FK
+  }
+  SECTION_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid enrollment_id FK
+    uuid section_id FK
+    uuid cohort_id FK
+    uuid cohort_term_id FK
+  }
+  MAPPING_VERSIONS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    uuid created_by FK
+    uuid reviewed_by FK
+  }
+  SUBJECT_OFFERINGS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid section_id FK
+    uuid mapping_id FK
+    uuid curriculum_subject_id FK
+  }
+  TEACHING_ASSIGNMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid faculty_id FK
+  }
+  SUBJECT_ENROLLMENTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid section_enrollment_id FK
+    uuid section_id FK
+  }
+  MAPPING_SUBJECT_PROPOSALS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid mapping_id FK
+    uuid confirmed_curriculum_subject_id FK
+  }
+  MAPPING_TEACHER_PROPOSALS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_proposal_id FK
+    uuid faculty_id FK
+  }
+  TEACHER_CHANGE_REQUESTS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid subject_offering_id FK
+    uuid faculty_id FK
+    uuid replaces_assignment_id FK
+    uuid requested_by FK
+    uuid reviewed_by FK
+  }
+  COLLEGE_PROGRAMS {
+    uuid id PK
+    uuid college_id FK
+    uuid university_id FK
+    uuid affiliation_id FK
+    uuid course_id FK
+    uuid department_id FK
+    uuid specialization_id FK
+    uuid source_id FK
+  }
+  DEPARTMENTS {
+    uuid id PK
+    uuid college_id FK
+    uuid source_id FK
+  }
+  MEMBERS {
+    uuid id PK
+    uuid tenant_id FK
+    uuid user_id FK
+  }
+  TENANTS {
+    uuid id PK
+    uuid activated_by FK
+  }
+  USERS {
+    uuid id PK
+  }
+  TENANTS ||--o{ ACADEMIC_DEPARTMENTS : "tenant_id"
+  DEPARTMENTS o|--o{ ACADEMIC_DEPARTMENTS : "catalog_department_id/tenant_id"
+  TENANTS ||--o{ FACULTY_PROFILES : "tenant_id"
+  MEMBERS ||--o| FACULTY_PROFILES : "tenant_id/member_id"
+  ACADEMIC_DEPARTMENTS ||--o{ FACULTY_PROFILES : "tenant_id/department_id"
+  TENANTS ||--o{ STUDENT_PROFILES : "tenant_id"
+  MEMBERS ||--o| STUDENT_PROFILES : "tenant_id/member_id"
+  TENANTS ||--o{ PROGRAM_OFFERINGS : "tenant_id"
+  COLLEGE_PROGRAMS ||--o{ PROGRAM_OFFERINGS : "catalog_program_id/tenant_id"
+  ACADEMIC_DEPARTMENTS ||--o{ PROGRAM_OFFERINGS : "tenant_id/department_id"
+  USERS ||--o{ PROGRAM_OFFERINGS : "confirmed_by"
+  TENANTS ||--o{ ACADEMIC_SESSIONS : "tenant_id"
+  TENANTS ||--o{ COHORTS : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ COHORTS : "tenant_id/program_id"
+  ACADEMIC_SESSIONS ||--o{ COHORTS : "tenant_id/admission_session_id"
+  TENANTS ||--o{ CURRICULUM_VERSIONS : "tenant_id"
+  PROGRAM_OFFERINGS ||--o{ CURRICULUM_VERSIONS : "tenant_id/program_id"
+  USERS ||--o{ CURRICULUM_VERSIONS : "created_by"
+  USERS o|--o{ CURRICULUM_VERSIONS : "approved_by"
+  TENANTS ||--o{ SUBJECTS : "tenant_id"
+  ACADEMIC_DEPARTMENTS o|--o{ SUBJECTS : "tenant_id/department_id"
+  TENANTS ||--o{ CURRICULUM_SUBJECTS : "tenant_id"
+  CURRICULUM_VERSIONS ||--o{ CURRICULUM_SUBJECTS : "tenant_id/curriculum_id"
+  SUBJECTS ||--o{ CURRICULUM_SUBJECTS : "tenant_id/subject_id"
+  TENANTS ||--o{ COHORT_TERMS : "tenant_id"
+  COHORTS ||--o{ COHORT_TERMS : "tenant_id/cohort_id/program_id"
+  CURRICULUM_VERSIONS ||--o{ COHORT_TERMS : "tenant_id/curriculum_id/program_id"
+  ACADEMIC_SESSIONS ||--o{ COHORT_TERMS : "tenant_id/session_id"
+  TENANTS ||--o{ SECTIONS : "tenant_id"
+  COHORT_TERMS ||--o{ SECTIONS : "tenant_id/cohort_term_id/cohort_id"
+  TENANTS ||--o{ ENROLLMENTS : "tenant_id"
+  STUDENT_PROFILES ||--o{ ENROLLMENTS : "tenant_id/student_id"
+  COHORTS ||--o{ ENROLLMENTS : "tenant_id/cohort_id"
+  ENROLLMENTS o|--o{ ENROLLMENTS : "tenant_id/previous_enrollment_id"
+  TENANTS ||--o{ SECTION_ENROLLMENTS : "tenant_id"
+  ENROLLMENTS ||--o{ SECTION_ENROLLMENTS : "tenant_id/enrollment_id/cohort_id"
+  SECTIONS ||--o{ SECTION_ENROLLMENTS : "tenant_id/section_id/cohort_id/cohort_term_id"
+  TENANTS ||--o{ MAPPING_VERSIONS : "tenant_id"
+  SECTIONS ||--o{ MAPPING_VERSIONS : "tenant_id/section_id"
+  USERS ||--o{ MAPPING_VERSIONS : "created_by"
+  USERS o|--o{ MAPPING_VERSIONS : "reviewed_by"
+  TENANTS ||--o{ SUBJECT_OFFERINGS : "tenant_id"
+  MAPPING_VERSIONS ||--o{ SUBJECT_OFFERINGS : "tenant_id/mapping_id/section_id"
+  CURRICULUM_SUBJECTS ||--o{ SUBJECT_OFFERINGS : "tenant_id/curriculum_subject_id"
+  TENANTS ||--o{ TEACHING_ASSIGNMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ TEACHING_ASSIGNMENTS : "tenant_id/subject_offering_id"
+  FACULTY_PROFILES ||--o{ TEACHING_ASSIGNMENTS : "tenant_id/faculty_id"
+  TENANTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/subject_offering_id/section_id"
+  SECTION_ENROLLMENTS ||--o{ SUBJECT_ENROLLMENTS : "tenant_id/section_enrollment_id/section_id"
+  TENANTS ||--o{ MAPPING_SUBJECT_PROPOSALS : "tenant_id"
+  MAPPING_VERSIONS ||--o{ MAPPING_SUBJECT_PROPOSALS : "tenant_id/mapping_id"
+  CURRICULUM_SUBJECTS o|--o{ MAPPING_SUBJECT_PROPOSALS : "tenant_id/confirmed_curriculum_subject_id"
+  TENANTS ||--o{ MAPPING_TEACHER_PROPOSALS : "tenant_id"
+  MAPPING_SUBJECT_PROPOSALS ||--o{ MAPPING_TEACHER_PROPOSALS : "tenant_id/subject_proposal_id"
+  FACULTY_PROFILES ||--o{ MAPPING_TEACHER_PROPOSALS : "tenant_id/faculty_id"
+  TENANTS ||--o{ TEACHER_CHANGE_REQUESTS : "tenant_id"
+  SUBJECT_OFFERINGS ||--o{ TEACHER_CHANGE_REQUESTS : "tenant_id/subject_offering_id"
+  FACULTY_PROFILES ||--o{ TEACHER_CHANGE_REQUESTS : "tenant_id/faculty_id"
+  TEACHING_ASSIGNMENTS o|--o{ TEACHER_CHANGE_REQUESTS : "tenant_id/replaces_assignment_id/subject_offering_id"
+  USERS ||--o{ TEACHER_CHANGE_REQUESTS : "requested_by"
+  USERS o|--o{ TEACHER_CHANGE_REQUESTS : "reviewed_by"
+  DEPARTMENTS o|--o{ COLLEGE_PROGRAMS : "department_id"
+  DEPARTMENTS o|--o{ COLLEGE_PROGRAMS : "department_id/college_id"
+  TENANTS ||--o{ MEMBERS : "tenant_id"
+  USERS ||--o{ MEMBERS : "user_id"
+  USERS o|--o{ TENANTS : "activated_by"
