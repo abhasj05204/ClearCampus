@@ -169,8 +169,9 @@ const routes = [
   ),
 ];
 const schema = (x) => {
-  const { $schema, ...rest } = z.toJSONSchema(x, { io: 'input' });
-  return rest;
+  const result = z.toJSONSchema(x, { io: 'input' });
+  delete result.$schema;
+  return result;
 };
 const json = (x) => ({ 'application/json': { schema: schema(x) } });
 const error = z.object({ code: z.string(), message: z.string(), requestId: z.string() });
