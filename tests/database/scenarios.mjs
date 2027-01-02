@@ -4,6 +4,7 @@ import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import pg from 'pg';
 import { createTenantDatabase } from '@clearcampus/database';
+import { planLegacyCrosswalk } from '../../scripts/legacy-crosswalk.mjs';
 const { Client } = pg;
 pg.types.setTypeParser(1082, (value) => value);
 const root = path.resolve('docs/architecture');
@@ -1172,6 +1173,23 @@ try {
   } finally {
     await tenantDb.close();
     await db.exec(`DROP ROLE ${login}`);
+  }
+  const dryRun = planLegacyCrosswalk([
+    { table: 'people', key: 'synthetic-1', payload: { fixture: true } },
+    { table: 'clearance_records', key: 'demo', payload: { fixture: true } },
+  ]);
+  const runId = await add('migration_runs', {
+    source_hash: dryRun.source_hash,
+    state: 'DRY_RUN',
+    counts: dryRun.counts,
+  });
+  await db.exec('SET ROLE cc_migration_runtime');
+  try {
+    for (const e of dryRun.entries) await add('migration_crosswalk', { run_id: runId, ...e });
+    check('crosswalk_reconciled', (await count('migration_crosswalk', 'run_id=$1', [runId])) === 2);
+    await deny('migration_role_cannot_read_users', () => count('users'), '42501');
+  } finally {
+    await db.exec('RESET ROLE');
   }
   // Plan evidence on actual fixture; no production-scale latency claim.
   const plan = await one(
