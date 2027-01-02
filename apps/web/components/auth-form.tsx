@@ -1,4 +1,5 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 const titles: Record<string, string> = {
@@ -10,6 +11,7 @@ const titles: Record<string, string> = {
   reset: 'Set a new password',
 };
 export function AuthForm({ flow }: { flow: string }) {
+  const router = useRouter();
   const [visible, setVisible] = useState(false),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(''),
@@ -63,7 +65,7 @@ export function AuthForm({ flow }: { flow: string }) {
         throw new Error(j.message ?? 'Unable to continue');
       }
       if (j.mfaRequired) setChallenge(j.challenge);
-      else if (flow === 'login') window.location.assign('/account');
+      else if (flow === 'login') router.push('/account');
       else
         setMessage(
           flow === 'forgot' || flow === 'resend'

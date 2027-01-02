@@ -1,4 +1,5 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 type User = {
   name: string;
@@ -14,6 +15,7 @@ type User = {
   }>;
 };
 export function AccountSecurity({ user }: { user: User }) {
+  const router = useRouter();
   const [csrf, setCsrf] = useState(user.csrf),
     [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false),
@@ -76,7 +78,7 @@ export function AccountSecurity({ user }: { user: User }) {
             className={button}
             disabled={busy}
             onClick={async () => {
-              if (await call('logout', {})) window.location.assign('/auth/login');
+              if (await call('logout', {})) router.push('/auth/login');
             }}
           >
             Sign out
@@ -167,7 +169,7 @@ export function AccountSecurity({ user }: { user: User }) {
               className={button}
               disabled={busy}
               onClick={async () => {
-                if (await call('logout-all', {})) window.location.assign('/auth/login');
+                if (await call('logout-all', {})) router.push('/auth/login');
               }}
             >
               Sign out everywhere

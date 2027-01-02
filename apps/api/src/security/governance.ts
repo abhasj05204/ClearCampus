@@ -35,7 +35,7 @@ async function canDelegate(tx: IdentityTx, actor: VerifiedActor, p: GrantProposa
   ) {
     const [r] = await tx.$queryRaw<
       Array<{ ok: boolean }>
-    >`SELECT EXISTS(SELECT 1 FROM college_affiliations WHERE college_id=${p.tenantId}::uuid AND university_id=${actor.scope.authorityId}::uuid AND verification_status='VERIFIED') AS ok`;
+    >`SELECT EXISTS(SELECT 1 FROM college_affiliations WHERE college_id=${p.tenantId}::uuid AND university_id=${actor.scope.authorityId}::uuid AND verification_status='VERIFIED' AND (valid_from IS NULL OR valid_from<=current_date) AND (valid_to IS NULL OR valid_to>=current_date)) AS ok`;
     return !!r?.ok;
   }
   return (
@@ -88,6 +88,10 @@ export class GovernanceService {
       if (!r || r.state !== 'PENDING') throw conflict();
       const p = r.proposal;
       if (actor.userId === r.requested_by || !(await canDelegate(tx, actor, p))) throw forbid();
+      const [proposerAccount] = await tx.$queryRaw<
+        Array<{ ok: boolean }>
+      >`SELECT EXISTS(SELECT 1 FROM users u JOIN auth_private.credentials c ON c.user_id=u.id WHERE u.id=${r.requested_by}::uuid AND u.disabled_at IS NULL AND c.verified_at IS NOT NULL AND c.mfa_secret IS NOT NULL) AS ok`;
+      if (!proposerAccount?.ok) throw forbid();
       const proposer = (await grants(tx, r.requested_by)).find((g) => g.id === p.proposerGrant);
       if (
         !proposer ||
@@ -101,6 +105,10 @@ export class GovernanceService {
           Array<{ id: string }>
         >`SELECT u.id FROM users u JOIN auth_private.credentials c ON c.user_id=u.id WHERE u.id=${p.userId}::uuid AND u.disabled_at IS NULL AND c.verified_at IS NOT NULL FOR UPDATE OF u`;
         if (!target) throw forbid();
+        const duplicate = await tx.$queryRaw<
+          Array<{ id: string }>
+        >`SELECT id FROM role_grants WHERE user_id=${p.userId}::uuid AND role_code=${p.role} AND tenant_id IS NOT DISTINCT FROM ${p.tenantId}::uuid AND university_id IS NOT DISTINCT FROM ${p.authorityId}::uuid AND department_id IS NOT DISTINCT FROM ${p.departmentId}::uuid AND section_id IS NOT DISTINCT FROM ${p.sectionId}::uuid AND revoked_at IS NULL AND (ends_at IS NULL OR ends_at>now())`;
+        if (duplicate.length) throw conflict();
         if (p.tenantId) {
           await tx.$executeRaw`INSERT INTO members(tenant_id,user_id,institution_code,status,joined_on) VALUES(${p.tenantId}::uuid,${p.userId}::uuid,${p.institutionCode},'ACTIVE',current_date) ON CONFLICT(tenant_id,user_id) DO NOTHING`;
           const [m] = await tx.$queryRaw<
