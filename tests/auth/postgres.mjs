@@ -5,9 +5,11 @@ import { validateBrowser } from './browser.mjs';
 import { loadBundle } from '../../scripts/catalog/bundle.mjs';
 import { stageCatalog } from '../../scripts/catalog/import.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { createIdentityDatabase } from '@clearcampus/database';
+import { createIdentityDatabase, createTenantDatabase } from '@clearcampus/database';
 import { readApiEnv } from '@clearcampus/validation';
 import { AuthService } from '../../apps/api/dist/security/service.js';
+import { ScopedAcademicAccess } from '../../apps/api/dist/security/resource.js';
+import { validateScopes } from './scopes.mjs';
 import { createApp } from '../../apps/api/dist/app.js';
 import {
   totp,
@@ -28,6 +30,7 @@ const inbox = [],
     },
     randomBytes(32),
   );
+const tenantDb = createTenantDatabase(process.env.F07_TENANT_URL);
 const app = createApp(
   readApiEnv({
     NODE_ENV: 'test',
@@ -37,6 +40,7 @@ const app = createApp(
   { check: async () => true, close: async () => {} },
   undefined,
   service,
+  new ScopedAcademicAccess(service, tenantDb),
 );
 const server = app.listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
@@ -135,7 +139,9 @@ try {
         [JSON.stringify(row)],
       );
   }
-  const { rows: colleges } = await owner.query('SELECT id FROM colleges ORDER BY id LIMIT 2');
+  const { rows: colleges } = await owner.query(
+    'SELECT c.id FROM colleges c WHERE EXISTS (SELECT 1 FROM college_programs p WHERE p.college_id=c.id) ORDER BY c.id LIMIT 2',
+  );
   assert.equal(colleges.length, 2);
   const [tenant, otherTenant] = colleges.map((c) => c.id);
   for (const id of [tenant, otherTenant])
@@ -398,9 +404,19 @@ try {
     (await owner.query('SELECT count(*)::int n FROM auth_private.security_events')).rows[0].n > 0,
   );
   checks++;
+  checks += await validateScopes({
+    owner,
+    db,
+    base,
+    tenant,
+    otherTenant,
+    admin: current.id,
+    reviewer: reviewer.id,
+  });
   console.log('F07_AUTH_POSTGRES_PASS', JSON.stringify({ checks }));
 } finally {
   server.close();
+  await tenantDb.close();
   await db.close();
   await owner.end();
 }

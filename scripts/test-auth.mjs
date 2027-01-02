@@ -17,6 +17,9 @@ let created = false,
 const stagerLogin = 'cc_f07_stage_' + suffix,
   stagerPw = randomBytes(24).toString('hex');
 let stagerRole = false;
+const tenantLogin = 'cc_f07_tenant_' + suffix,
+  tenantPw = randomBytes(24).toString('hex');
+let tenantRole = false;
 const run = (cmd, args, env) => {
   const r = spawnSync(cmd, args, { env: { ...process.env, ...env }, stdio: 'inherit' });
   assert.equal(r.status, 0, cmd + ' failed');
@@ -45,6 +48,18 @@ try {
   );
   stagerRole = true;
   await admin.query('GRANT cc_catalog_maintainer TO ' + stagerLogin);
+  await admin.query(
+    'CREATE ROLE ' +
+      tenantLogin +
+      " LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '" +
+      tenantPw +
+      "'",
+  );
+  tenantRole = true;
+  await admin.query('GRANT cc_tenant_runtime TO ' + tenantLogin);
+  const tenantUrl = new URL(url);
+  tenantUrl.username = tenantLogin;
+  tenantUrl.password = tenantPw;
   const stager = new URL(url);
   stager.username = stagerLogin;
   stager.password = stagerPw;
@@ -65,6 +80,7 @@ try {
     ...env,
     IDENTITY_DATABASE_URL: identity.href,
     F07_STAGER_URL: stager.href,
+    F07_TENANT_URL: tenantUrl.href,
     F07_TEST_PASSWORD: password,
     F07_REVIEWER_PASSWORD: reviewerPassword,
   });
@@ -72,5 +88,6 @@ try {
   if (created) await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
   if (role) await admin.query('DROP ROLE ' + login);
   if (stagerRole) await admin.query('DROP ROLE ' + stagerLogin);
+  if (tenantRole) await admin.query('DROP ROLE ' + tenantLogin);
   await admin.end();
 }
