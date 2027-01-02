@@ -9,6 +9,7 @@ import { createIdentityDatabase, createTenantDatabase } from '@clearcampus/datab
 import { readApiEnv } from '@clearcampus/validation';
 import { AuthService } from '../../apps/api/dist/security/service.js';
 import { ScopedAcademicAccess } from '../../apps/api/dist/security/resource.js';
+import { validatePerformance } from './performance.mjs';
 import { validateScopes } from './scopes.mjs';
 import { createApp } from '../../apps/api/dist/app.js';
 import {
@@ -52,6 +53,7 @@ const app = createApp(
 const server = app.listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
 const base = 'http://127.0.0.1:' + server.address().port + '/api/v1/auth';
+const requestTimings = { login: [], session: [], authorization: [], other: [] };
 let cookie = '',
   csrf = '',
   checks = 0;
@@ -63,12 +65,22 @@ async function request(path, body, status, options = {}) {
     ...(csrf ? { 'x-csrf-token': csrf } : {}),
     ...options.headers,
   };
+  const started = performance.now();
   const r = await fetch(base + path, {
     method: body === undefined ? 'GET' : 'POST',
     headers,
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const j = await r.json();
+  requestTimings[
+    path === '/login'
+      ? 'login'
+      : path === '/me'
+        ? 'session'
+        : path.startsWith('/context') || path.startsWith('/grants')
+          ? 'authorization'
+          : 'other'
+  ].push(performance.now() - started);
   assert.equal(r.status, status, path + ' ' + JSON.stringify(j));
   checks++;
   await service.outbox.drain();
@@ -575,6 +587,11 @@ try {
     otherTenant,
     admin: current.id,
     reviewer: reviewer.id,
+  });
+  await validatePerformance(owner, service, requestTimings, {
+    id: verifyUser,
+    email: verifyAddress,
+    password: changedPassword,
   });
   console.log('F07_AUTH_POSTGRES_PASS', JSON.stringify({ checks }));
 } finally {
