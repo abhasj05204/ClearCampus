@@ -5,6 +5,7 @@ export default defineConfig({
       'tests/unit/**/*.test.ts',
       'tests/integration/**/*.test.ts',
       'tests/database/**/*.test.mjs',
+      'tests/catalog/**/*.test.mjs',
     ],
     environment: 'node',
     testTimeout: 10000,

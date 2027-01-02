@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 const url = new URL(process.env.F05_TEST_DATABASE_URL);
-assert(/^\/cc_f05_test_[a-f0-9]+$/.test(url.pathname));
+assert(/^\/cc_f0[56]_test_[a-f0-9]+$/.test(url.pathname));
 const container = process.env.F05_POSTGRES_CONTAINER;
 assert(/^[a-f0-9]{12,64}$/.test(container), 'Expected disposable CI service ID');
 const name = url.pathname.slice(1),

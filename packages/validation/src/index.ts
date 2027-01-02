@@ -24,6 +24,7 @@ export const apiEnvSchema = z
     PORT: z.coerce.number().int().min(1).max(65535).default(4000),
     HOST: z.enum(['127.0.0.1', '0.0.0.0']).default('127.0.0.1'),
     DATABASE_URL: pgUrl.optional(),
+    CATALOG_DATABASE_URL: pgUrl.optional(),
     ALLOWED_ORIGINS: z
       .string()
       .default('http://localhost:3000,http://127.0.0.1:3000')
@@ -56,3 +57,38 @@ export function readApiEnv(input: NodeJS.ProcessEnv): ApiEnv {
     );
   return r.data;
 }
+
+const catalogBase = {
+  limit: z
+    .string()
+    .regex(/^\d+$/)
+    .transform(Number)
+    .pipe(z.number().int().min(1).max(100))
+    .default(50),
+  cursor: z.string().min(1).max(2048).optional(),
+  q: z.string().trim().min(1).max(100).optional(),
+};
+const id = z.uuid().optional();
+export const catalogQueries = {
+  states: z.strictObject(catalogBase),
+  districts: z.strictObject({ ...catalogBase, stateId: id }),
+  authorities: z.strictObject({ ...catalogBase, stateId: id, districtId: id }),
+  institutions: z.strictObject({ ...catalogBase, authorityId: id, stateId: id, districtId: id }),
+  programs: z.strictObject({
+    ...catalogBase,
+    authorityId: id,
+    collegeId: id,
+    departmentId: id,
+    specializationId: id,
+    courseId: id,
+    session: z.string().min(1).max(200).optional(),
+  }),
+  departments: z.strictObject({ ...catalogBase, collegeId: id }),
+  courses: z.strictObject(catalogBase),
+  specializations: z.strictObject(catalogBase),
+};
+export const onboardingQuery = z.strictObject({
+  collegeId: z.uuid(),
+  authorityId: z.uuid(),
+  programId: z.uuid().optional(),
+});

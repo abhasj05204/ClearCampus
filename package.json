@@ -28,7 +28,9 @@
     "ci": "npm run test:baseline && npm run build && npm run typecheck && npm run lint && npm run format:check && npm run test",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "test:http": "node scripts/http-smoke.mjs",
-    "test:database": "node scripts/test-database.mjs"
+    "test:database": "node scripts/test-database.mjs",
+    "catalog:seed": "node scripts/catalog-seed.mjs",
+    "test:catalog": "node scripts/test-catalog.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

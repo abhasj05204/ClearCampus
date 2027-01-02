@@ -1087,7 +1087,7 @@ try {
   await db.exec('RESET ROLE');
   const ncols = Number(
     await scalar(
-      "SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name <> '_prisma_migrations'",
+      "SELECT count(*) FROM information_schema.columns c JOIN information_schema.tables t USING (table_schema,table_name) WHERE c.table_schema='public' AND c.table_name <> '_prisma_migrations' AND t.table_type='BASE TABLE'",
     ),
   );
   check('column_count', ncols === meta.columns, '' + ncols);

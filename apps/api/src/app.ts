@@ -6,10 +6,11 @@ import { rateLimit } from 'express-rate-limit';
 import pino from 'pino';
 import type { HealthResponse, ApiError } from '@clearcampus/types';
 import { emptyQuerySchema, type ApiEnv } from '@clearcampus/validation';
-import type { DatabaseProbe } from '@clearcampus/database';
+import type { DatabaseProbe, CatalogRepository } from '@clearcampus/database';
+import { registerCatalog } from './catalog.js';
 import { HttpError } from './errors.js';
 
-export function createApp(config: ApiEnv, db: DatabaseProbe) {
+export function createApp(config: ApiEnv, db: DatabaseProbe, catalog?: CatalogRepository) {
   const app = express();
   const log = pino({
     level: config.LOG_LEVEL,
@@ -115,6 +116,7 @@ export function createApp(config: ApiEnv, db: DatabaseProbe) {
       if (timer) clearTimeout(timer);
     }
   });
+  registerCatalog(app, catalog);
   app.use((_req, res) => respondError(res, 404, 'NOT_FOUND', 'Resource not found'));
   const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
     if (res.headersSent) return next(err);

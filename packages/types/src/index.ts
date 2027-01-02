@@ -46,3 +46,49 @@ export interface HealthResponse {
   timestamp: string;
   requestId: string;
 }
+
+export const CATALOG_RESOURCES = [
+  'states',
+  'districts',
+  'authorities',
+  'institutions',
+  'programs',
+  'departments',
+  'courses',
+  'specializations',
+] as const;
+export type CatalogResource = (typeof CATALOG_RESOURCES)[number];
+export interface CatalogRow {
+  id: string;
+  name: string;
+  verificationStatus: string;
+  stateId?: string;
+  authorityId?: string;
+  collegeId?: string;
+  courseCode?: string;
+  specialization?: string | null;
+  departmentId?: string | null;
+  session?: string | null;
+  termSystem?: string;
+  intake?: number | null;
+  intakeBasis?: string | null;
+  sourceUrl?: string;
+  status?: string;
+}
+export interface CatalogQuery {
+  limit: number;
+  cursor?: string;
+  q?: string;
+  authorityId?: string;
+  collegeId?: string;
+  departmentId?: string;
+  specializationId?: string;
+  courseId?: string;
+  stateId?: string;
+  districtId?: string;
+  session?: string;
+}
+export interface CatalogPage {
+  items: CatalogRow[];
+  nextCursor: string | null;
+}

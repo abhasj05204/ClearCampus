@@ -1,5 +1,5 @@
 import { readApiEnv } from '@clearcampus/validation';
-import { createDatabaseProbe } from '@clearcampus/database';
+import { createDatabaseProbe, createCatalogRepository } from '@clearcampus/database';
 import { createApp } from './app.js';
 
 // Optional local env file loaded before validation. Production injects secrets via environment.
@@ -16,7 +16,10 @@ try {
   process.exit(1);
 }
 const db = createDatabaseProbe(config.DATABASE_URL);
-const app = createApp(config, db);
+const catalog = config.CATALOG_DATABASE_URL
+  ? createCatalogRepository(config.CATALOG_DATABASE_URL)
+  : undefined;
+const app = createApp(config, db, catalog);
 const server = app.listen(config.PORT, config.HOST, () =>
   console.log(
     JSON.stringify({ service: 'clearcampus-api', status: 'listening', port: config.PORT }),
@@ -28,7 +31,7 @@ function stop() {
   const timer = setTimeout(() => process.exit(1), 8000);
   timer.unref();
   server.close(() => {
-    void db.close().finally(() => {
+    void Promise.all([db.close(), catalog?.close()]).finally(() => {
       clearTimeout(timer);
       process.exit(0);
     });
