@@ -135,14 +135,14 @@ export function createApp(
       return;
     }
     // Prisma raw queries wrap SQLSTATE in P2010; never reflect DB messages or values.
-    if (
-      typeof err === 'object' &&
-      err !== null &&
-      'code' in err &&
-      err.code === 'P2010' &&
-      'meta' in err
-    ) {
-      const sqlstate = (err.meta as { code?: string } | undefined)?.code;
+    if (typeof err === 'object' && err !== null && 'code' in err && 'meta' in err) {
+      const meta = err.meta as
+        { code?: string; driverAdapterError?: { cause?: { originalCode?: string } } } | undefined;
+      const sqlstate = meta?.driverAdapterError?.cause?.originalCode ?? meta?.code;
+      if (['P2002', 'P2003', 'P2004', 'P2034'].includes(String(err.code))) {
+        respondError(res, 409, 'STATE_CONFLICT', 'Resource state changed');
+        return;
+      }
       if (sqlstate === '42501') {
         respondError(res, 403, 'FORBIDDEN', 'Permission denied');
         return;
