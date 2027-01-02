@@ -1,6 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 const titles: Record<string, string> = {
   login: 'Welcome back',
@@ -16,6 +16,15 @@ export function AuthForm({ flow }: { flow: string }) {
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(''),
     [challenge, setChallenge] = useState('');
+  const tokenField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!['invite', 'verify', 'reset'].includes(flow)) return;
+    const supplied = new URLSearchParams(window.location.hash.slice(1)).get('token');
+    if (supplied && /^[A-Za-z0-9_-]{43}$/.test(supplied) && tokenField.current) {
+      tokenField.current.value = supplied;
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, [flow]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -82,9 +91,17 @@ export function AuthForm({ flow }: { flow: string }) {
   return (
     <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-5">
       <section className="w-full max-w-md rounded-3xl border border-border bg-card shadow-xl p-7 sm:p-10">
-        <Link href="/" className="font-bold text-primary text-xl">
-          ClearCampus
-        </Link>
+        <header className="flex justify-between items-center">
+          <Link href="/" className="font-bold text-primary text-xl">
+            ClearCampus
+          </Link>
+          <button
+            className="text-sm border border-border rounded-lg px-3 py-2"
+            onClick={() => document.documentElement.classList.toggle('dark')}
+          >
+            Toggle theme
+          </button>
+        </header>
         <h1 className="text-3xl font-semibold tracking-tight mt-8">
           {challenge ? 'Verify your identity' : titles[flow]}
         </h1>
@@ -131,6 +148,7 @@ export function AuthForm({ flow }: { flow: string }) {
                   <input
                     className={field}
                     name="token"
+                    ref={tokenField}
                     required
                     autoComplete="off"
                     maxLength={43}

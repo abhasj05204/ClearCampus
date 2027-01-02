@@ -331,6 +331,63 @@ export function IdentityAdministration({
           </button>
         </form>
       )}
+      {grant.role_code === 'SUPER_ADMIN' && allowed('tenant.activate') && (
+        <>
+          <form
+            className="space-y-2"
+            onSubmit={(e) =>
+              submit(e, 'onboarding/propose', (f) => ({
+                action: get(f, 'action'),
+                collegeId: get(f, 'collegeId'),
+                authorityId: get(f, 'authorityId'),
+                evidence: get(f, 'evidence'),
+                reason: get(f, 'reason'),
+              }))
+            }
+          >
+            <h3 className="font-semibold">Institutional access request</h3>
+            <label>
+              Action
+              <select className={input} name="action">
+                <option>ACTIVATE</option>
+                <option>SUSPEND</option>
+                <option>RESTORE</option>
+              </select>
+            </label>
+            {field('collegeId', 'Verified college ID')}
+            {field('authorityId', 'University ID')}
+            {field('evidence', 'Registrar evidence reference')}
+            {reason()}
+            <button className={button} disabled={busy}>
+              Propose institutional change
+            </button>
+          </form>
+          <form
+            className="space-y-2"
+            onSubmit={(e) =>
+              submit(e, 'onboarding/review', (f) => ({
+                id: get(f, 'id'),
+                approve: get(f, 'decision') === 'approve',
+                reason: get(f, 'reason'),
+              }))
+            }
+          >
+            <h3 className="font-semibold">Independently review institution request</h3>
+            {field('id', 'Institution request ID')}
+            <label>
+              Decision
+              <select className={input} name="decision">
+                <option value="approve">Approve</option>
+                <option value="reject">Reject</option>
+              </select>
+            </label>
+            {reason()}
+            <button className={button} disabled={busy}>
+              Record institution decision
+            </button>
+          </form>
+        </>
+      )}
     </section>
   );
 }
