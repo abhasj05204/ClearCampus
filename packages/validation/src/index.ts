@@ -155,3 +155,14 @@ export const grantReviewSchema = z.strictObject({
   reason: z.string().trim().min(10).max(500),
 });
 export type GrantProposal = z.infer<typeof grantProposalSchema>;
+export const catalogPublishSchema = z.strictObject({
+  version: z.string().min(1).max(100),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+});
+export const catalogReviewSchema = z.strictObject({
+  id: z.uuid(),
+  version: z.number().int().positive().max(2147483647),
+  state: z.enum(['OPEN', 'IN_REVIEW', 'RESOLVED', 'REJECTED']),
+  evidence: z.string().trim().min(1).max(2000),
+  reason: z.string().trim().min(10).max(500),
+});

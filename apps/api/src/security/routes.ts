@@ -3,11 +3,14 @@ import {
   authSchemas,
   grantProposalSchema,
   grantReviewSchema,
+  catalogPublishSchema,
+  catalogReviewSchema,
   type ApiEnv,
 } from '@clearcampus/validation';
 import { HttpError } from '../errors.js';
 import type { AuthService } from './service.js';
 import { GovernanceService } from './governance.js';
+import { digest } from './crypto.js';
 
 function parse<T>(
   schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
@@ -177,6 +180,30 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
       requestId(res),
     );
     res.json({ ok: true });
+  });
+  router.post('/catalog/publish', async (req, res) => {
+    const b = parse(catalogPublishSchema, req.body),
+      t = await secure(req),
+      g = grant(req);
+    const result = await auth().db.transaction(async (tx) => {
+      const { actor } = await auth().requireActor(tx, t, g, 'catalog.releaseApprove');
+      if (actor.role !== 'SUPER_ADMIN')
+        throw new HttpError(403, 'FORBIDDEN', 'Catalog operator required');
+      return tx.$queryRaw`SELECT auth_private.publish_catalog(${digest(t)},${g}::uuid,${b.version},${b.sha256}) AS records`;
+    });
+    res.json({ result });
+  });
+  router.post('/catalog/review', async (req, res) => {
+    const b = parse(catalogReviewSchema, req.body),
+      t = await secure(req),
+      g = grant(req);
+    const result = await auth().db.transaction(async (tx) => {
+      const { actor } = await auth().requireActor(tx, t, g, 'catalog.reviewDecision');
+      if (actor.role !== 'SUPER_ADMIN')
+        throw new HttpError(403, 'FORBIDDEN', 'Catalog operator required');
+      return tx.$queryRaw`SELECT auth_private.review_catalog(${digest(t)},${g}::uuid,${b.id}::uuid,${b.version}::integer,${b.state},${b.evidence},${b.reason}) AS version`;
+    });
+    res.json({ result });
   });
   return router;
 }
