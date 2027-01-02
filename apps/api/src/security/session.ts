@@ -32,4 +32,4 @@ export async function newSession(tx:IdentityTx,user:string,mfa:boolean){
  await tx.$executeRaw`INSERT INTO auth_private.session_state(session_id,csrf_hash) VALUES(${s.id}::uuid,${digest(csrf(raw))})`;
  return {raw,csrf:csrf(raw)};
 }
-export async function revokeAll(tx:IdentityTx,user:string){await tx.$executeRaw`UPDATE users SET auth_epoch=auth_epoch+1 WHERE id=${user}::uuid`;await tx.$executeRaw`UPDATE sessions SET revoked_at=now() WHERE user_id=${user}::uuid AND revoked_at IS NULL`;}
+export async function revokeAll(tx:IdentityTx,user:string){await tx.$executeRaw`UPDATE users SET auth_epoch=auth_epoch+1 WHERE id=${user}::uuid`;await tx.$executeRaw`UPDATE sessions SET revoked_at=now() WHERE user_id=${user}::uuid AND revoked_at IS NULL`;await tx.$executeRaw`UPDATE auth_private.action_tokens SET consumed_at=now() WHERE user_id=${user}::uuid AND purpose IN ('MFA_LOGIN','MFA_ENROLL','RESET') AND consumed_at IS NULL`;}

@@ -53,7 +53,7 @@ export class AuthService {
  async requestEmail(email:string,purpose:'VERIFY'|'RESET',requestId:string){
   await this.limit('mail:'+purpose+':'+email,3,3600);
   const message=await this.db.transaction(async tx=>{
-   const [c]=await tx.$queryRaw<Credential[]>`SELECT c.*,u.disabled_at FROM auth_private.credentials c JOIN users u ON u.id=c.user_id WHERE email=${email}`;
+   const [c]=await tx.$queryRaw<Credential[]>`SELECT c.*,u.disabled_at FROM auth_private.credentials c JOIN users u ON u.id=c.user_id WHERE c.email=${email}`;
    if(!c||c.disabled_at||(purpose==='VERIFY'&&c.verified_at)||(purpose==='RESET'&&!c.verified_at))return null;
    await tx.$executeRaw`UPDATE auth_private.action_tokens SET consumed_at=now() WHERE user_id=${c.user_id}::uuid AND purpose=${purpose} AND consumed_at IS NULL`;
    const raw=await issueAction(tx,c.user_id,purpose,30);await event(tx,c.user_id,'EMAIL_'+purpose,'REQUESTED',requestId);return {to:email,purpose,token:raw};
