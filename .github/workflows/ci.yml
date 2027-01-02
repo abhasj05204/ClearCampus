@@ -77,12 +77,14 @@ jobs:
       - run: npm run test:catalog
         env:
           F05_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+      - run: npm exec -- playwright install --with-deps chromium
       - run: npm run test:auth
+        env:
+          F07_BROWSER: '1'
       - run: npm run test:http
       - run: npm run test:legacy
       - run: npm audit --omit=dev --audit-level=high
       - run: npm audit --audit-level=high
-      - run: npm exec -- playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Validate and run disposable development Compose database
         env:

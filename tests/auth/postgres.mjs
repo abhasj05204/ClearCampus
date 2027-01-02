@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import pg from 'pg';
 import { readFile } from 'node:fs/promises';
+import { validateBrowser } from './browser.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createIdentityDatabase } from '@clearcampus/database';
 import { readApiEnv } from '@clearcampus/validation';
@@ -26,7 +27,11 @@ const inbox = [],
     randomBytes(32),
   );
 const app = createApp(
-  readApiEnv({ NODE_ENV: 'test', LOG_LEVEL: 'silent' }),
+  readApiEnv({
+    NODE_ENV: 'test',
+    LOG_LEVEL: 'silent',
+    ALLOWED_ORIGINS: 'http://localhost:3000,http://127.0.0.1:3001',
+  }),
   { check: async () => true, close: async () => {} },
   undefined,
   service,
@@ -247,6 +252,15 @@ try {
   checks++;
   await request('/context', { grantId: targetMe.grants[0].id }, 403);
   await request('/catalog/publish', { version: '1.5', sha256: '0'.repeat(64) }, 403, targetOptions);
+  if (process.env.F07_BROWSER === '1') {
+    await validateBrowser(
+      'http://127.0.0.1:' + server.address().port,
+      invite.to,
+      invitePassword,
+      inbox,
+    );
+    inbox.length = 0;
+  }
   cookie = initialSession.cookie;
   csrf = initialSession.csrf;
 
