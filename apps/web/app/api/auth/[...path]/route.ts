@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
-const read = new Set(['me', 'sessions']);
+const read = new Set(['me', 'sessions', 'invitations', 'users', 'audit']);
 const write = new Set([
   'login',
   'logout',
@@ -15,8 +15,21 @@ const write = new Set([
   'mfa/login',
   'mfa/enroll',
   'mfa/confirm',
+  'mfa/disable',
   'invitations',
   'invitations/claim',
+  'invitations/accept',
+  'invitations/cancel',
+  'invitations/reissue',
+  'grants/propose',
+  'grants/review',
+  'grants/revoke',
+  'memberships/state',
+  'accounts/state',
+  'onboarding/propose',
+  'onboarding/review',
+  'catalog/publish',
+  'catalog/review',
   'reauthenticate',
 ]);
 async function forward(req: Request, { params }: { params: Promise<{ path: string[] }> }) {
@@ -28,6 +41,7 @@ async function forward(req: Request, { params }: { params: Promise<{ path: strin
       '/api/v1/auth/' + path,
       process.env.CC_API_ORIGIN ?? 'http://127.0.0.1:4000',
     );
+    if (req.method === 'GET') url.search = new URL(req.url).search;
     const headers = new Headers();
     for (const key of ['origin', 'cookie', 'content-type', 'x-csrf-token', 'x-acting-grant']) {
       const v = req.headers.get(key);

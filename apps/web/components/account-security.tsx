@@ -1,6 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import { IdentityAdministration } from './identity-administration';
 type User = {
   name: string;
   email: string;
@@ -30,7 +31,11 @@ export function AccountSecurity({ user }: { user: User }) {
     try {
       const r = await fetch('/api/auth/' + path, {
         method: body ? 'POST' : 'GET',
-        headers: { 'content-type': 'application/json', 'x-csrf-token': csrf },
+        headers: {
+          'content-type': 'application/json',
+          'x-csrf-token': csrf,
+          ...(grant ? { 'x-acting-grant': grant } : {}),
+        },
         ...(body ? { body: JSON.stringify(body) } : {}),
       });
       const j = await r.json();
@@ -61,6 +66,22 @@ export function AccountSecurity({ user }: { user: User }) {
       setChallenge('');
     }
   }
+  async function credentials(e: FormEvent<HTMLFormElement>, path: string) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const j = await call(
+      path,
+      path === 'change-password'
+        ? { oldPassword: form.get('oldPassword'), password: form.get('password') }
+        : { password: form.get('password'), code: form.get('code') },
+    );
+    if (!j) return;
+    if (path === 'reauthenticate') {
+      setCsrf(j.csrf);
+      setMessage('Identity verified for sensitive operations.');
+    } else router.push('/auth/login');
+  }
+  const selected = user.grants.find((g) => g.id === grant);
   const button = 'rounded-xl px-4 py-2 bg-primary text-primary-foreground disabled:opacity-50';
   const input = 'w-full border border-border rounded-xl p-3 bg-background';
   return (
@@ -74,19 +95,32 @@ export function AccountSecurity({ user }: { user: User }) {
               {user.name} · {user.email}
             </p>
           </div>
-          <button
-            className={button}
-            disabled={busy}
-            onClick={async () => {
-              if (await call('logout', {})) router.push('/auth/login');
-            }}
-          >
-            Sign out
-          </button>
+          <div className="flex flex-wrap items-start gap-2">
+            <button
+              className={button}
+              onClick={() => document.documentElement.classList.toggle('dark')}
+            >
+              Toggle theme
+            </button>
+            <button
+              className={button}
+              disabled={busy}
+              onClick={async () => {
+                if (await call('logout', {})) router.push('/auth/login');
+              }}
+            >
+              Sign out
+            </button>
+          </div>
         </header>
         <section className="bg-card border border-border rounded-2xl p-5 space-y-4">
           <h2 className="font-semibold text-xl">Institution and role</h2>
-          <select className={input} value={grant} onChange={(e) => setGrant(e.target.value)}>
+          <select
+            aria-label="Authorized institutional context"
+            className={input}
+            value={grant}
+            onChange={(e) => setGrant(e.target.value)}
+          >
             <option value="">Select authorized context</option>
             {user.grants.map((g) => (
               <option key={g.id} value={g.id}>
@@ -190,6 +224,115 @@ export function AccountSecurity({ user }: { user: User }) {
             </div>
           ))}
         </section>
+        <section className="bg-card border border-border rounded-2xl p-5 space-y-4">
+          <h2 className="font-semibold text-xl">Password and sensitive actions</h2>
+          <form className="space-y-2" onSubmit={(e) => credentials(e, 'change-password')}>
+            <label>
+              Current password
+              <input
+                className={input}
+                type="password"
+                name="oldPassword"
+                autoComplete="current-password"
+                required
+              />
+            </label>
+            <label>
+              New password
+              <input
+                className={input}
+                type="password"
+                name="password"
+                autoComplete="new-password"
+                minLength={12}
+                required
+              />
+            </label>
+            <button className={button} disabled={busy}>
+              Change password and sign out
+            </button>
+          </form>
+          {user.mfaVerified && (
+            <form
+              className="space-y-2"
+              onSubmit={(e) =>
+                credentials(
+                  e,
+                  (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'disable'
+                    ? 'mfa/disable'
+                    : 'reauthenticate',
+                )
+              }
+            >
+              <label>
+                Confirm password
+                <input
+                  className={input}
+                  type="password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                />
+              </label>
+              <label>
+                Fresh authenticator code
+                <input
+                  className={input}
+                  name="code"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  required
+                />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button className={button} disabled={busy}>
+                  Reauthenticate
+                </button>
+                {!user.grants.some((g) =>
+                  [
+                    'SUPER_ADMIN',
+                    'UNIVERSITY_ADMIN',
+                    'COLLEGE_ADMIN',
+                    'HOD',
+                    'COORDINATOR',
+                  ].includes(g.role_code),
+                ) && (
+                  <button className={button} value="disable" disabled={busy}>
+                    Disable MFA and sign out
+                  </button>
+                )}
+              </div>
+            </form>
+          )}
+          <form
+            className="space-y-2"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              if (await call('invitations/accept', { token: f.get('token') }))
+                setMessage(
+                  'Invitation accepted. Institutional permissions still require approval.',
+                );
+            }}
+          >
+            <label>
+              Existing-account invitation token
+              <input className={input} name="token" maxLength={43} required />
+            </label>
+            <button className={button} disabled={busy}>
+              Accept invitation
+            </button>
+          </form>
+        </section>
+        {selected && (
+          <IdentityAdministration
+            key={selected.id}
+            grant={selected}
+            call={call}
+            busy={busy}
+            notice={setMessage}
+          />
+        )}
         <p role="status" className="text-muted-foreground">
           {message}
         </p>
