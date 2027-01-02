@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import pg from 'pg';
+import { createTenantDatabase } from '@clearcampus/database';
 const { Client } = pg;
 pg.types.setTypeParser(1082, (value) => value);
 const root = path.resolve('docs/architecture');
@@ -293,6 +294,12 @@ try {
       name: 'Synthetic other',
       state: 'ACTIVE',
     });
+  await deny(
+    'cross_tenant_department_fk',
+    () =>
+      local('faculty_profiles', A, { member_id: ma.teacher, department_id: depB, state: 'ACTIVE' }),
+    '23503',
+  );
   let teacher = await local('faculty_profiles', A, {
       member_id: ma.teacher,
       department_id: dep,
@@ -1114,6 +1121,57 @@ try {
     check('atomic_rollback', (await count('users', "display_name='rollback-only'")) === 0);
   } finally {
     await c2.end();
+  }
+  await deny(
+    'immutable_owner_update',
+    () => db.query("UPDATE submission_attempts SET kind='PHYSICAL' WHERE id=$1", [a1]),
+    '23514',
+  );
+  await db.exec('BEGIN; CREATE TABLE f05_failed_migration_probe(id integer)');
+  await deny('failed_migration_transaction', () => db.query('SELECT 1/0'), '22012');
+  await db.exec('ROLLBACK');
+  check(
+    'failed_ddl_rolled_back',
+    (await scalar("SELECT to_regclass('public.f05_failed_migration_probe')")) === null,
+  );
+  // Independently connect with a real NOINHERIT application login (not owner SET ROLE).
+  const login = 'cc_test_' + randomUUID().replaceAll('-', '');
+  const password = randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', '');
+  await db.exec(
+    `CREATE ROLE ${login} LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS PASSWORD '${password}'`,
+  );
+  await db.exec(`GRANT cc_tenant_runtime TO ${login}`);
+  const loginUrl = new URL(process.env.F05_TEST_DATABASE_URL);
+  loginUrl.username = login;
+  loginUrl.password = password;
+  const tenantDb = createTenantDatabase(loginUrl.href);
+  try {
+    const reads = await Promise.all([
+      tenantDb.transaction(A, (tx) => tx.members.count()),
+      tenantDb.transaction(B, (tx) => tx.members.count()),
+    ]);
+    check('prisma_real_login_isolation', reads[0] === 6 && reads[1] === 1);
+    check('prisma_scope_reuse', (await tenantDb.transaction(B, (tx) => tx.members.count())) === 1);
+    const direct = new Client({ connectionString: loginUrl.href });
+    await direct.connect();
+    try {
+      await direct.query('BEGIN; SET LOCAL ROLE cc_tenant_runtime');
+      check(
+        'runtime_login_no_scope',
+        (await direct.query('SELECT count(*)::int AS n FROM members')).rows[0].n === 0,
+      );
+      await direct.query('ROLLBACK');
+      await deny(
+        'runtime_login_cannot_escalate',
+        () => direct.query('SET ROLE cc_identity_runtime'),
+        '42501',
+      );
+    } finally {
+      await direct.end();
+    }
+  } finally {
+    await tenantDb.close();
+    await db.exec(`DROP ROLE ${login}`);
   }
   // Plan evidence on actual fixture; no production-scale latency claim.
   const plan = await one(
