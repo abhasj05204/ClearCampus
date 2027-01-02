@@ -2,7 +2,7 @@ name: ClearCampus CI
 on:
   pull_request:
   push:
-    branches: [main, 'phase/f04-foundation', 'phase/f05-database']
+    branches: [main, 'phase/f04-foundation', 'phase/f05-database', 'phase/f06-academic-data']
 permissions:
   contents: read
 concurrency:
@@ -65,6 +65,9 @@ jobs:
       - run: npm run ci
       - run: npm run test:db
       - run: npm run test:database
+        env:
+          F05_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+      - run: npm run test:catalog
         env:
           F05_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
       - run: npm run test:http
