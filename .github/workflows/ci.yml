@@ -65,6 +65,8 @@ jobs:
       - run: npm run ci
       - run: npm run test:db
       - run: npm run test:database
+        env:
+          F05_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
       - run: npm run test:http
       - run: npm run test:legacy
       - run: npm audit --omit=dev --audit-level=high

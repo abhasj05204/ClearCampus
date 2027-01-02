@@ -23,7 +23,32 @@ try {
   for (let i = 0; i < 2; i++)
     run('npm', ['run', 'migrate:deploy', '--workspace', '@clearcampus/database'], env);
   run('npm', ['run', 'migrate:status', '--workspace', '@clearcampus/database'], env);
+  run(
+    'npm',
+    [
+      'exec',
+      '--workspace',
+      '@clearcampus/database',
+      '--',
+      'prisma',
+      'migrate',
+      'diff',
+      '--from-config-datasource',
+      '--to-schema',
+      'prisma/schema.prisma',
+      '--exit-code',
+    ],
+    env,
+  );
   run('node', ['tests/database/scenarios.mjs'], env);
+  // GitHub's PostgreSQL service has the matching pg_dump/pg_restore binaries.
+  if (process.env.F05_POSTGRES_CONTAINER) {
+    run('node', ['scripts/test-database-backup.mjs'], env);
+  } else {
+    console.log(
+      'SKIP pg_dump/pg_restore: no matching PostgreSQL Docker service locally; required in CI',
+    );
+  }
   console.log('PASS: fresh migration, replay and native PostgreSQL scenario suite');
 } finally {
   if (created) await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
