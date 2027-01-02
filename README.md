@@ -64,3 +64,6 @@ No ORM db push, production deployment, registration or external portal integrati
 - docker compose config --quiet — Compose validation, with local password set.
 
 F05 full database implementation, F06 seed release, F07 authentication/RBAC require separate approval. See docs/f04/ARCHITECTURE_DECISIONS.md for scope reconciliation.
+
+## F05 database development
+The frozen F03 86-table model now has version-controlled PostgreSQL migrations. For a disposable migration-owner database, set DATABASE_URL and run `npm run migrate:deploy --workspace @clearcampus/database` and `npm run migrate:status --workspace @clearcampus/database`. Run `npm run test:database` against a local/CI PostgreSQL administrator to create and automatically remove an isolated database. No operational seed import. See [F05 schema compliance](docs/f05/SCHEMA_COMPLIANCE.md) and [operations](docs/f05/OPERATIONS.md).
