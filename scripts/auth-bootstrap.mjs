@@ -66,7 +66,7 @@ try {
       [ids[i], emails[i], await passwordHash(passwords[i])],
     );
     await db.query(
-      "INSERT INTO identities(user_id,issuer,subject,email_verified_at) VALUES($1,'clearcampus-local',$1::text,now())",
+      "INSERT INTO identities(user_id,issuer,subject,email_verified_at) VALUES($1::uuid,'clearcampus-local',$1::uuid::text,now())",
       [ids[i]],
     );
   }
