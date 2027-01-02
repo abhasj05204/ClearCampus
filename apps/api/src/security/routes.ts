@@ -9,6 +9,8 @@ import {
   accountStateSchema,
   userSearchSchema,
   reauthSchema,
+  activationSchema,
+  auditQuerySchema,
   type ApiEnv,
 } from '@clearcampus/validation';
 import { HttpError } from '../errors.js';
@@ -16,6 +18,7 @@ import type { AuthService } from './service.js';
 import { GovernanceService } from './governance.js';
 import { digest } from './crypto.js';
 import { LifecycleService } from './lifecycle.js';
+import { OnboardingService } from './onboarding.js';
 
 function parse<T>(
   schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
@@ -255,6 +258,37 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
       res,
       await auth().reauthenticate(await secure(req), b.password, b.code, requestId(res)),
     );
+  });
+  router.post('/onboarding/propose', async (req, res) => {
+    const b = parse(activationSchema, req.body);
+    res
+      .status(201)
+      .json(
+        await new OnboardingService(auth()).propose(
+          await secure(req),
+          grant(req),
+          b,
+          requestId(res),
+        ),
+      );
+  });
+  router.post('/onboarding/review', async (req, res) => {
+    const b = parse(grantReviewSchema, req.body);
+    await new OnboardingService(auth()).review(
+      await secure(req),
+      grant(req),
+      b.id,
+      b.approve,
+      b.reason,
+      requestId(res),
+    );
+    res.json({ ok: true });
+  });
+  router.get('/audit', async (req, res) => {
+    const b = parse(auditQuerySchema, req.query);
+    res.json({
+      items: await new OnboardingService(auth()).audit(raw(req), grant(req), b.limit, b.before),
+    });
   });
   return router;
 }

@@ -181,3 +181,14 @@ export const reauthSchema = z.strictObject({
   password: z.string().min(1).max(256),
   code: z.string().regex(/^[0-9]{6}$/),
 });
+export const activationSchema = z.strictObject({
+  collegeId: z.uuid(),
+  authorityId: z.uuid(),
+  evidence: z.string().trim().min(20).max(2000),
+  reason: z.string().trim().min(10).max(500),
+});
+export const auditQuerySchema = z.strictObject({
+  limit: z.coerce.number().int().min(1).max(100).default(30),
+  before: z.iso.datetime().optional(),
+});
+export type ActivationProposal = z.infer<typeof activationSchema>;

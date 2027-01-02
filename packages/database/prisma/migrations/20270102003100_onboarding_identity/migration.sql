@@ -1,0 +1,3 @@
+BEGIN;
+GRANT SELECT ON cc_public_colleges,cc_public_college_affiliations,cc_public_college_programs TO cc_identity_runtime;
+COMMIT;
