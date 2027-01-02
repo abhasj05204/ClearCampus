@@ -134,6 +134,24 @@ export function createApp(
       respondError(res, err.status, err.code, err.message);
       return;
     }
+    // Prisma raw queries wrap SQLSTATE in P2010; never reflect DB messages or values.
+    if (
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      err.code === 'P2010' &&
+      'meta' in err
+    ) {
+      const sqlstate = (err.meta as { code?: string } | undefined)?.code;
+      if (sqlstate === '42501') {
+        respondError(res, 403, 'FORBIDDEN', 'Permission denied');
+        return;
+      }
+      if (['23505', '23503', '23514', '40001', '40P01'].includes(sqlstate ?? '')) {
+        respondError(res, 409, 'STATE_CONFLICT', 'Resource state changed');
+        return;
+      }
+    }
     const status =
       typeof err === 'object' && err !== null && 'status' in err ? err.status : undefined;
     if (status === 413) {

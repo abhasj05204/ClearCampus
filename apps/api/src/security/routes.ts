@@ -149,6 +149,11 @@ export function authRouter(
     await auth().changePassword(t, b.oldPassword, b.password, requestId(res));
     res.clearCookie(cookie, options).json({ ok: true });
   });
+  router.post('/mfa/disable', async (req, res) => {
+    const b = parse(reauthSchema, req.body);
+    await auth().disableMfa(await secure(req), b.password, b.code, requestId(res));
+    res.clearCookie(cookie, options).json({ ok: true });
+  });
   router.post('/mfa/enroll', async (req, res) => {
     const b = parse(authSchemas.mfaBegin, req.body);
     const t = await secure(req);

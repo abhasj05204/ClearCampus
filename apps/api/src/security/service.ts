@@ -252,6 +252,38 @@ export class AuthService {
     if (!result) throw denied();
     return result;
   }
+  async disableMfa(raw: string, password: string, code: string, requestId: string) {
+    await this.limit('mfa-disable:' + raw, 5, 300);
+    const result = await this.db.transaction(async (tx) => {
+      const s = await this.session(tx, raw);
+      // Even a currently suspended or unselected privileged grant prevents removing MFA.
+      const [privilege] = await tx.$queryRaw<Array<{ ok: boolean }>>`
+        SELECT EXISTS(SELECT 1 FROM role_grants WHERE user_id=${s.user_id}::uuid
+          AND revoked_at IS NULL AND (ends_at IS NULL OR ends_at>now())
+          AND role_code IN ('SUPER_ADMIN','UNIVERSITY_ADMIN','COLLEGE_ADMIN','HOD','COORDINATOR')) AS ok`;
+      if (privilege?.ok) throw forbidden();
+      const [c] = await tx.$queryRaw<
+        Credential[]
+      >`SELECT * FROM auth_private.credentials WHERE user_id=${s.user_id}::uuid FOR UPDATE`;
+      if (
+        !c?.mfa_secret ||
+        !s.mfa_at ||
+        Date.now() - s.reauthenticated_at.getTime() > 300000 ||
+        !(await passwordMatches(password, c.password_hash))
+      )
+        return false;
+      const step = matchingStep(unseal(c.mfa_secret, this.mfaKey), code);
+      if (step === null || (c.mfa_last_step !== null && BigInt(step) <= c.mfa_last_step))
+        return false;
+      await tx.$executeRaw`UPDATE auth_private.credentials SET mfa_secret=NULL,mfa_last_step=NULL WHERE user_id=${s.user_id}::uuid`;
+      await tx.$executeRaw`UPDATE auth_private.recovery_codes SET used_at=now() WHERE user_id=${s.user_id}::uuid AND used_at IS NULL`;
+      await revokeAll(tx, s.user_id);
+      await event(tx, s.user_id, 'MFA_DISABLE', 'SUCCESS', requestId);
+      await this.outbox.queue(tx, { to: s.email, purpose: 'SECURITY' }, 1440);
+      return true;
+    });
+    if (!result) throw denied();
+  }
   async beginMfa(raw: string, password: string) {
     return this.db.transaction(async (tx) => {
       const s = await this.session(tx, raw);

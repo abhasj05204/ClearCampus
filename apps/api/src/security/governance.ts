@@ -26,6 +26,12 @@ async function canDelegate(tx: IdentityTx, actor: VerifiedActor, p: GrantProposa
     >`SELECT EXISTS(SELECT 1 FROM tenants WHERE id=${p.tenantId}::uuid AND state='ACTIVE') AS ok`;
     if (!t?.ok) return false;
   }
+  if (p.authorityId) {
+    const [u] = await tx.$queryRaw<
+      Array<{ ok: boolean }>
+    >`SELECT EXISTS(SELECT 1 FROM cc_public_universities WHERE id=${p.authorityId}::uuid) AS ok`;
+    if (!u?.ok) return false;
+  }
   if (actor.role === 'SUPER_ADMIN') return true;
   if (
     actor.role === 'UNIVERSITY_ADMIN' &&
@@ -35,7 +41,7 @@ async function canDelegate(tx: IdentityTx, actor: VerifiedActor, p: GrantProposa
   ) {
     const [r] = await tx.$queryRaw<
       Array<{ ok: boolean }>
-    >`SELECT EXISTS(SELECT 1 FROM college_affiliations WHERE college_id=${p.tenantId}::uuid AND university_id=${actor.scope.authorityId}::uuid AND verification_status='VERIFIED' AND (valid_from IS NULL OR valid_from<=current_date) AND (valid_to IS NULL OR valid_to>=current_date)) AS ok`;
+    >`SELECT EXISTS(SELECT 1 FROM cc_public_college_affiliations WHERE college_id=${p.tenantId}::uuid AND university_id=${actor.scope.authorityId}::uuid AND verification_status='VERIFIED' AND (valid_from IS NULL OR valid_from<=current_date) AND (valid_to IS NULL OR valid_to>=current_date)) AS ok`;
     return !!r?.ok;
   }
   return (
