@@ -1,0 +1,2 @@
+# F05 baseline
+F04 PR #1 merged after explicit owner authorization, exact tree comparison (282 files), both CI runs 53163081306 and 53163088565 passed. Merged main 1bb3c122d596e1e2d755045cf380ef0c3d9e9a8ccf4b15d236a94bea5978197c. The frozen F03 model, SQL, security, domain constraints, ERDs and dictionary in docs/architecture/schema remain authoritative. Preserve F01 strict 506 records and quarantined review data on disk, F02/F03 archives, legacy/v2; do not seed operational records.
