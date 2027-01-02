@@ -24,10 +24,10 @@ const {
 try {
   if (
     extra.length ||
-    !['dry-run', 'stage', 'publish', 'review'].includes(command) ||
+    !['dry-run', 'stage', 'stage-authenticated', 'publish', 'review'].includes(command) ||
     !['json', 'csv'].includes(args.format)
   )
-    throw new Error('Use dry-run | stage | publish | review');
+    throw new Error('Use dry-run | stage | stage-authenticated | publish | review');
   if (command === 'review') {
     console.log(
       JSON.stringify(
@@ -56,20 +56,25 @@ try {
       archiveFile: args['archive-file'],
     });
     const report =
-      command === 'stage'
-        ? await stageCatalog(process.env.CATALOG_STAGER_URL, bundle, args.actor)
-        : command === 'publish'
-          ? await publishCatalog(process.env.CATALOG_PUBLISHER_URL, bundle, args.actor)
-          : {
-              version: bundle.manifest.release,
-              total: bundle.total,
-              counts: bundle.counts,
-              quarantine: bundle.quarantine.length,
-              references: bundle.references,
-              seedSha256: bundle.seedSha,
-              archiveSha256: bundle.archiveSha,
-              mode: 'dry-run',
-            };
+      command === 'stage-authenticated'
+        ? await stageCatalog(process.env.CATALOG_STAGER_URL, bundle, {
+            sessionToken: process.env.CATALOG_SESSION_TOKEN,
+            grantId: process.env.CATALOG_ACTING_GRANT,
+          })
+        : command === 'stage'
+          ? await stageCatalog(process.env.CATALOG_STAGER_URL, bundle, args.actor)
+          : command === 'publish'
+            ? await publishCatalog(process.env.CATALOG_PUBLISHER_URL, bundle, args.actor)
+            : {
+                version: bundle.manifest.release,
+                total: bundle.total,
+                counts: bundle.counts,
+                quarantine: bundle.quarantine.length,
+                references: bundle.references,
+                seedSha256: bundle.seedSha,
+                archiveSha256: bundle.archiveSha,
+                mode: 'dry-run',
+              };
     console.log(JSON.stringify(report, null, 2));
   }
 } catch (error) {
