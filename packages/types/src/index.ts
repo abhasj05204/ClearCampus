@@ -48,6 +48,8 @@ export interface HealthResponse {
 }
 
 export const CATALOG_RESOURCES = [
+  'states',
+  'districts',
   'authorities',
   'institutions',
   'programs',
@@ -60,6 +62,7 @@ export interface CatalogRow {
   id: string;
   name: string;
   verificationStatus: string;
+  stateId?: string;
   authorityId?: string;
   collegeId?: string;
   courseCode?: string;
