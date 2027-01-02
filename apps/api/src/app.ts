@@ -9,10 +9,15 @@ import { emptyQuerySchema, type ApiEnv } from '@clearcampus/validation';
 import type { DatabaseProbe, CatalogRepository } from '@clearcampus/database';
 import { registerCatalog } from './catalog.js';
 import { HttpError } from './errors.js';
-import {authRouter} from './security/routes.js';
-import type {AuthService} from './security/service.js';
+import { authRouter } from './security/routes.js';
+import type { AuthService } from './security/service.js';
 
-export function createApp(config: ApiEnv, db: DatabaseProbe, catalog?: CatalogRepository, auth?:AuthService) {
+export function createApp(
+  config: ApiEnv,
+  db: DatabaseProbe,
+  catalog?: CatalogRepository,
+  auth?: AuthService,
+) {
   const app = express();
   const log = pino({
     level: config.LOG_LEVEL,
@@ -119,7 +124,7 @@ export function createApp(config: ApiEnv, db: DatabaseProbe, catalog?: CatalogRe
     }
   });
   registerCatalog(app, catalog);
-  app.use("/api/v1/auth", authRouter(config,auth));
+  app.use('/api/v1/auth', authRouter(config, auth));
   app.use((_req, res) => respondError(res, 404, 'NOT_FOUND', 'Resource not found'));
   const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
     if (res.headersSent) return next(err);

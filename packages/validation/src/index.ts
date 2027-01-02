@@ -26,8 +26,14 @@ export const apiEnvSchema = z
     DATABASE_URL: pgUrl.optional(),
     CATALOG_DATABASE_URL: pgUrl.optional(),
     IDENTITY_DATABASE_URL: pgUrl.optional(),
-    AUTH_MFA_KEY: z.string().regex(/^[a-fA-F0-9]{64}$/).optional(),
-    AUTH_MAIL_ENDPOINT: z.url().refine(v=>new URL(v).protocol==="https:").optional(),
+    AUTH_MFA_KEY: z
+      .string()
+      .regex(/^[a-fA-F0-9]{64}$/)
+      .optional(),
+    AUTH_MAIL_ENDPOINT: z
+      .url()
+      .refine((v) => new URL(v).protocol === 'https:')
+      .optional(),
     AUTH_MAIL_KEY: z.string().min(16).optional(),
     ALLOWED_ORIGINS: z
       .string()
@@ -37,7 +43,12 @@ export const apiEnvSchema = z
     LOG_LEVEL: z.enum(['silent', 'error', 'warn', 'info', 'debug']).default('info'),
   })
   .superRefine((v, ctx) => {
-    if (v.IDENTITY_DATABASE_URL && (!v.AUTH_MFA_KEY || !v.AUTH_MAIL_ENDPOINT || !v.AUTH_MAIL_KEY)) ctx.addIssue({code:'custom',path:['IDENTITY_DATABASE_URL'],message:'Identity requires MFA key and mail transport'});
+    if (v.IDENTITY_DATABASE_URL && (!v.AUTH_MFA_KEY || !v.AUTH_MAIL_ENDPOINT || !v.AUTH_MAIL_KEY))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['IDENTITY_DATABASE_URL'],
+        message: 'Identity requires MFA key and mail transport',
+      });
     if (v.NODE_ENV === 'production' && !v.DATABASE_URL)
       ctx.addIssue({ code: 'custom', path: ['DATABASE_URL'], message: 'Required in production' });
   });
@@ -98,21 +109,28 @@ export const onboardingQuery = z.strictObject({
   programId: z.uuid().optional(),
 });
 
-const authEmail = z.email().max(254).transform(v => v.toLowerCase());
+const authEmail = z
+  .email()
+  .max(254)
+  .transform((v) => v.toLowerCase());
 const authPassword = z.string().min(12).max(256);
 const authToken = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 const authCode = z.string().regex(/^(?:[0-9]{6}|[A-Za-z0-9_-]{43})$/);
 export const authSchemas = {
-  login: z.strictObject({email:authEmail,password:z.string().min(1).max(256)}),
-  email: z.strictObject({email:authEmail}),
-  token: z.strictObject({token:authToken}),
-  reset: z.strictObject({token:authToken,password:authPassword}),
-  change: z.strictObject({oldPassword:z.string().min(1).max(256),password:authPassword}),
-  mfa: z.strictObject({challenge:authToken,code:authCode}),
-  mfaBegin: z.strictObject({password:z.string().min(1).max(256)}),
-  invite: z.strictObject({email:authEmail,tenantId:z.uuid()}),
-  claim: z.strictObject({token:authToken,name:z.string().trim().min(2).max(120),password:authPassword}),
-  revoke: z.strictObject({id:z.uuid()}),
-  context: z.strictObject({grantId:z.uuid()}),
-  empty: z.strictObject({})
+  login: z.strictObject({ email: authEmail, password: z.string().min(1).max(256) }),
+  email: z.strictObject({ email: authEmail }),
+  token: z.strictObject({ token: authToken }),
+  reset: z.strictObject({ token: authToken, password: authPassword }),
+  change: z.strictObject({ oldPassword: z.string().min(1).max(256), password: authPassword }),
+  mfa: z.strictObject({ challenge: authToken, code: authCode }),
+  mfaBegin: z.strictObject({ password: z.string().min(1).max(256) }),
+  invite: z.strictObject({ email: authEmail, tenantId: z.uuid() }),
+  claim: z.strictObject({
+    token: authToken,
+    name: z.string().trim().min(2).max(120),
+    password: authPassword,
+  }),
+  revoke: z.strictObject({ id: z.uuid() }),
+  context: z.strictObject({ grantId: z.uuid() }),
+  empty: z.strictObject({}),
 };

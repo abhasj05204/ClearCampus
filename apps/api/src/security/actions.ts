@@ -1,20 +1,38 @@
-import type {IdentityTx} from '@clearcampus/database';
-import {digest,token} from './crypto.js';
-export async function issueAction(tx:IdentityTx,user:string|null,purpose:string,ttl:number,payload:Record<string,unknown>={}){
- const raw=token();await tx.$executeRaw`INSERT INTO auth_private.action_tokens(token_hash,user_id,purpose,payload,expires_at)
- VALUES(${digest(raw)},${user}::uuid,${purpose},${JSON.stringify(payload)}::jsonb,now()+${ttl}*interval '1 minute')`;return raw;
+import type { IdentityTx } from '@clearcampus/database';
+import { digest, token } from './crypto.js';
+export async function issueAction(
+  tx: IdentityTx,
+  user: string | null,
+  purpose: string,
+  ttl: number,
+  payload: Record<string, unknown> = {},
+) {
+  const raw = token();
+  await tx.$executeRaw`INSERT INTO auth_private.action_tokens(token_hash,user_id,purpose,payload,expires_at)
+ VALUES(${digest(raw)},${user}::uuid,${purpose},${JSON.stringify(payload)}::jsonb,now()+${ttl}*interval '1 minute')`;
+  return raw;
 }
-export async function consumeAction(tx:IdentityTx,raw:string,purpose:string){
- const [r]=await tx.$queryRaw<Array<{user_id:string|null;payload:Record<string,unknown>}>>`UPDATE auth_private.action_tokens SET consumed_at=now()
+export async function consumeAction(tx: IdentityTx, raw: string, purpose: string) {
+  const [r] = await tx.$queryRaw<
+    Array<{ user_id: string | null; payload: Record<string, unknown> }>
+  >`UPDATE auth_private.action_tokens SET consumed_at=now()
  WHERE token_hash=${digest(raw)} AND purpose=${purpose} AND consumed_at IS NULL AND expires_at>now() RETURNING user_id,payload`;
- return r??null;
+  return r ?? null;
 }
-export async function event(tx:IdentityTx,actor:string|null,action:string,outcome:string,requestId:string){
- await tx.$executeRaw`INSERT INTO auth_private.security_events(actor_id,action,outcome,request_id) VALUES(${actor}::uuid,${action},${outcome},${requestId})`;
+export async function event(
+  tx: IdentityTx,
+  actor: string | null,
+  action: string,
+  outcome: string,
+  requestId: string,
+) {
+  await tx.$executeRaw`INSERT INTO auth_private.security_events(actor_id,action,outcome,request_id) VALUES(${actor}::uuid,${action},${outcome},${requestId})`;
 }
-export async function throttle(tx:IdentityTx,key:string,limit:number,seconds:number){
- const [r]=await tx.$queryRaw<Array<{attempts:number}>>`INSERT INTO auth_private.rate_buckets(bucket,window_start,attempts) VALUES(${digest(key)},now(),1)
+export async function throttle(tx: IdentityTx, key: string, limit: number, seconds: number) {
+  const [r] = await tx.$queryRaw<
+    Array<{ attempts: number }>
+  >`INSERT INTO auth_private.rate_buckets(bucket,window_start,attempts) VALUES(${digest(key)},now(),1)
  ON CONFLICT(bucket) DO UPDATE SET window_start=CASE WHEN auth_private.rate_buckets.window_start<=now()-${seconds}*interval '1 second' THEN now() ELSE auth_private.rate_buckets.window_start END,
  attempts=CASE WHEN auth_private.rate_buckets.window_start<=now()-${seconds}*interval '1 second' THEN 1 ELSE LEAST(auth_private.rate_buckets.attempts+1,2147483647) END RETURNING attempts`;
- return (r?.attempts??Infinity)<=limit;
+  return (r?.attempts ?? Infinity) <= limit;
 }

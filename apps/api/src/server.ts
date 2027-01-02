@@ -1,8 +1,12 @@
 import { readApiEnv } from '@clearcampus/validation';
-import { createDatabaseProbe, createCatalogRepository, createIdentityDatabase } from '@clearcampus/database';
+import {
+  createDatabaseProbe,
+  createCatalogRepository,
+  createIdentityDatabase,
+} from '@clearcampus/database';
 import { createApp } from './app.js';
-import {AuthService} from './security/service.js';
-import {createMailTransport} from './security/mail.js';
+import { AuthService } from './security/service.js';
+import { createMailTransport } from './security/mail.js';
 
 // Optional local env file loaded before validation. Production injects secrets via environment.
 try {
@@ -21,9 +25,17 @@ const db = createDatabaseProbe(config.DATABASE_URL);
 const catalog = config.CATALOG_DATABASE_URL
   ? createCatalogRepository(config.CATALOG_DATABASE_URL)
   : undefined;
-const identity=config.IDENTITY_DATABASE_URL?createIdentityDatabase(config.IDENTITY_DATABASE_URL):undefined;
-const auth=identity?new AuthService(identity,createMailTransport(config.AUTH_MAIL_ENDPOINT!,config.AUTH_MAIL_KEY!),Buffer.from(config.AUTH_MFA_KEY!,"hex")):undefined;
-const app = createApp(config, db, catalog,auth);
+const identity = config.IDENTITY_DATABASE_URL
+  ? createIdentityDatabase(config.IDENTITY_DATABASE_URL)
+  : undefined;
+const auth = identity
+  ? new AuthService(
+      identity,
+      createMailTransport(config.AUTH_MAIL_ENDPOINT!, config.AUTH_MAIL_KEY!),
+      Buffer.from(config.AUTH_MFA_KEY!, 'hex'),
+    )
+  : undefined;
+const app = createApp(config, db, catalog, auth);
 const server = app.listen(config.PORT, config.HOST, () =>
   console.log(
     JSON.stringify({ service: 'clearcampus-api', status: 'listening', port: config.PORT }),
@@ -35,7 +47,7 @@ function stop() {
   const timer = setTimeout(() => process.exit(1), 8000);
   timer.unref();
   server.close(() => {
-    void Promise.all([db.close(), catalog?.close(),identity?.close()]).finally(() => {
+    void Promise.all([db.close(), catalog?.close(), identity?.close()]).finally(() => {
       clearTimeout(timer);
       process.exit(0);
     });
