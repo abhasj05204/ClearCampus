@@ -3,10 +3,12 @@ import {
   createDatabaseProbe,
   createCatalogRepository,
   createIdentityDatabase,
+  createTenantDatabase,
 } from '@clearcampus/database';
 import { createApp } from './app.js';
 import { AuthService } from './security/service.js';
 import { createMailTransport } from './security/mail.js';
+import { ScopedAcademicAccess } from './security/resource.js';
 
 // Optional local env file loaded before validation. Production injects secrets via environment.
 try {
@@ -58,7 +60,16 @@ const cleanupTimer = auth
     )
   : undefined;
 cleanupTimer?.unref();
-const app = createApp(config, db, catalog, auth);
+const tenants = config.TENANT_DATABASE_URL
+  ? createTenantDatabase(config.TENANT_DATABASE_URL)
+  : undefined;
+const app = createApp(
+  config,
+  db,
+  catalog,
+  auth,
+  auth && tenants ? new ScopedAcademicAccess(auth, tenants) : undefined,
+);
 const server = app.listen(config.PORT, config.HOST, () =>
   console.log(
     JSON.stringify({ service: 'clearcampus-api', status: 'listening', port: config.PORT }),
@@ -72,10 +83,12 @@ function stop() {
   const timer = setTimeout(() => process.exit(1), 8000);
   timer.unref();
   server.close(() => {
-    void Promise.all([db.close(), catalog?.close(), identity?.close()]).finally(() => {
-      clearTimeout(timer);
-      process.exit(0);
-    });
+    void Promise.all([db.close(), catalog?.close(), identity?.close(), tenants?.close()]).finally(
+      () => {
+        clearTimeout(timer);
+        process.exit(0);
+      },
+    );
   });
 }
 process.once('SIGTERM', stop);

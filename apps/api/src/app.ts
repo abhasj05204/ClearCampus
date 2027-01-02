@@ -10,6 +10,7 @@ import type { DatabaseProbe, CatalogRepository } from '@clearcampus/database';
 import { registerCatalog } from './catalog.js';
 import { HttpError } from './errors.js';
 import { authRouter } from './security/routes.js';
+import type { ScopedAcademicAccess } from './security/resource.js';
 import type { AuthService } from './security/service.js';
 
 export function createApp(
@@ -17,6 +18,7 @@ export function createApp(
   db: DatabaseProbe,
   catalog?: CatalogRepository,
   auth?: AuthService,
+  resources?: ScopedAcademicAccess,
 ) {
   const app = express();
   const log = pino({
@@ -124,7 +126,7 @@ export function createApp(
     }
   });
   registerCatalog(app, catalog);
-  app.use('/api/v1/auth', authRouter(config, auth));
+  app.use('/api/v1/auth', authRouter(config, auth, resources));
   app.use((_req, res) => respondError(res, 404, 'NOT_FOUND', 'Resource not found'));
   const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
     if (res.headersSent) return next(err);

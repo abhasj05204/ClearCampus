@@ -117,12 +117,19 @@ export class AuthService {
     });
   }
   async verifySession(raw: string, grant: string): Promise<VerifiedActor | null> {
+    return this.withVerifiedActor(raw, grant, async (actor) => actor);
+  }
+  async withVerifiedActor<T>(
+    raw: string,
+    grant: string,
+    work: (actor: VerifiedActor) => Promise<T>,
+  ): Promise<T | null> {
     return this.db.transaction(async (tx) => {
       const s = await activeSession(tx, raw);
       if (!s) return null;
       const g = (await grants(tx, s.user_id)).find((x) => x.id === grant);
       if (!g || (privileged(g.role_code) && !s.mfa_at)) return null;
-      return actorFrom(s, g);
+      return work(actorFrom(s, g));
     });
   }
   async requireActor(

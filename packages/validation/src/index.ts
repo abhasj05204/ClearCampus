@@ -26,6 +26,7 @@ export const apiEnvSchema = z
     DATABASE_URL: pgUrl.optional(),
     CATALOG_DATABASE_URL: pgUrl.optional(),
     IDENTITY_DATABASE_URL: pgUrl.optional(),
+    TENANT_DATABASE_URL: pgUrl.optional(),
     AUTH_MFA_KEY: z
       .string()
       .regex(/^[a-fA-F0-9]{64}$/)

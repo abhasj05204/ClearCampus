@@ -19,6 +19,7 @@ import { GovernanceService } from './governance.js';
 import { digest } from './crypto.js';
 import { LifecycleService } from './lifecycle.js';
 import { OnboardingService } from './onboarding.js';
+import type { ScopedAcademicAccess } from './resource.js';
 
 function parse<T>(
   schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
@@ -28,7 +29,11 @@ function parse<T>(
   if (!result.success) throw new HttpError(400, 'INVALID_BODY', 'Invalid request body');
   return result.data;
 }
-export function authRouter(config: ApiEnv, service?: AuthService) {
+export function authRouter(
+  config: ApiEnv,
+  service?: AuthService,
+  resources?: ScopedAcademicAccess,
+) {
   const router = Router();
   const cookie = config.NODE_ENV === 'production' ? '__Host-cc_session' : 'cc_session';
   const options = {
@@ -316,6 +321,11 @@ export function authRouter(config: ApiEnv, service?: AuthService) {
     res.json({
       items: await new OnboardingService(auth()).audit(raw(req), grant(req), b.limit, b.before),
     });
+  });
+  router.get('/offerings/:id', async (req, res) => {
+    if (!resources) throw new HttpError(503, 'AUTH_UNAVAILABLE', 'Academic access not configured');
+    const b = parse(authSchemas.revoke, { id: req.params.id });
+    res.json(await resources.offering(raw(req), grant(req), 'academic.subjectGet', b.id));
   });
   return router;
 }
