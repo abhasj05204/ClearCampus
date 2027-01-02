@@ -87,9 +87,11 @@ export function createCatalogRepository(url: string): CatalogRepository {
       ]);
       switch (resource) {
         case 'states':
-          query=sql\`SELECT c.id,c.name,'VERIFIED'::text AS "verificationStatus" FROM cc_public_states c \${parts(search('c.name',q.q))}\`; break;
+          query = sql`SELECT c.id,c.name,'VERIFIED'::text AS "verificationStatus" FROM cc_public_states c ${parts(search('c.name', q.q))}`;
+          break;
         case 'districts':
-          query=sql\`SELECT c.id,c.name,c.state_id AS "stateId",'VERIFIED'::text AS "verificationStatus" FROM cc_public_districts c \${parts(uuidFilter('c.state_id',q.stateId),search('c.name',q.q))}\`; break;
+          query = sql`SELECT c.id,c.name,c.state_id AS "stateId",'VERIFIED'::text AS "verificationStatus" FROM cc_public_districts c ${parts(uuidFilter('c.state_id', q.stateId), search('c.name', q.q))}`;
+          break;
         case 'authorities':
           query = sql`SELECT c.id,c.official_name AS name,c.verification_status AS "verificationStatus",c.status,s.url AS "sourceUrl"
             FROM cc_public_universities c JOIN cc_public_districts d ON d.id=c.district_id JOIN cc_public_data_sources s ON s.id=c.source_id
