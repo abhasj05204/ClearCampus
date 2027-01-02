@@ -59,17 +59,34 @@ export function readApiEnv(input: NodeJS.ProcessEnv): ApiEnv {
 }
 
 const catalogBase = {
-  limit: z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(1).max(100)).default(50),
+  limit: z
+    .string()
+    .regex(/^\d+$/)
+    .transform(Number)
+    .pipe(z.number().int().min(1).max(100))
+    .default(50),
   cursor: z.string().min(1).max(2048).optional(),
   q: z.string().trim().min(1).max(100).optional(),
 };
 const id = z.uuid().optional();
 export const catalogQueries = {
-  authorities: z.strictObject({...catalogBase,stateId:id,districtId:id}),
-  institutions: z.strictObject({...catalogBase,authorityId:id,stateId:id,districtId:id}),
-  programs: z.strictObject({...catalogBase,authorityId:id,collegeId:id,departmentId:id,specializationId:id,courseId:id,session:z.string().min(1).max(200).optional()}),
-  departments: z.strictObject({...catalogBase,collegeId:id}),
+  authorities: z.strictObject({ ...catalogBase, stateId: id, districtId: id }),
+  institutions: z.strictObject({ ...catalogBase, authorityId: id, stateId: id, districtId: id }),
+  programs: z.strictObject({
+    ...catalogBase,
+    authorityId: id,
+    collegeId: id,
+    departmentId: id,
+    specializationId: id,
+    courseId: id,
+    session: z.string().min(1).max(200).optional(),
+  }),
+  departments: z.strictObject({ ...catalogBase, collegeId: id }),
   courses: z.strictObject(catalogBase),
-  specializations: z.strictObject(catalogBase)
+  specializations: z.strictObject(catalogBase),
 };
-export const onboardingQuery = z.strictObject({collegeId:z.uuid(),authorityId:z.uuid(),programId:z.uuid().optional()});
+export const onboardingQuery = z.strictObject({
+  collegeId: z.uuid(),
+  authorityId: z.uuid(),
+  programId: z.uuid().optional(),
+});

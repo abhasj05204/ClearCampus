@@ -16,7 +16,9 @@ try {
   process.exit(1);
 }
 const db = createDatabaseProbe(config.DATABASE_URL);
-const catalog = config.CATALOG_DATABASE_URL ? createCatalogRepository(config.CATALOG_DATABASE_URL) : undefined;
+const catalog = config.CATALOG_DATABASE_URL
+  ? createCatalogRepository(config.CATALOG_DATABASE_URL)
+  : undefined;
 const app = createApp(config, db, catalog);
 const server = app.listen(config.PORT, config.HOST, () =>
   console.log(

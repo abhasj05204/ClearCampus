@@ -47,8 +47,15 @@ export interface HealthResponse {
   requestId: string;
 }
 
-export const CATALOG_RESOURCES = ['authorities','institutions','programs','departments','courses','specializations'] as const;
-export type CatalogResource = typeof CATALOG_RESOURCES[number];
+export const CATALOG_RESOURCES = [
+  'authorities',
+  'institutions',
+  'programs',
+  'departments',
+  'courses',
+  'specializations',
+] as const;
+export type CatalogResource = (typeof CATALOG_RESOURCES)[number];
 export interface CatalogRow {
   id: string;
   name: string;
@@ -78,4 +85,7 @@ export interface CatalogQuery {
   districtId?: string;
   session?: string;
 }
-export interface CatalogPage { items: CatalogRow[]; nextCursor: string | null }
+export interface CatalogPage {
+  items: CatalogRow[];
+  nextCursor: string | null;
+}
