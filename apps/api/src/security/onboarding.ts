@@ -16,10 +16,20 @@ export class OnboardingService {
   async propose(raw: string, grant: string, p: ActivationProposal, requestId: string) {
     return this.auth.db.transaction(async (tx) => {
       const { actor } = await this.auth.requireActor(tx, raw, grant, 'tenant.activate');
-      if (actor.role !== 'SUPER_ADMIN' || !(await eligible(tx, p))) throw deny();
+      if (actor.role !== 'SUPER_ADMIN' || (p.action !== 'SUSPEND' && !(await eligible(tx, p))))
+        throw deny();
+      const [tenant] = await tx.$queryRaw<
+        Array<{ state: string; version: number }>
+      >`SELECT state,version FROM tenants WHERE id=${p.collegeId}::uuid`;
+      if (
+        (p.action === 'SUSPEND' && tenant?.state !== 'ACTIVE') ||
+        (p.action === 'RESTORE' && tenant?.state !== 'SUSPENDED') ||
+        (p.action === 'ACTIVATE' && tenant && tenant.state !== 'PENDING')
+      )
+        throw new HttpError(409, 'STATE_CONFLICT', 'Institution state changed');
       const [r] = await tx.$queryRaw<
         Array<{ id: string }>
-      >`INSERT INTO governance_requests(kind,requested_by,target_tenant_id,target_university_id,proposal,state,reason) VALUES('ACTIVATE',${actor.userId}::uuid,${p.collegeId}::uuid,${p.authorityId}::uuid,${JSON.stringify({ ...p, proposerGrant: actor.grantId })}::jsonb,'PENDING',${p.reason}) RETURNING id`;
+      >`INSERT INTO governance_requests(kind,requested_by,target_tenant_id,target_university_id,proposal,state,reason) VALUES('ACTIVATE',${actor.userId}::uuid,${p.collegeId}::uuid,${p.authorityId}::uuid,${JSON.stringify({ ...p, tenantVersion: tenant?.version ?? null, proposerGrant: actor.grantId })}::jsonb,'PENDING',${p.reason}) RETURNING id`;
       await event(tx, actor.userId, 'TENANT_PROPOSE', 'SUCCESS', requestId, {
         target: p.collegeId,
         tenant: p.collegeId,
@@ -42,7 +52,7 @@ export class OnboardingService {
       const [r] = await tx.$queryRaw<
         Array<{
           requested_by: string;
-          proposal: ActivationProposal & { proposerGrant: string };
+          proposal: ActivationProposal & { proposerGrant: string; tenantVersion?: number | null };
           state: string;
         }>
       >`SELECT requested_by,proposal,state FROM governance_requests WHERE id=${id}::uuid AND kind='ACTIVATE' FOR UPDATE`;
@@ -57,14 +67,22 @@ export class OnboardingService {
         !u?.ok ||
         g?.role_code !== 'SUPER_ADMIN' ||
         !g.permissions.includes('tenant.activate') ||
-        !(await eligible(tx, r.proposal))
+        (r.proposal.action !== 'SUSPEND' && !(await eligible(tx, r.proposal)))
       )
         throw deny();
       if (approve) {
+        const action = r.proposal.action ?? 'ACTIVATE';
         const count =
-          await tx.$executeRaw`INSERT INTO tenants(id,state,activated_by,activated_at) VALUES(${r.proposal.collegeId}::uuid,'ACTIVE',${actor.userId}::uuid,now()) ON CONFLICT(id) DO UPDATE SET state='ACTIVE',activated_by=excluded.activated_by,activated_at=now(),version=tenants.version+1 WHERE tenants.state='PENDING'`;
-        if (!count)
-          throw new HttpError(409, 'STATE_CONFLICT', 'Institution already active or suspended');
+          action === 'ACTIVATE'
+            ? await tx.$executeRaw`INSERT INTO tenants(id,state,activated_by,activated_at) VALUES(${r.proposal.collegeId}::uuid,'ACTIVE',${actor.userId}::uuid,now()) ON CONFLICT(id) DO UPDATE SET state='ACTIVE',activated_by=excluded.activated_by,activated_at=now(),version=tenants.version+1 WHERE tenants.state='PENDING' AND tenants.version=${r.proposal.tenantVersion ?? null}::integer`
+            : await tx.$executeRaw`UPDATE tenants SET state=${action === 'SUSPEND' ? 'SUSPENDED' : 'ACTIVE'},version=version+1 WHERE id=${r.proposal.collegeId}::uuid AND state=${action === 'SUSPEND' ? 'ACTIVE' : 'SUSPENDED'} AND version=${r.proposal.tenantVersion ?? null}::integer`;
+        if (!count) throw new HttpError(409, 'STATE_CONFLICT', 'Institution state changed');
+        if (action === 'SUSPEND') {
+          // Invalidate all member sessions, not just current tenant selections. Users can sign in again for unrelated active grants.
+          await tx.$executeRaw`UPDATE users SET auth_epoch=auth_epoch+1 WHERE id IN (SELECT user_id FROM members WHERE tenant_id=${r.proposal.collegeId}::uuid)`;
+          await tx.$executeRaw`UPDATE sessions SET revoked_at=now() WHERE revoked_at IS NULL AND user_id IN (SELECT user_id FROM members WHERE tenant_id=${r.proposal.collegeId}::uuid)`;
+          await tx.$executeRaw`UPDATE auth_private.action_tokens SET consumed_at=now() WHERE consumed_at IS NULL AND purpose IN ('MFA_LOGIN','MFA_ENROLL','RESET') AND user_id IN (SELECT user_id FROM members WHERE tenant_id=${r.proposal.collegeId}::uuid)`;
+        }
       }
       await tx.$executeRaw`UPDATE governance_requests SET state=${approve ? 'APPROVED' : 'REJECTED'},reviewed_by=${actor.userId}::uuid,reviewed_at=now(),version=version+1,proposal=proposal||jsonb_build_object('reviewReason',${reason}::text) WHERE id=${id}::uuid`;
       await event(tx, actor.userId, 'TENANT_REVIEW', approve ? 'APPROVED' : 'REJECTED', requestId, {

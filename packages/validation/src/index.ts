@@ -192,6 +192,7 @@ export const reauthSchema = z.strictObject({
   code: z.string().regex(/^[0-9]{6}$/),
 });
 export const activationSchema = z.strictObject({
+  action: z.enum(['ACTIVATE', 'SUSPEND', 'RESTORE']).default('ACTIVATE'),
   collegeId: z.uuid(),
   authorityId: z.uuid(),
   evidence: z.string().trim().min(20).max(2000),
