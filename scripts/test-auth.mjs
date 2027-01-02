@@ -14,6 +14,9 @@ const admin = new pg.Client({ connectionString: base });
 await admin.connect();
 let created = false,
   role = false;
+const stagerLogin = 'cc_f07_stage_' + suffix,
+  stagerPw = randomBytes(24).toString('hex');
+let stagerRole = false;
 const run = (cmd, args, env) => {
   const r = spawnSync(cmd, args, { env: { ...process.env, ...env }, stdio: 'inherit' });
   assert.equal(r.status, 0, cmd + ' failed');
@@ -33,6 +36,18 @@ try {
   );
   role = true;
   await admin.query('GRANT cc_identity_runtime TO ' + login);
+  await admin.query(
+    'CREATE ROLE ' +
+      stagerLogin +
+      " LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '" +
+      stagerPw +
+      "'",
+  );
+  stagerRole = true;
+  await admin.query('GRANT cc_catalog_maintainer TO ' + stagerLogin);
+  const stager = new URL(url);
+  stager.username = stagerLogin;
+  stager.password = stagerPw;
   const identity = new URL(url);
   identity.username = login;
   identity.password = pw;
@@ -49,11 +64,13 @@ try {
   run('node', ['tests/auth/postgres.mjs'], {
     ...env,
     IDENTITY_DATABASE_URL: identity.href,
+    F07_STAGER_URL: stager.href,
     F07_TEST_PASSWORD: password,
     F07_REVIEWER_PASSWORD: reviewerPassword,
   });
 } finally {
   if (created) await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
   if (role) await admin.query('DROP ROLE ' + login);
+  if (stagerRole) await admin.query('DROP ROLE ' + stagerLogin);
   await admin.end();
 }

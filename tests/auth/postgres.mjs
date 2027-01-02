@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import pg from 'pg';
 import { readFile } from 'node:fs/promises';
 import { validateBrowser } from './browser.mjs';
+import { loadBundle } from '../../scripts/catalog/bundle.mjs';
+import { stageCatalog } from '../../scripts/catalog/import.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createIdentityDatabase } from '@clearcampus/database';
 import { readApiEnv } from '@clearcampus/validation';
@@ -164,6 +166,19 @@ try {
     reason: 'Synthetic independent grant validation',
   };
   const options = { headers: { 'x-acting-grant': current.grants[0].id } };
+  const bundle = loadBundle();
+  await assert.rejects(
+    stageCatalog(process.env.F07_STAGER_URL, bundle, {
+      sessionToken: randomBytes(32).toString('base64url'),
+      grantId: current.grants[0].id,
+    }),
+  );
+  checks++;
+  await stageCatalog(process.env.F07_STAGER_URL, bundle, {
+    sessionToken: cookie.split('=')[1],
+    grantId: current.grants[0].id,
+  });
+  checks++;
   const proposed = await request('/grants/propose', proposal, 201, options);
   await request(
     '/grants/review',
@@ -194,6 +209,59 @@ try {
   );
   const reviewer = await request('/me', undefined, 200);
   const reviewerOptions = { headers: { 'x-acting-grant': reviewer.grants[0].id } };
+  const published = await request(
+    '/catalog/publish',
+    { version: bundle.manifest.release, sha256: bundle.seedSha },
+    200,
+    reviewerOptions,
+  );
+  assert.equal(published.result[0].records, 506);
+  checks++;
+  const publishedCount = await owner.query('SELECT count(*)::int n FROM cc_public_colleges');
+  assert.equal(publishedCount.rows[0].n, 27);
+  checks++;
+  const [candidate] = (
+    await owner.query(
+      'SELECT a.college_id,a.university_id FROM cc_public_college_affiliations a JOIN cc_public_college_programs p ON p.college_id=a.college_id AND p.university_id=a.university_id WHERE (a.valid_from IS NULL OR a.valid_from<=current_date) AND (a.valid_to IS NULL OR a.valid_to>=current_date) AND NOT EXISTS(SELECT 1 FROM tenants t WHERE t.id=a.college_id) LIMIT 1',
+    )
+  ).rows;
+  assert(candidate, 'Published eligible college expected');
+  const reviewerSession = { cookie, csrf };
+  cookie = initialSession.cookie;
+  csrf = initialSession.csrf;
+  const activation = await request(
+    '/onboarding/propose',
+    {
+      collegeId: candidate.college_id,
+      authorityId: candidate.university_id,
+      evidence: 'Synthetic test registrar evidence only',
+      reason: 'Test two person institutional activation',
+    },
+    201,
+    options,
+  );
+  await request(
+    '/onboarding/review',
+    { id: activation.id, approve: true, reason: 'Same actor denial' },
+    403,
+    options,
+  );
+  cookie = reviewerSession.cookie;
+  csrf = reviewerSession.csrf;
+  await request(
+    '/onboarding/review',
+    { id: activation.id, approve: true, reason: 'Independent eligibility confirmation' },
+    200,
+    reviewerOptions,
+  );
+  assert.equal(
+    (await owner.query('SELECT state FROM tenants WHERE id=$1', [candidate.college_id])).rows[0]
+      .state,
+    'ACTIVE',
+  );
+  checks++;
+  await request('/audit', undefined, 200, reviewerOptions);
+
   await request(
     '/grants/review',
     { id: proposed.id, approve: true, reason: 'Independent synthetic approval' },
