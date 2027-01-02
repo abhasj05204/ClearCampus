@@ -33,7 +33,7 @@ CREATE VIEW cc_public_catalog_releases WITH (security_barrier=true) AS
 REVOKE ALL ON cc_public_catalog_releases FROM PUBLIC;
 GRANT SELECT ON cc_public_catalog_releases TO cc_catalog_reader;
 -- Stage rows can only be appended while a release is staged. Existing history is immutable.
-CREATE FUNCTION cc_catalog_stage_only() RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog,public AS $$
+CREATE FUNCTION cc_catalog_stage_only() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM public.catalog_releases WHERE id=NEW.release_id AND state='STAGED' FOR UPDATE)
     THEN RAISE EXCEPTION 'Release is not staged' USING ERRCODE='23514'; END IF;
