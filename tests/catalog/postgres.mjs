@@ -275,11 +275,18 @@ try {
     return x;
   }
   // Synthetic tenant configuration exists only in this disposable DB; imports must not touch it.
-  const tenant=bundle.data.colleges[0].id, managedId=randomUUID();
-  await db.query("INSERT INTO tenants(id,state) VALUES($1,'PENDING')",[tenant]);
-  await db.query("INSERT INTO academic_departments(id,tenant_id,code,name,state) VALUES($1,$2,'SYN','Synthetic institution-managed department','DRAFT')",[managedId,tenant]);
-  const managedBefore=await scalar('SELECT to_jsonb(d) FROM academic_departments d WHERE id=$1',[managedId]);
-  const synthetic = randomUUID(), yearlyId=randomUUID();
+  const tenant = bundle.data.colleges[0].id,
+    managedId = randomUUID();
+  await db.query("INSERT INTO tenants(id,state) VALUES($1,'PENDING')", [tenant]);
+  await db.query(
+    "INSERT INTO academic_departments(id,tenant_id,code,name,state) VALUES($1,$2,'SYN','Synthetic institution-managed department','DRAFT')",
+    [managedId, tenant],
+  );
+  const managedBefore = await scalar('SELECT to_jsonb(d) FROM academic_departments d WHERE id=$1', [
+    managedId,
+  ]);
+  const synthetic = randomUUID(),
+    yearlyId = randomUUID();
   const incremental = next('1.5.1', (x) => {
     x.data.states.push({
       id: synthetic,
@@ -287,7 +294,14 @@ try {
       country: 'Synthetic',
       state_code: 'SYNTHETIC',
     });
-    x.data.college_programs.push({...p,id:yearlyId,source_program_name:'Synthetic yearly programme test only',term_system:'YEARLY',published_intake:null,intake_basis:null});
+    x.data.college_programs.push({
+      ...p,
+      id: yearlyId,
+      source_program_name: 'Synthetic yearly programme test only',
+      term_system: 'YEARLY',
+      published_intake: null,
+      intake_basis: null,
+    });
   });
   await stageCatalog(urls.stager, incremental, a);
   await publishCatalog(urls.publisher, incremental, b);
@@ -295,9 +309,20 @@ try {
     'incremental additive snapshot preserves baseline',
     Number(await scalar('SELECT count(*) FROM states')) === 3,
   );
-  pass('institution-managed department survives re-import unchanged',canonical(await scalar('SELECT to_jsonb(d) FROM academic_departments d WHERE id=$1',[managedId]))===canonical(managedBefore));
-  const yearly=await repository.list('programs',{limit:100,q:'Synthetic yearly programme test only'});
-  pass('synthetic yearly programme retains yearly system',yearly.items.length===1&&yearly.items[0].termSystem==='YEARLY');
+  pass(
+    'institution-managed department survives re-import unchanged',
+    canonical(
+      await scalar('SELECT to_jsonb(d) FROM academic_departments d WHERE id=$1', [managedId]),
+    ) === canonical(managedBefore),
+  );
+  const yearly = await repository.list('programs', {
+    limit: 100,
+    q: 'Synthetic yearly programme test only',
+  });
+  pass(
+    'synthetic yearly programme retains yearly system',
+    yearly.items.length === 1 && yearly.items[0].termSystem === 'YEARLY',
+  );
   const failed = next('1.5.2', (x) => {
     x.data.states.push({
       id: randomUUID(),
@@ -326,8 +351,11 @@ try {
     [p.college_id, p.university_id],
   );
   console.log('CATALOG_QUERY_PLAN', JSON.stringify(performance[0]['QUERY PLAN']));
-  const publishedPlan=await rows('EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT id FROM cc_public_college_programs WHERE college_id=$1 AND university_id=$2 ORDER BY id LIMIT 50',[p.college_id,p.university_id]);
-  console.log('CATALOG_PUBLIC_QUERY_PLAN',JSON.stringify(publishedPlan[0]['QUERY PLAN']));
+  const publishedPlan = await rows(
+    'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT id FROM cc_public_college_programs WHERE college_id=$1 AND university_id=$2 ORDER BY id LIMIT 50',
+    [p.college_id, p.university_id],
+  );
+  console.log('CATALOG_PUBLIC_QUERY_PLAN', JSON.stringify(publishedPlan[0]['QUERY PLAN']));
   pass('query plan measured on native PostgreSQL');
   console.log(
     'F06_NATIVE_RESULT',

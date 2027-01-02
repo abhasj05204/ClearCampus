@@ -71,7 +71,7 @@ const catalogBase = {
 const id = z.uuid().optional();
 export const catalogQueries = {
   states: z.strictObject(catalogBase),
-  districts: z.strictObject({...catalogBase,stateId:id}),
+  districts: z.strictObject({ ...catalogBase, stateId: id }),
   authorities: z.strictObject({ ...catalogBase, stateId: id, districtId: id }),
   institutions: z.strictObject({ ...catalogBase, authorityId: id, stateId: id, districtId: id }),
   programs: z.strictObject({
