@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 const url = new URL(process.env.F05_TEST_DATABASE_URL);
-assert(/^\/cc_f0[56]_test_[a-f0-9]+$/.test(url.pathname));
+assert(/^\/cc_f0[567]_test_[a-f0-9]+$/.test(url.pathname));
 const container = process.env.F05_POSTGRES_CONTAINER;
 assert(/^[a-f0-9]{12,64}$/.test(container), 'Expected disposable CI service ID');
 const name = url.pathname.slice(1),
@@ -22,15 +22,16 @@ function docker(args, input) {
 }
 async function fingerprint(client) {
   const { rows } = await client.query(
-    "SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename",
+    "SELECT schemaname,tablename FROM pg_tables WHERE schemaname IN ('public','auth_private') ORDER BY schemaname,tablename",
   );
   const result = {};
-  for (const { tablename } of rows) {
+  for (const { schemaname, tablename } of rows) {
     assert(/^[a-z_][a-z0-9_]*$/.test(tablename));
+    assert(['public', 'auth_private'].includes(schemaname));
     const q = await client.query(
-      `SELECT count(*)::int AS count, md5(coalesce(string_agg(to_jsonb(t)::text, '' ORDER BY to_jsonb(t)::text),'')) AS hash FROM public."${tablename}" t`,
+      `SELECT count(*)::int AS count, md5(coalesce(string_agg(to_jsonb(t)::text, '' ORDER BY to_jsonb(t)::text),'')) AS hash FROM "${schemaname}"."${tablename}" t`,
     );
-    result[tablename] = q.rows[0];
+    result[schemaname + '.' + tablename] = q.rows[0];
   }
   return result;
 }
@@ -53,7 +54,15 @@ try {
       "SELECT count(*)::int AS n FROM pg_class WHERE relnamespace='public'::regnamespace AND relforcerowsecurity",
     );
     assert.equal(rows[0].n, 55);
-    console.log('PASS: pg_dump/pg_restore, exact table fingerprints and 55 forced RLS tables');
+    if (name.startsWith('cc_f07')) {
+      const privateTables = Object.keys(before).filter((n) => n.startsWith('auth_private.'));
+      assert(privateTables.length >= 7);
+      assert(before['auth_private.credentials'].count > 0);
+      assert(before['auth_private.security_events'].count > 0);
+    }
+    console.log(
+      'PASS: pg_dump/pg_restore, exact public/private table fingerprints and 55 forced RLS tables',
+    );
   } finally {
     await restored.end();
   }

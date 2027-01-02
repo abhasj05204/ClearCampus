@@ -70,3 +70,6 @@ The frozen F03 86-table model now has version-controlled PostgreSQL migrations. 
 
 ### F06 academic master data
 See [catalog operations and recovery](docs/f06/OPERATIONS.md). Run `npm run catalog:seed -- dry-run` for frozen v1.5 validation; stage and publish require separate approved operator credentials. `npm run test:catalog` runs isolated PostgreSQL validation. No institution is activated by a seed.
+
+### F07 authentication (development branch, not production-ready)
+See [F07 setup](docs/f07/SETUP.md) and [resumable checkpoint](docs/f07/CHECKPOINT.md).

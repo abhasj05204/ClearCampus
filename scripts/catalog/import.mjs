@@ -1,12 +1,27 @@
 import { z } from 'zod';
+import { createHash } from 'node:crypto';
 import { order } from './schema.mjs';
 import { rowHash } from './canonical.mjs';
 import { catalogTransaction } from './transaction.mjs';
 import { reconcileStage } from './reconcile.mjs';
 export async function stageCatalog(url, bundle, actor) {
-  z.uuid().parse(actor);
+  const authenticated = typeof actor === 'object' && actor !== null;
+  if (authenticated) {
+    z.uuid().parse(actor.grantId);
+    z.string()
+      .regex(/^[A-Za-z0-9_-]{43}$/)
+      .parse(actor.sessionToken);
+  } else z.uuid().parse(actor);
   return catalogTransaction(url, 'cc_catalog_maintainer', async (db) => {
-    await db.query('SELECT cc_catalog_assert_actor($1)', [actor]);
+    if (authenticated) {
+      const {
+        rows: [resolved],
+      } = await db.query('SELECT auth_private.stage_actor($1,$2) AS actor', [
+        createHash('sha256').update(actor.sessionToken).digest('hex'),
+        actor.grantId,
+      ]);
+      actor = resolved.actor;
+    } else await db.query('SELECT cc_catalog_assert_actor($1)', [actor]);
     const {
       rows: [known],
     } = await db.query('SELECT * FROM catalog_releases WHERE version=$1', [

@@ -19,7 +19,8 @@ export function createTenantDatabase(connectionString: string) {
         async (tx) => {
           await tx.$executeRaw`SET LOCAL ROLE cc_tenant_runtime`;
           const [role] = await tx.$queryRaw<Array<{ safe: boolean }>>`
-          SELECT NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
+          SELECT NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR r.rolinherit)
+            AND NOT EXISTS (SELECT 1 FROM pg_auth_members m JOIN pg_roles g ON g.oid=m.roleid WHERE m.member=r.oid AND g.rolname<>'cc_tenant_runtime')
             AND NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
                 WHERE n.nspname='public' AND c.relkind='r' AND c.relowner=r.oid) AS safe
           FROM pg_roles r WHERE r.rolname=session_user`;
