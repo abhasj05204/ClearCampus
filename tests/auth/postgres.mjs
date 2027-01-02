@@ -275,6 +275,20 @@ try {
   );
   checks++;
   await request('/audit', undefined, 200, reviewerOptions);
+  const {
+    rows: [reviewItem],
+  } = await owner.query("SELECT id,version FROM catalog_review_items WHERE state='OPEN' LIMIT 1");
+  const reviewBody = {
+    id: reviewItem.id,
+    version: reviewItem.version,
+    state: 'IN_REVIEW',
+    evidence: 'https://synthetic.invalid/review',
+    reason: 'Synthetic catalog review validation',
+  };
+  const reviewResult = await request('/catalog/review', reviewBody, 200, reviewerOptions);
+  assert.equal(reviewResult.result[0].version, reviewItem.version + 1);
+  await request('/catalog/review', reviewBody, 409, reviewerOptions);
+  checks++;
 
   await request(
     '/grants/review',
@@ -390,8 +404,20 @@ try {
   await request('/invitations/accept', { token: newToken }, 401);
   cookie = studentSession.cookie;
   csrf = studentSession.csrf;
-  await request('/invitations/accept', { token: newToken }, 200);
-  await request('/invitations/accept', { token: newToken }, 401);
+  const accept = async () =>
+    fetch(base + '/invitations/accept', {
+      method: 'POST',
+      headers: {
+        origin: 'http://localhost:3000',
+        'content-type': 'application/json',
+        cookie,
+        'x-csrf-token': csrf,
+      },
+      body: JSON.stringify({ token: newToken }),
+    });
+  const accepted = await Promise.all([accept(), accept()]);
+  assert.deepEqual(accepted.map((r) => r.status).sort(), [200, 401]);
+  checks += 2;
   cookie = targetSession.cookie;
   csrf = targetSession.csrf;
   transportState.failNext = true;
@@ -441,6 +467,42 @@ try {
   await request('/me', undefined, 401);
   await request('/login', { email: invite.to, password: invitePassword }, 200, { capture: true });
   assert.equal((await request('/me', undefined, 200)).mfaVerified, false);
+  const changedPassword = randomBytes(24).toString('base64url');
+  await request('/change-password', { oldPassword: 'incorrect', password: changedPassword }, 401);
+  await request(
+    '/change-password',
+    { oldPassword: invitePassword, password: changedPassword },
+    200,
+  );
+  await request('/me', undefined, 401);
+  await request('/login', { email: invite.to, password: invitePassword }, 401);
+  await request('/login', { email: invite.to, password: changedPassword }, 200, { capture: true });
+  const verifyUser = randomUUID(),
+    verifyAddress = 'unverified@example.invalid';
+  await owner.query('INSERT INTO users(id,display_name,email) VALUES($1,$2,$3)', [
+    verifyUser,
+    'Synthetic Unverified',
+    verifyAddress,
+  ]);
+  await owner.query(
+    'INSERT INTO auth_private.credentials(user_id,email,password_hash) VALUES($1,$2,$3)',
+    [verifyUser, verifyAddress, await passwordHash(changedPassword)],
+  );
+  await request('/login', { email: verifyAddress, password: changedPassword }, 401);
+  await request('/resend-verification', { email: verifyAddress }, 202);
+  const expired = inbox.at(-1).token;
+  await owner.query(
+    "UPDATE auth_private.action_tokens SET expires_at=now()-interval '1 second' WHERE token_hash=$1",
+    [digest(expired)],
+  );
+  await request('/verify-email', { token: expired }, 401);
+  await request('/resend-verification', { email: verifyAddress }, 202);
+  const verification = inbox.at(-1).token;
+  await request('/verify-email', { token: verification }, 200);
+  await request('/verify-email', { token: verification }, 401);
+  await request('/login', { email: verifyAddress, password: changedPassword }, 200, {
+    capture: true,
+  });
   inbox.length = 0;
   cookie = initialSession.cookie;
   csrf = initialSession.csrf;
