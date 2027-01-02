@@ -28,3 +28,4 @@ export function createDatabaseProbe(url?: string): DatabaseProbe {
 
 export { createTenantDatabase } from './tenant.js';
 export { createCatalogRepository, CatalogCursorError, type CatalogRepository } from './catalog.js';
+export {createIdentityDatabase,type IdentityDatabase,type IdentityTx} from './identity.js';
